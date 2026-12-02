@@ -1,0 +1,165 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "chicago",
+  "cityName": "Chicago",
+  "state": "IL",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 4,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 138125,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 110833,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02",
+        "low": 73000,
+        "high": 160000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 138125,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02",
+        "low": 100000,
+        "high": 183000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 201708,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02",
+        "low": 175000,
+        "high": 224000
+      }
+    ],
+    "industries": [
+      {
+        "name": "Consumer",
+        "value": 200000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Software",
+        "value": 189000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Education",
+        "value": 186000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "Java",
+        "value": 200000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "PostgreSQL",
+        "value": 175000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Nest.js",
+        "value": 140000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "React Native",
+        "value": 130000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "PHP",
+        "value": 125000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "SQL",
+        "value": 120000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Ruby on Rails",
+        "value": 120000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "MongoDB",
+        "value": 115000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "JavaScript",
+        "value": 90000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "TypeScript",
+        "value": 90000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 103.595,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": {
+    "note": "Tech job openings over the 90 days to early September 2026, all tech roles.",
+    "openings": {
+      "value": 4038,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "companiesHiring": {
+      "value": 1141,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "changePct": {
+      "value": -30.2,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12",
+      "unit": "percent change from the previous 90 days"
+    },
+    "rank": {
+      "value": 12,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    }
+  }
+}

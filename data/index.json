@@ -1,0 +1,127 @@
+{
+  "about": "One file per role and city: data/<role>-<city>.json. Every figure carries value, source (URL) and collected (date, or a date window where the day was not recorded).",
+  "roles": [
+    {
+      "id": "full-stack",
+      "name": "Full-stack developer",
+      "short": "Full-stack"
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend developer",
+      "short": "Frontend"
+    },
+    {
+      "id": "backend",
+      "name": "Backend developer",
+      "short": "Backend"
+    },
+    {
+      "id": "data-engineer",
+      "name": "Data engineer",
+      "short": "Data engineer"
+    }
+  ],
+  "cities": [
+    {
+      "id": "los-angeles",
+      "name": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "id": "new-york",
+      "name": "New York City",
+      "state": "NY"
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "state": "WA"
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "state": "TX"
+    },
+    {
+      "id": "boston",
+      "name": "Boston",
+      "state": "MA"
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "state": "IL"
+    },
+    {
+      "id": "las-vegas",
+      "name": "Las Vegas",
+      "state": "NV"
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "state": "TX"
+    },
+    {
+      "id": "miami",
+      "name": "Miami",
+      "state": "FL"
+    }
+  ],
+  "home": {
+    "role": "full-stack",
+    "city": "los-angeles"
+  },
+  "datasets": {
+    "full-stack": [
+      "los-angeles",
+      "san-francisco",
+      "new-york",
+      "seattle",
+      "austin",
+      "boston",
+      "chicago",
+      "las-vegas",
+      "dallas",
+      "miami"
+    ],
+    "frontend": [],
+    "backend": [],
+    "data-engineer": []
+  },
+  "national": {
+    "workSetup": {
+      "note": "U.S. median pay for tech roles by work setup, from daily.dev. The guide does not name its underlying source.",
+      "unit": "USD per year",
+      "rows": [
+        {
+          "label": "On-site",
+          "value": 178500,
+          "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
+          "collected": "2026-11 to 2026-12",
+          "vsOnsitePct": 0
+        },
+        {
+          "label": "Hybrid",
+          "value": 170000,
+          "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
+          "collected": "2026-11 to 2026-12",
+          "vsOnsitePct": -4.8
+        },
+        {
+          "label": "Remote",
+          "value": 164000,
+          "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
+          "collected": "2026-11 to 2026-12",
+          "vsOnsitePct": -8.1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "boston",
+  "cityName": "Boston",
+  "state": "MA",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 4,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 147250,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 122250,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02",
+        "low": 95000,
+        "high": 138000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 147250,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02",
+        "low": 115000,
+        "high": 180000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 201458,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02",
+        "low": 185000,
+        "high": 240000
+      }
+    ],
+    "industries": [
+      {
+        "name": "Software",
+        "value": 197500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Marketing",
+        "value": 195500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Bioinformatics",
+        "value": 185000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "Docker",
+        "value": 155000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "React Native",
+        "value": 140000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "AWS",
+        "value": 135000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "SQL",
+        "value": 130000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "MongoDB",
+        "value": 130000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Ruby",
+        "value": 125000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Python",
+        "value": 120000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "JavaScript",
+        "value": 120000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "GCP",
+        "value": 115000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Ruby on Rails",
+        "value": 115000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 108.266,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": {
+    "note": "Tech job openings over the 90 days to early September 2026, all tech roles.",
+    "openings": {
+      "value": 5236,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "companiesHiring": {
+      "value": 1294,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "changePct": {
+      "value": -32,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12",
+      "unit": "percent change from the previous 90 days"
+    },
+    "rank": {
+      "value": 10,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    }
+  }
+}

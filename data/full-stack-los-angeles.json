@@ -1,0 +1,1653 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "los-angeles",
+  "cityName": "Los Angeles",
+  "state": "CA",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 4,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 137708,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 97458,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02",
+        "low": 72000,
+        "high": 130000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 137708,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02",
+        "low": 125000,
+        "high": 180000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 187458,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02",
+        "low": 160000,
+        "high": 220000
+      }
+    ],
+    "industries": [
+      {
+        "name": "Developer Tools",
+        "value": 190000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Personal Health",
+        "value": 186000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Leisure",
+        "value": 186000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "C++",
+        "value": 215000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "SQL",
+        "value": 215000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "OpenAI",
+        "value": 190000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Neo4j",
+        "value": 190000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Django",
+        "value": 175000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Nest.js",
+        "value": 175000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "AWS",
+        "value": 160000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Redis",
+        "value": 147000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Solidity",
+        "value": 140000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "GCP",
+        "value": 140000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 113.566,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": {
+    "note": "Tech job openings over the 90 days to early September 2026, all tech roles.",
+    "openings": {
+      "value": 5350,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "companiesHiring": {
+      "value": 1443,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "changePct": {
+      "value": -25.5,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12",
+      "unit": "percent change from the previous 90 days"
+    },
+    "rank": {
+      "value": 6,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    }
+  },
+  "postings": {
+    "note": "Listings live in November and early December 2026. Pay is the posted range.",
+    "groups": {
+      "se": "Early-stage startup",
+      "sl": "Late-stage startup",
+      "e": "Established",
+      "r": "Permanent, via recruiter",
+      "c": "Contract, via agency"
+    },
+    "rows": [
+      {
+        "company": "True Anomaly",
+        "title": "Software Engineer II–III, Full Stack",
+        "group": "sl",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 115,
+          "high": 165,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-ii-iii-full-stack/11802080",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Salve",
+        "title": "Senior Full-Stack Engineer",
+        "group": "se",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 110,
+          "high": 130,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-full-stack-engineer/9546746",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Cosm",
+        "title": "Software Engineer, Full Stack",
+        "group": "sl",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 135,
+          "high": 145,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-full-stack/11655859",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Northwood Space",
+        "title": "Full Stack Developer, Internal Tooling",
+        "group": "sl",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 140,
+          "high": 178,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/full-stack-developer-internal-tooling/11772940",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Magenta Mobility",
+        "title": "Senior Software Engineer, Full-Stack",
+        "group": "sl",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 160,
+          "high": 220,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-software-engineer-full-stack/9929059",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Radiant",
+        "title": "Senior Software Engineer, Frontend",
+        "group": "sl",
+        "level": "sr",
+        "board": "Dice",
+        "value": {
+          "low": 158,
+          "high": 219.45,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.dice.com/job-detail/822058db-1afc-45e3-a677-d6f867babccd",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Relativity Space",
+        "title": "Software Engineer II, Front-End Platforms",
+        "group": "sl",
+        "level": "em",
+        "board": "Dice",
+        "value": {
+          "low": 130,
+          "high": 196,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.dice.com/job-detail/91e47e94-6928-41b4-a2e8-9efeb62e2233",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Relativity Space",
+        "title": "Staff Software Engineer, Front-End Platforms",
+        "group": "sl",
+        "level": "sr",
+        "board": "Dice",
+        "value": {
+          "low": 181,
+          "high": 271,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.dice.com/job-detail/163e8d16-2feb-488a-a6df-9c08ff012b15",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Nox Metals",
+        "title": "Full Stack Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Haystack",
+        "value": {
+          "low": 154,
+          "high": 170,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/1bb7c486-eeaa-4abf-8cd7-bf0227dddc28",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Freeform",
+        "title": "Senior Full Stack Engineer (MES)",
+        "group": "sl",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 150,
+          "high": 250,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/fe062663-3f67-41e6-986f-3864f7ad4262",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "swivl",
+        "title": "Full Stack Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 136,
+          "high": 180,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/3625956-full-stack-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "swivl",
+        "title": "Sr. Full Stack Engineer",
+        "group": "se",
+        "level": "sr",
+        "board": "Wellfound",
+        "value": {
+          "low": 155,
+          "high": 205,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/3225402-sr-full-stack-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Wanpanel",
+        "title": "AI Full Stack Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 55,
+          "high": 70,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4634479-ai-full-stack-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Super",
+        "title": "Agentic Engineer (Voice AI)",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 60,
+          "high": 80,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/3346686-agentic-engineer-voice-ai",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Leveridge",
+        "title": "Senior Full Stack Engineer (AI)",
+        "group": "se",
+        "level": "sr",
+        "board": "Wellfound",
+        "value": {
+          "low": 100,
+          "high": 130,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4750100-senior-full-stack-engineer-ai",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "The Prompt Academy",
+        "title": "Software Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 110,
+          "high": 140,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4372312-software-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Memorang",
+        "title": "Product Engineer (Full-Stack)",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 150,
+          "high": 225,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4287212-product-engineer-full-stack",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Docflow Labs",
+        "title": "Product Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Wellfound",
+        "value": {
+          "low": 150,
+          "high": 300,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4811973-product-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Beckon",
+        "title": "Founding Engineer",
+        "group": "se",
+        "level": "sr",
+        "board": "Wellfound",
+        "value": {
+          "low": 170,
+          "high": 250,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://wellfound.com/jobs/4814767-founding-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Mochi",
+        "title": "Founding Product Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Y Combinator",
+        "value": {
+          "low": 120,
+          "high": 180,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.ycombinator.com/companies/mochi/jobs/BeGodLa-founding-product-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Yondu",
+        "title": "Forward Deployed Engineer",
+        "group": "se",
+        "level": "em",
+        "board": "Y Combinator",
+        "value": {
+          "low": 80,
+          "high": 150,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.ycombinator.com/companies/yondu/jobs/EYpToWD-forward-deployed-engineer",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Skiffra",
+        "title": "Founding Frontend Engineer",
+        "group": "se",
+        "level": "sr",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 180,
+          "high": 220,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.ziprecruiter.com/c/Skiffra-LLC/Job/Founding-Frontend-Engineer-(AI-Native)/-in-Los-Angeles,CA?jid=365e301b71cde638",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Snap",
+        "title": "Software Engineer, Full Stack, Level 4",
+        "group": "e",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 133,
+          "high": 235,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-full-stack-level-4/11555227",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Snap",
+        "title": "Software Engineer, Full Stack, Level 5",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 178,
+          "high": 313,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-full-stack-level-5/11487170",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Affirm",
+        "title": "Software Engineer I, Fullstack (Search)",
+        "group": "e",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 115,
+          "high": 180,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-i-fullstack-search/11710780",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Affirm",
+        "title": "Software Engineer II, Full Stack (Card)",
+        "group": "e",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 146,
+          "high": 225,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-ii-mobile-card-acquisition/11713249",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Affirm",
+        "title": "Software Engineer II, Fullstack (Ads)",
+        "group": "e",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 146,
+          "high": 225,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/software-engineer-ii-fullstack-ads-platform/11602056",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Affirm",
+        "title": "Senior Software Engineer, Fullstack",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 173,
+          "high": 255,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-software-engineer-fullstack-app-experience/11602053",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Atlassian",
+        "title": "Principal Fullstack Software Engineer",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 173,
+          "high": 274,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/principle-engineer/11475749",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "GitLab",
+        "title": "Staff Fullstack Engineer, Data Products",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 153,
+          "high": 259,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/staff-fullstack-engineer-data-products-golang-node/11480852",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "CrowdStrike",
+        "title": "Sr. Full Stack Engineer, Infrastructure",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 140,
+          "high": 215,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/sr-software-engineer-infrastructure-remote/11612095",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "CrowdStrike",
+        "title": "Engineer II, Full Stack",
+        "group": "e",
+        "level": "em",
+        "board": "Built In",
+        "value": {
+          "low": 100,
+          "high": 145,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/engineer-ii-full-stack-remote/11361448",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Boeing",
+        "title": "Satellite Data Systems Full-Stack Engineer",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 127,
+          "high": 214,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/satellite-data-systems-full-stack-software-engineer-experienced-or-senior/11566618",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "GameChanger",
+        "title": "Senior Full Stack Engineer, Basketball",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 140,
+          "high": 155,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-full-stack-engineer-basketball/11490775",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "NinjaOne",
+        "title": "Senior Fullstack Engineer, Emerging Products",
+        "group": "e",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 150,
+          "high": 200,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-fullstack-engineer-emerging-products/11409538",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "System1",
+        "title": "Senior Fullstack Software Engineer, Startpage",
+        "group": "e",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 133,
+          "high": 183,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/cf402ab7-0c67-42db-a7ff-8fad7c963d6a",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Fanatics Collectibles",
+        "title": "Senior Full Stack Engineer",
+        "group": "e",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 160,
+          "high": 200,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/55dbd274-49ab-4326-92d2-8f79862d5ad2",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "AXS",
+        "title": "Lead Software Engineer, Fullstack",
+        "group": "e",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 165,
+          "high": 185,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/af99e303-b59b-4489-8a3f-e8254c6426fc",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "VYNYL",
+        "title": "Senior Full Stack Python Engineer",
+        "group": "e",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 140,
+          "high": 175,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/adfe321c-b621-4147-9428-4cc16c76c266",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Tecolote Research",
+        "title": "Full-Stack Software Developer (Python/Angular)",
+        "group": "e",
+        "level": "em",
+        "board": "Dice",
+        "value": {
+          "low": 100,
+          "high": 120,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.dice.com/job-detail/42bb461b-bb96-4686-946f-7caa4a2c7d7b",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Aioi USA & MOTER Tech",
+        "title": "Senior Full Stack Engineer",
+        "group": "e",
+        "level": "sr",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 130,
+          "high": 160,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.ziprecruiter.com/c/Aioi-USA-&-MOTER-Tech/Job/Senior-Full-Stack-Engineer/-in-Torrance,CA?jid=325b781f30e4f5e8",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Talent Tree Agency",
+        "title": "Senior Software Engineer, Full Stack",
+        "group": "r",
+        "level": "sr",
+        "board": "Built In",
+        "value": {
+          "low": 180,
+          "high": 220,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.builtinla.com/job/senior-software-engineer-full-stack/9847983",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Oscar Technology",
+        "title": "Full Stack Software Engineer",
+        "group": "r",
+        "level": "sr",
+        "board": "Haystack",
+        "value": {
+          "low": 250,
+          "high": 250,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://haystackapp.io/jobs/a78451d6-c2ff-4dfa-ab8b-de3c58a4beac",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Senior Software Engineer (LA)",
+        "group": "r",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 200,
+          "high": 275,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/los-angeles-ca/senior-software-engineer/00320-0013538893-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Senior Software Engineers (LA)",
+        "group": "r",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 200,
+          "high": 250,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/los-angeles-ca/senior-software-engineers/00320-0013543368-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Sr. Software Engineer (LA)",
+        "group": "r",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 180,
+          "high": 240,
+          "unit": "thousand USD per year"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/los-angeles-ca/sr-software-engineer/00320-0013516451-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Web Developer (Torrance)",
+        "group": "c",
+        "level": "em",
+        "board": "Dice",
+        "value": {
+          "low": 50,
+          "high": 60,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.dice.com/job-detail/db7bcb83-8c26-489d-bb71-9d3d49f77b58",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Senior Software Engineer (Burbank), may convert to full-time",
+        "group": "c",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 80,
+          "high": 90,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/burbank-ca/senior-software-engineer/04838-0013538972-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Database Developer (Burbank)",
+        "group": "c",
+        "level": "em",
+        "board": "Robert Half",
+        "value": {
+          "low": 47.5,
+          "high": 55,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/burbank-ca/database-developer/00290-0013509019-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Senior Data Engineer (Glendale)",
+        "group": "c",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 74,
+          "high": 79,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/glendale-ca/senior-data-engineer/04838-0013545889-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Robert Half",
+        "title": "Senior Data Engineer (Santa Monica)",
+        "group": "c",
+        "level": "sr",
+        "board": "Robert Half",
+        "value": {
+          "low": 80,
+          "high": 88,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.roberthalf.com/us/en/job/santa-monica-ca/senior-data-engineer/04838-0013540293-usen",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Epitec",
+        "title": "Front End Web Developer (WordPress), W-2",
+        "group": "c",
+        "level": "em",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 43,
+          "high": 45,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.ziprecruiter.com/c/Epitec/Job/Front-End-Web-Devloper/-in-Alhambra,CA?jid=a4fc743ee17b81ee",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Jobsbridge",
+        "title": "Front End Developer (est.)",
+        "group": "c",
+        "level": "em",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 53.8462,
+          "high": 62.5,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.ziprecruiter.com/c/Jobsbridge/Job/Front-End-Developer/-in-Los-Angeles,CA?jid=f47495173edd1e7d",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Cystems Logic",
+        "title": "Senior React Developer (est.)",
+        "group": "c",
+        "level": "sr",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 58.75,
+          "high": 77.5,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.ziprecruiter.com/c/Cystems-Logic/Job/Senior-React-Developer-(.NET-C-&-Azure)/-in-Los-Angeles,CA?jid=200b7b6d25181c1e",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "iSpace",
+        "title": "Senior .NET Developer, W-2",
+        "group": "c",
+        "level": "sr",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 69,
+          "high": 69,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.ziprecruiter.com/c/iSpace,-Inc/Job/Senior-.NET-Developer/-in-Torrance,CA?jid=96d4849f75f0339c",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Future Engineers",
+        "title": "Sr. Software Engineer (Burbank, remote)",
+        "group": "c",
+        "level": "sr",
+        "board": "ZipRecruiter",
+        "value": {
+          "low": 80,
+          "high": 120,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.ziprecruiter.com/c/Future-Engineers,-LLC/Job/Sr.-Software-Engineer/-in-Burbank,CA?jid=966fc326a4410206",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Brooksource",
+        "title": "Sr. Frontend Developer (remote)",
+        "group": "c",
+        "level": "sr",
+        "board": "Dice",
+        "value": {
+          "low": 50,
+          "high": 80,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.dice.com/job-detail/553f225b-2b82-486a-9fdb-90979d403eba",
+        "collected": "2026-12-02"
+      },
+      {
+        "company": "Learn Beyond Consulting",
+        "title": "Python Full Stack Developer",
+        "group": "c",
+        "level": "em",
+        "board": "Dice",
+        "value": {
+          "low": 60,
+          "high": 60,
+          "unit": "USD per hour"
+        },
+        "source": "https://www.dice.com/job-detail/a9e1e236-746e-472b-829c-66e62096dbc7",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "companies": {
+    "Affirm": {
+      "workSetup": "remote"
+    },
+    "Aioi USA & MOTER Tech": {
+      "workSetup": "on-site"
+    },
+    "Atlassian": {
+      "workSetup": "remote"
+    },
+    "AXS": {
+      "workSetup": "hybrid"
+    },
+    "Beckon": {
+      "what": "AI platform for VIP loyalty programs and curated experiences in travel and hospitality.",
+      "stage": "Venture-backed · 1–10 people",
+      "location": "Remote (US)",
+      "equity": "Not stated",
+      "experience": "Strong full-stack plus AI tooling",
+      "funding": "1–10 people"
+    },
+    "Boeing": {
+      "workSetup": "on-site"
+    },
+    "Cosm": {
+      "funding": "$250M+, $1B valuation",
+      "workSetup": "hybrid"
+    },
+    "CrowdStrike": {
+      "workSetup": "remote"
+    },
+    "Docflow Labs": {
+      "what": "AI agents that handle insurance pre-approvals, referrals and order entry for medical-equipment suppliers.",
+      "stage": "Founded 2025 · 6 people · revenue-funded, no investors",
+      "location": "North Hollywood",
+      "equity": "Not stated",
+      "experience": "Not stated",
+      "funding": "1–10 people"
+    },
+    "Fanatics Collectibles": {
+      "workSetup": "hybrid"
+    },
+    "Freeform": {
+      "funding": "Series B, $67M",
+      "workSetup": "hybrid"
+    },
+    "GameChanger": {
+      "workSetup": "remote"
+    },
+    "GitLab": {
+      "workSetup": "remote"
+    },
+    "Leveridge": {
+      "what": "Real-estate planning software for financial advisers: turns a client’s tax return into one view of their properties and models hold, sell or exchange options.",
+      "stage": "Raising pre-seed · 1–10 people · 13 paying firms",
+      "location": "Remote (US)",
+      "equity": "0.5–1% equity",
+      "experience": "4+ years",
+      "funding": "1–10 people"
+    },
+    "Magenta Mobility": {
+      "funding": "Series B",
+      "workSetup": "on-site"
+    },
+    "Memorang": {
+      "what": "AI platform that education companies use to build exam-prep and learning products.",
+      "stage": "Early stage · founded 2021 · 11–50 people",
+      "location": "Los Angeles",
+      "equity": "0–0.5% equity",
+      "experience": "Not stated",
+      "funding": "Early stage, 11–50 people"
+    },
+    "Mochi": {
+      "what": "AI anime app where fans create their own stories.",
+      "stage": "Y Combinator S26 · founded 2025 · 5 people · $4.5M raised",
+      "location": "In person, Los Angeles",
+      "equity": "0.25–0.75% equity",
+      "experience": "Any level, new grads OK",
+      "funding": "YC S26 (seed)"
+    },
+    "NinjaOne": {
+      "workSetup": "remote"
+    },
+    "Northwood Space": {
+      "funding": "Series C, $2B valuation",
+      "workSetup": "on-site"
+    },
+    "Nox Metals": {
+      "what": "Supplies aluminum plate and bar to aerospace and defense manufacturers, run like a software company.",
+      "stage": "Y Combinator S25 · seed · about 64 people",
+      "location": "In person, Los Angeles",
+      "equity": "0–0.03% equity",
+      "experience": "Any level, new grads OK",
+      "funding": "Seed (YC S25)",
+      "workSetup": "on-site"
+    },
+    "Oscar Technology": {
+      "workSetup": "hybrid"
+    },
+    "Radiant": {
+      "funding": "Series D, $300M+"
+    },
+    "Relativity Space": {
+      "funding": "Late-stage, $1B+ raised"
+    },
+    "Salve": {
+      "what": "Integration platform for retail and e-commerce clients.",
+      "stage": "Size and funding not found",
+      "location": "Remote (US)",
+      "equity": "Not stated",
+      "experience": "5+ years",
+      "funding": "No funding news found",
+      "workSetup": "remote"
+    },
+    "Skiffra": {
+      "what": "AI systems that organize operations in physical industries, starting with mining.",
+      "stage": "Founded 2025 · 3 people · funding not stated",
+      "location": "Los Angeles",
+      "equity": "Not stated",
+      "experience": "Not stated",
+      "funding": "No funding news; founding team",
+      "workSetup": "on-site"
+    },
+    "Snap": {
+      "workSetup": "hybrid"
+    },
+    "Super": {
+      "what": "AI customer-service agent for property managers.",
+      "stage": "Seed · 1–10 people",
+      "location": "LA-based, remote OK",
+      "equity": "0.15–0.25% equity",
+      "experience": "About 2 years",
+      "funding": "1–10 people"
+    },
+    "swivl": {
+      "what": "AI customer-service platform for apartment and real-estate operators: digital assistants, self-service and call-center deflection.",
+      "stage": "Early stage · 11–50 people",
+      "location": "Remote",
+      "equity": "0–1% equity",
+      "experience": "5+ years",
+      "funding": "Early stage, 11–50 people"
+    },
+    "System1": {
+      "workSetup": "on-site"
+    },
+    "Talent Tree Agency": {
+      "workSetup": "on-site"
+    },
+    "The Prompt Academy": {
+      "what": "Online education platform that teaches workers AI skills.",
+      "stage": "1–10 people · funding not stated",
+      "location": "LA-based, remote",
+      "equity": "No equity",
+      "experience": "1–3 years",
+      "funding": "1–10 people"
+    },
+    "True Anomaly": {
+      "funding": "$650M raised (2026)",
+      "workSetup": "on-site"
+    },
+    "VYNYL": {
+      "workSetup": "hybrid"
+    },
+    "Wanpanel": {
+      "what": "Builds AI tools and healthcare software.",
+      "stage": "11–50 people · funding not stated",
+      "location": "On-site in Alhambra",
+      "equity": "No equity listed",
+      "experience": "3+ years",
+      "note": "The listing body says $20–$30/hr, lower than its $55k–$70k header.",
+      "funding": "11–50 people"
+    },
+    "Yondu": {
+      "what": "General-purpose and humanoid robots that pick orders in warehouses.",
+      "stage": "Y Combinator W24 · about 10 people · seed",
+      "location": "On-site in Gardena, with travel",
+      "equity": "0.01–0.2% equity",
+      "experience": "Any level, new grads OK",
+      "funding": "YC W24 (seed)"
+    }
+  },
+  "salarySites": {
+    "unit": "USD per year",
+    "groups": [
+      {
+        "name": "Job postings",
+        "why": "What employers advertise. Posted ranges lean high (the top of the range is often a stretch) and skew toward mid and senior openings.",
+        "rows": [
+          {
+            "site": "Indeed",
+            "detail": "Average of 256 LA full-stack postings, last 3 years (updated Sep 2026)",
+            "value": 153784,
+            "source": "https://www.indeed.com/career/full-stack-developer/salaries/Los-Angeles--CA",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "site": "Wellfound",
+            "detail": "Average of salaries LA startups post for full-stack roles. The only startup-only figure",
+            "value": 137708,
+            "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      },
+      {
+        "name": "What people say they earn",
+        "why": "Self-reported base pay. Closer to real paychecks, but small samples, and who chooses to report varies by site.",
+        "rows": [
+          {
+            "site": "Built In",
+            "detail": "Average base from anonymous tech-worker reports; median is $137,500. Built In users lean toward tech companies",
+            "value": 153586,
+            "source": "https://builtin.com/salaries/us/los-angeles-ca/full-stack-developer",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "site": "Payscale",
+            "detail": "Average base from 30 profiles (Sep 2025). Includes more small and non-tech employers",
+            "value": 108973,
+            "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/f7856772/Los-Angeles-CA",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "site": "The Muse",
+            "detail": "Average base; no sample size or date given",
+            "value": 99704,
+            "source": "https://www.themuse.com/salaries/los-angeles/full-stack-developer",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      },
+      {
+        "name": "Employer pay surveys",
+        "why": "Companies report what they actually pay each job level. Usually the most conservative numbers.",
+        "rows": [
+          {
+            "site": "Salary.com",
+            "detail": "Median for full stack web developers in LA (Dec 2026); middle half $102k–$124k",
+            "value": 113902,
+            "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      }
+    ],
+    "levels": [
+      {
+        "name": "Entry level / early career",
+        "rows": [
+          {
+            "label": "Salary.com, Developer I (national)",
+            "value": 74057,
+            "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "label": "Salary.com, Developer II (national)",
+            "value": 105757,
+            "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "label": "Payscale, early career in LA (22 profiles)",
+            "value": 106221,
+            "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/819f438e/Early-Career-Los-Angeles-CA",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "label": "Levels.fyi entry LA, w/ stock (mostly big tech)",
+            "value": 129750,
+            "source": "https://www.levels.fyi/t/software-engineer/levels/entry-level/locations/greater-los-angeles-area",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      },
+      {
+        "name": "Mid career",
+        "rows": [
+          {
+            "label": "Payscale, mid career in LA (17 profiles, 2023 data)",
+            "value": 103047,
+            "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/ca94fad6/Mid-Career-Los-Angeles-CA",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "label": "Salary.com, Developer III (national)",
+            "value": 128418,
+            "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      },
+      {
+        "name": "Senior",
+        "rows": [
+          {
+            "label": "Salary.com, Developer IV (national)",
+            "value": 145443,
+            "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+            "collected": "2026-11 to 2026-12"
+          },
+          {
+            "label": "Built In, 7+ years in LA",
+            "value": 215000,
+            "source": "https://builtin.com/salaries/us/los-angeles-ca/full-stack-developer",
+            "collected": "2026-11 to 2026-12"
+          }
+        ]
+      }
+    ],
+    "earlyCareer": {
+      "value": 106000,
+      "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/819f438e/Early-Career-Los-Angeles-CA",
+      "collected": "2026-11 to 2026-12",
+      "note": "Rounded from Payscale early career in LA ($106,221) and Salary.com Developer II ($105,757).",
+      "sources": [
+        "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/819f438e/Early-Career-Los-Angeles-CA",
+        "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca"
+      ]
+    },
+    "leftOut": [
+      {
+        "site": "Talent.com",
+        "why": "Doesn’t say where its “10,000 salaries” come from, calls the same number both average and median, and none of its example LA jobs show pay. Not trustworthy.",
+        "value": "$50,636 ($24/hr)",
+        "source": "https://www.talent.com/salary?job=full+stack+developer&location=los+angeles",
+        "collected": "2026-11 to 2026-12"
+      },
+      {
+        "site": "U.S. Labor Dept. (BLS)",
+        "why": "Averages every computer and math job in LA, from IT support to data scientists. Not specific to full-stack.",
+        "value": "$129,043 ($62/hr)",
+        "source": "https://www.bls.gov/regions/west/news-release/occupationalemploymentandwages_losangeles.htm",
+        "collected": "2026-11 to 2026-12"
+      },
+      {
+        "site": "Levels.fyi (all levels)",
+        "why": "All software engineers, total pay including stock. Mostly big tech like Snap and Netflix.",
+        "value": "$185,000 ($89/hr)",
+        "source": "https://www.levels.fyi/t/software-engineer/locations/los-angeles-usa",
+        "collected": "2026-11 to 2026-12"
+      },
+      {
+        "site": "InterviewPal",
+        "why": "Range runs up to $626k, so it’s dominated by big-tech and senior pay.",
+        "value": "$257,500 ($124/hr)",
+        "source": "https://www.interviewpal.com/salaries/us/full-stack-software-engineer/los-angeles-ca",
+        "collected": "2026-11 to 2026-12"
+      }
+    ],
+    "vsNational": [
+      {
+        "label": "Wellfound (startup posts)",
+        "la": {
+          "value": 137708,
+          "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+          "collected": "2026-11 to 2026-12"
+        },
+        "national": {
+          "value": 126958,
+          "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "label": "Indeed (job posts)",
+        "la": {
+          "value": 153784,
+          "source": "https://www.indeed.com/career/full-stack-developer/salaries/Los-Angeles--CA",
+          "collected": "2026-11 to 2026-12"
+        },
+        "national": {
+          "value": 137622,
+          "source": "https://www.indeed.com/career/full-stack-developer/salaries",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "label": "Built In (self-reported)",
+        "la": {
+          "value": 153586,
+          "source": "https://builtin.com/salaries/us/los-angeles-ca/full-stack-developer",
+          "collected": "2026-11 to 2026-12"
+        },
+        "national": {
+          "value": 162772,
+          "source": "https://builtin.com/salaries/us/full-stack-developer",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "label": "Salary.com (employer surveys)",
+        "la": {
+          "value": 113902,
+          "source": "https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca",
+          "collected": "2026-11 to 2026-12"
+        },
+        "national": {
+          "value": 103110,
+          "source": "https://www.salary.com/research/salary/listing/full-stack-web-developer-salary",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "label": "Payscale (self-reported)",
+        "la": {
+          "value": 108973,
+          "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/f7856772/Los-Angeles-CA",
+          "collected": "2026-11 to 2026-12"
+        },
+        "national": {
+          "value": 92320,
+          "source": "https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary",
+          "collected": "2026-11 to 2026-12"
+        }
+      }
+    ]
+  },
+  "trend": {
+    "note": "Median hourly pay, Los Angeles-Long Beach-Anaheim, from the BLS May wage survey; price index is the BLS CPI for the LA area (May reading).",
+    "unit": "USD per hour",
+    "priceIndexNow": {
+      "value": 360.965,
+      "source": "https://www.bls.gov/regions/west/cpi-summary/ro9xg01a.htm",
+      "collected": "2026-11 to 2026-12",
+      "label": "October 2026"
+    },
+    "years": [
+      {
+        "year": 2019,
+        "broadCategory": true,
+        "softwareDevs": {
+          "value": 57.9,
+          "source": "https://www.bls.gov/oes/2019/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 35.29,
+          "source": "https://www.bls.gov/oes/2019/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": {
+          "value": 56260,
+          "source": "https://www.bls.gov/oes/2019/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webJobs": {
+          "value": 7140,
+          "source": "https://www.bls.gov/oes/2019/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "priceIndex": {
+          "value": 274.479,
+          "source": "https://www.bls.gov/regions/west/news-release/2019/consumerpriceindex_losangeles_20190612.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2020,
+        "broadCategory": true,
+        "softwareDevs": {
+          "value": 57.24,
+          "source": "https://www.bls.gov/oes/2020/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 38.03,
+          "source": "https://www.bls.gov/oes/2020/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": {
+          "value": 60310,
+          "source": "https://www.bls.gov/oes/2020/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webJobs": {
+          "value": 7760,
+          "source": "https://www.bls.gov/oes/2020/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "priceIndex": {
+          "value": 276.842,
+          "source": "https://www.bls.gov/regions/west/news-release/2020/consumerpriceindex_losangeles_20200610.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2021,
+        "broadCategory": false,
+        "softwareDevs": {
+          "value": 61.39,
+          "source": "https://www.bls.gov/oes/2021/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 38.55,
+          "source": "https://www.bls.gov/oes/2021/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": {
+          "value": 49020,
+          "source": "https://www.bls.gov/oes/2021/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webJobs": {
+          "value": 4200,
+          "source": "https://www.bls.gov/oes/2021/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "priceIndex": {
+          "value": 287.62,
+          "source": "https://www.bls.gov/regions/west/news-release/2021/consumerpriceindex_losangeles_20210610.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2022,
+        "broadCategory": false,
+        "softwareDevs": {
+          "value": 65.36,
+          "source": "https://www.bls.gov/oes/2022/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 45.67,
+          "source": "https://www.bls.gov/oes/2022/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": {
+          "value": 53220,
+          "source": "https://www.bls.gov/oes/2022/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webJobs": {
+          "value": 2930,
+          "source": "https://www.bls.gov/oes/2022/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "priceIndex": {
+          "value": 310.649,
+          "source": "https://www.bls.gov/regions/west/news-release/2022/consumerpriceindex_losangeles_20220610.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2023,
+        "broadCategory": false,
+        "softwareDevs": {
+          "value": 73.83,
+          "source": "https://www.bls.gov/oes/2023/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 48.13,
+          "source": "https://www.bls.gov/oes/2023/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": {
+          "value": 58450,
+          "source": "https://www.bls.gov/oes/2023/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webJobs": {
+          "value": 3230,
+          "source": "https://www.bls.gov/oes/2023/may/oes_31080.htm",
+          "collected": "2026-11 to 2026-12"
+        },
+        "priceIndex": {
+          "value": 320.514,
+          "source": "https://www.bls.gov/regions/west/news-release/2023/consumerpriceindex_losangeles_20230613.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2024,
+        "broadCategory": false,
+        "softwareDevs": null,
+        "webDevs": null,
+        "softwareJobs": null,
+        "webJobs": null,
+        "priceIndex": {
+          "value": 332.956,
+          "source": "https://www.bls.gov/regions/west/news-release/2024/consumerpriceindex_losangeles_20240612.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      },
+      {
+        "year": 2025,
+        "broadCategory": false,
+        "softwareDevs": {
+          "value": 77.37,
+          "source": "https://www.onetonline.org/link/localwages/15-1252.00?zip=90001",
+          "collected": "2026-11 to 2026-12"
+        },
+        "webDevs": {
+          "value": 51.58,
+          "source": "https://www.onetonline.org/link/localwages/15-1254.00?zip=90001",
+          "collected": "2026-11 to 2026-12"
+        },
+        "softwareJobs": null,
+        "webJobs": null,
+        "priceIndex": {
+          "value": 343.01,
+          "source": "https://www.bls.gov/regions/west/news-release/2025/consumerpriceindex_losangeles_20250611.htm",
+          "collected": "2026-11 to 2026-12"
+        }
+      }
+    ]
+  },
+  "stageRates": {
+    "unit": "USD per hour",
+    "note": "Market rate by company stage, hourly W-2 pay. Derived from the Wellfound tiers and the postings in this file.",
+    "stages": {
+      "pre": {
+        "value": 55,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02",
+        "low": 35,
+        "high": 62,
+        "basis": "best estimate, not a measured number. Wellfound's lowest LA startup tier is $47/hr, and 5 entry-level and mid-level full-stack postings at LA startups with 10 people or fewer have a median of $60/hr. $55 sits between them",
+        "estimate": true,
+        "sources": [
+          "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+          "#early"
+        ]
+      },
+      "seed": {
+        "value": 66,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles",
+        "collected": "2026-12-02",
+        "low": 60,
+        "high": 87,
+        "basis": "Wellfound LA full-stack startup average, based on about 4 years of experience",
+        "estimate": false,
+        "sources": [
+          "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles"
+        ]
+      },
+      "a": {
+        "value": 76,
+        "source": "#jobs",
+        "collected": "2026-12-02",
+        "low": 72,
+        "high": 94,
+        "basis": "Entry/mid median, funded LA startups (my postings)",
+        "estimate": false,
+        "sources": [
+          "#jobs"
+        ]
+      },
+      "est": {
+        "value": 80,
+        "source": "#jobs",
+        "collected": "2026-12-02",
+        "low": 73,
+        "high": 89,
+        "basis": "Entry/mid median, established LA companies (my postings)",
+        "estimate": false,
+        "sources": [
+          "#jobs"
+        ]
+      }
+    }
+  }
+}

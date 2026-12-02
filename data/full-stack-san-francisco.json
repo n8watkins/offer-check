@@ -1,0 +1,165 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "san-francisco",
+  "cityName": "San Francisco",
+  "state": "CA",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 4,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 166125,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 131458,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02",
+        "low": 102000,
+        "high": 150000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 166125,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02",
+        "low": 160000,
+        "high": 175000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 229500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02",
+        "low": 200000,
+        "high": 265000
+      }
+    ],
+    "industries": [
+      {
+        "name": "Artificial Neural Networks",
+        "value": 262500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Mobile Payments",
+        "value": 240000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Business Services",
+        "value": 227500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "SwiftUI",
+        "value": 240000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Go",
+        "value": 210000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Kafka",
+        "value": 187500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Clojure",
+        "value": 187500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "ClojureScript",
+        "value": 187500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Kotlin",
+        "value": 170000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "GraphQL",
+        "value": 162000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Ruby on Rails",
+        "value": 160000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Solidity",
+        "value": 160000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "WebSockets",
+        "value": 150000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 115.613,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": {
+    "note": "Tech job openings over the 90 days to early September 2026, all tech roles.",
+    "openings": {
+      "value": 21533,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "companiesHiring": {
+      "value": 4167,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "changePct": {
+      "value": -14.7,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12",
+      "unit": "percent change from the previous 90 days"
+    },
+    "rank": {
+      "value": 1,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    }
+  }
+}
