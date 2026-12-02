@@ -97,28 +97,29 @@
   },
   "national": {
     "workSetup": {
-      "note": "U.S. median pay for tech roles by work setup, from daily.dev. The guide does not name its underlying source.",
+      "note": "Median total compensation for developers by work setup, from daily.dev's 2026 developer salary guide (section \"Remote vs On-Site Pay Differences\"). The guide cites Freelanly and Hakia rather than its own data and does not state a country beside the figures. Figures checked against the page on 2026-12-02.",
+      "measure": "median total compensation (base pay plus bonus and equity)",
       "unit": "USD per year",
       "rows": [
         {
           "label": "On-site",
           "value": 178500,
           "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
-          "collected": "2026-11 to 2026-12",
+          "collected": "2026-12-02",
           "vsOnsitePct": 0
         },
         {
           "label": "Hybrid",
           "value": 170000,
           "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
-          "collected": "2026-11 to 2026-12",
+          "collected": "2026-12-02",
           "vsOnsitePct": -4.8
         },
         {
           "label": "Remote",
           "value": 164000,
           "source": "https://recruiter.daily.dev/resources/2026-developer-salary-guide-benchmarks-role-location-hiring-platform/",
-          "collected": "2026-11 to 2026-12",
+          "collected": "2026-12-02",
           "vsOnsitePct": -8.1
         }
       ]
