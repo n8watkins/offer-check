@@ -1,0 +1,153 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "dallas",
+  "cityName": "Dallas",
+  "state": "TX",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 5,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 136208,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 106292,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02",
+        "low": 65000,
+        "high": 160000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 136208,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02",
+        "low": 102000,
+        "high": 180000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 206417,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02",
+        "low": 165000,
+        "high": 260000
+      }
+    ],
+    "industries": [
+      {
+        "name": "Technology",
+        "value": 215000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Artificial Intelligence",
+        "value": 165000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Real Estate",
+        "value": 26500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "C++",
+        "value": 215000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Node.js",
+        "value": 137000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "JavaScript",
+        "value": 130000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "React Native",
+        "value": 120000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "AWS",
+        "value": 117500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Python",
+        "value": 110000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "PostgreSQL",
+        "value": 110000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "TypeScript",
+        "value": 108000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 103.09,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": {
+    "note": "Tech job openings over the 90 days to early September 2026, all tech roles.",
+    "openings": {
+      "value": 6449,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "companiesHiring": {
+      "value": 1598,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    },
+    "changePct": {
+      "value": -26.5,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12",
+      "unit": "percent change from the previous 90 days"
+    },
+    "rank": {
+      "value": 8,
+      "source": "https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/",
+      "collected": "2026-11 to 2026-12"
+    }
+  }
+}

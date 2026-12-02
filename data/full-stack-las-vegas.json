@@ -1,0 +1,100 @@
+{
+  "role": "full-stack",
+  "roleName": "Full-stack developer",
+  "city": "las-vegas",
+  "cityName": "Las Vegas",
+  "state": "NV",
+  "wellfound": {
+    "publisher": "Wellfound hiring data",
+    "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+    "collected": "2026-12-02",
+    "unit": "USD per year",
+    "note": "Salaries that startups post on Wellfound. Wellfound updates the page monthly and gives no sample size.",
+    "experienceYears": {
+      "value": 4,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+      "collected": "2026-12-02"
+    },
+    "average": {
+      "value": 97500,
+      "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+      "collected": "2026-12-02"
+    },
+    "tiers": [
+      {
+        "id": "below",
+        "name": "Below average",
+        "value": 58750,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02",
+        "low": 25000,
+        "high": 100000
+      },
+      {
+        "id": "average",
+        "name": "Average",
+        "value": 97500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02",
+        "low": 65000,
+        "high": 123000
+      },
+      {
+        "id": "top",
+        "name": "Top of market",
+        "value": 132333,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02",
+        "low": 107000,
+        "high": 160000
+      }
+    ],
+    "industries": [
+      {
+        "name": "SaaS",
+        "value": 122500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Mobile Commerce",
+        "value": 122500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Mobile Application",
+        "value": 122500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "TypeScript",
+        "value": 102500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "AWS",
+        "value": 102500,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      },
+      {
+        "name": "Python",
+        "value": 65000,
+        "source": "https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas",
+        "collected": "2026-12-02"
+      }
+    ]
+  },
+  "livingCosts": {
+    "value": 100.215,
+    "source": "https://www.nurserecruiter.com/wiki/regional-price-parities/2024",
+    "collected": "2026-11 to 2026-12",
+    "unit": "BEA regional price parity 2024, all items, U.S. = 100"
+  },
+  "hiringDemand": null
+}
