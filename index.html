@@ -813,11 +813,11 @@ ul.src{display:grid;gap:10px;line-height:1.55;padding-left:1.2em}
 <section id="setup">
   <h2>Remote, hybrid or on-site</h2>
   <p class="sub">Remote jobs pay a bit less on average across the U.S., mostly because remote roles are spread across cheaper areas. At the same company and level, the gap is small.</p>
-  <h3>Nationally, median base pay for tech roles</h3>
+  <h3>Nationally, median total compensation for developers</h3>
   <div class="setup" id="natl" style="margin-bottom:28px"></div>
   <h3>In our Los Angeles postings (salaried roles)</h3>
   <div class="setup" id="lasetup"></div>
-  <p class="note">National figures from daily.dev's 2026 developer salary guide, which doesn't name its underlying source; treat them as indicative. The LA split is from the postings on this page where the work setup was listed, so it's a small sample and mixes levels.</p>
+  <p class="note">National figures are median total compensation (base pay plus bonus and equity), so they aren't directly comparable with the base salaries in the LA postings. They come from <span id="natlSrc"></span>, which cites other salary guides (Freelanly, Hakia) rather than its own data and doesn't state a country beside the figures; treat them as indicative. The LA split is from the postings on this page where the work setup was listed, so it's a small sample and mixes levels.</p>
 </section>
 
 <section id="postings">
@@ -1004,7 +1004,8 @@ function setSort(k){if(csort===k)cdir=-cdir;else{csort=k;cdir=k==='n'||k==='rpp'
 const NATL=IDX.national.workSetup.rows.map(x=>[x.label,x.value,x.vsOnsitePct]);
 const WS=Object.fromEntries(Object.entries(LAD.companies).filter(([,c])=>c.workSetup).map(([n,c])=>[n,c.workSetup[0]]));
 function drawSetup(){
-  $('natl').innerHTML=NATL.map(([l,v,p])=>'<div class="tl" style="--c:'+(l==='Remote'?'var(--sky)':l==='Hybrid'?'var(--gold)':'var(--rose)')+'"><span class="k">'+l+'</span><span class="h">'+usd(v)+'</span><p>'+(p?'<b>'+p+'%</b> vs. on-site':'Baseline')+' · about $'+Math.round(v/2080)+'/hr</p></div>').join('');
+  $('natl').innerHTML=NATL.map(([l,v,p])=>'<div class="tl" style="--c:'+(l==='Remote'?'var(--sky)':l==='Hybrid'?'var(--gold)':'var(--rose)')+'"><span class="k">'+l+'</span><span class="h">'+usd(v)+'</span><p>'+(p?'<b>'+p+'%</b> vs. on-site':'Baseline')+' · base pay plus bonus and equity</p></div>').join('');
+  {const w=IDX.national.workSetup;$('natlSrc').innerHTML='<a href="'+esc(w.rows[0].source)+'" target="_blank" rel="noopener">daily.dev’s 2026 developer salary guide&nbsp;↗</a> (viewed '+esc(longDate(w.rows[0].collected))+')';}
   const sal=JOBS.filter(d=>d.u==='yr'&&WS[d.c]);
   $('lasetup').innerHTML=[['o','On-site'],['h','Hybrid'],['r','Remote']].map(([k,l])=>{const a=sal.filter(d=>WS[d.c]===k),m=avg(a.map(mid));return '<div class="tl" style="--c:'+(k==='r'?'var(--sky)':k==='h'?'var(--gold)':'var(--rose)')+'"><span class="k">'+l+' · '+a.length+' postings</span><span class="h">$'+Math.round(m)+'/hr</span><p>About '+usd(m*2080)+'/yr average midpoint</p></div>'}).join('');
 }
