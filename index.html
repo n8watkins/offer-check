@@ -1,0 +1,1598 @@
+<meta charset="utf-8">
+<title>Hourly Pay Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool and a guide
+   IDEA a pay stub you can dial, then a short guidebook that uses your rate in every example, with every posting linked
+   PICTURE take-home bars per rate; a bill-rate split bar for recruiters; range strips of real LA postings by company type
+   COLOUR plum-black ground, white ink, rose accent (you), sky for contract, gold for key facts
+   TYPE Inter Tight 300 large figures + Inter
+   LAYOUT sticky contents rail left on laptop, sections in a column; phone: contents as a scrolling chip row at top */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24172b;--line:#3a2a42;--ink:#fff;--mute:#c9bcd2;--rose:#ff8fa3;--dusk:#8f7aa8;--sky:#8fd3ff;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--sky)}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1400px;margin:0 auto;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));gap:32px}
+nav.toc{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));align-self:start;padding-top:56px;padding-bottom:24px;max-height:calc(100vh - 58px);overflow:auto}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px}
+.tl{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c,var(--rose));border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+.tl .k{font-size:13px;color:var(--mute);font-weight:500}
+.tl .h{font:400 21px/1.25 "Inter Tight",sans-serif}
+.tl .h b{color:var(--c,var(--rose));font-weight:500}
+.tl p{margin:0;font-size:14px;color:var(--mute)}
+.tl p b{color:var(--ink);font-weight:500}
+.tl a{font-size:13px}
+.city{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.city:last-child{border-bottom:none}
+.city.la .cn{color:var(--rose);font-weight:600}
+.city .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.city .v small{display:block;color:var(--mute);font-size:12px}
+.clane{position:relative;height:22px}
+.clane .rg{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--line)}
+.clane .dot{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;background:var(--dusk);transform:translateX(-50%);border:2px solid var(--panel)}
+.city.la .dot{background:var(--rose)}
+.clane .tick{position:absolute;top:5px;width:2px;height:12px;background:var(--mute);transform:translateX(-50%)}
+.cplot{position:relative}
+.cplot .you{top:24px;bottom:0}
+.cscale{position:relative;height:20px;font-size:12px;color:var(--mute);margin-left:124px;margin-right:106px}
+.cscale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cbody{position:relative}
+.cbody .you{top:0;bottom:0}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.setup .tl .h{font-size:34px;font-weight:300}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{position:relative}
+.q h3{margin-bottom:12px}
+.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-weight:700;font-size:13px;margin-bottom:10px}
+.cost[hidden]{display:none}
+.save{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.save label{display:block;font-weight:500;margin-bottom:8px}
+.saverow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.saverow input{font:16px Inter,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;flex:1 1 12em;max-width:22em}
+.saverow input:focus{outline:2px solid var(--rose);outline-offset:1px}
+.btn{font:600 15px Inter,sans-serif;background:var(--rose);color:#1a0f1f;border:none;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pills button.ghost{border-style:dashed}
+.offers td{font-size:14px}
+.offwrap{padding:0;overflow:visible}
+.offers{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+.offers th,.offers td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}
+.offers .rl{background:var(--panel);text-align:left;color:var(--mute);font-weight:500;font-size:13px;width:20%}
+.offers thead th{vertical-align:bottom;text-align:right;font-size:13px;color:var(--ink);font-weight:400}
+@media(max-width:600px){.offers th,.offers td{padding:8px 5px;font-size:12px}.offers .rl{width:30%}.offers tr.hi td{font-size:13px}}
+.offers thead th span{color:var(--mute);font-size:12px}
+.offers .me{background:color-mix(in srgb,var(--rose) 10%,var(--panel))}
+.offers thead th.me{border-top:3px solid var(--rose)}
+.offers tr.sec th,.offers tr.sec td{border-top:2px solid var(--line)}
+.offers tr.hi td{font-size:15px}
+.offers .act{margin-top:6px}
+.offcards{display:none;gap:12px}
+.ofc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ofc.me{border-top:3px solid var(--rose)}
+.ofh{display:grid;margin-bottom:8px}
+.ofh span{color:var(--mute);font-size:13px}
+.ofc dl{display:grid;grid-template-columns:auto auto;gap:6px 12px;margin:0;font-size:14px}
+.ofc dt{color:var(--mute)}
+.ofc dd{margin:0;text-align:right}
+.ofc dd.big{font:500 20px "Inter Tight",sans-serif;color:var(--rose)}
+.ofc .act button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;margin:10px 6px 0 0}
+@media(max-width:600px){.offwrap{display:none}.offcards{display:grid}}
+.tagd{font-size:11px;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:2px 8px}
+.offers .act button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;margin-left:4px}
+.offers .act button:hover{border-color:var(--rose)}
+.pos{color:#8fe3a8}.negv{color:var(--rose)}
+@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr)}}
+.tip{position:fixed;z-index:50;background:#2e1f36;border:1px solid var(--dusk);border-radius:10px;padding:12px 14px;display:grid;gap:4px;font-size:13px;color:var(--mute);box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.tip b{color:var(--ink);font-size:14px}
+.tip span{color:var(--ink)}
+.ecos{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:16px}
+.eco{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--rose);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.eh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.eh h3{margin:0;font-size:20px}
+.ew{margin:0;font-size:14px}
+.eco dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:13px}
+.eco dt{color:var(--mute)}
+.eco dd{margin:0}
+.enote{margin:0;font-size:12px;color:var(--gold)}
+.ef{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;padding-top:8px;border-top:1px solid var(--line)}
+@media(min-width:1000px){.tldr .tl:first-child{grid-column:span 2}}
+@media(max-width:600px){.city{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.city .clane{grid-column:1/-1;order:3}.cscale{margin-left:0;margin-right:0}}
+.toc .brand{font:500 15px "Inter Tight",sans-serif;margin:0 0 14px;color:var(--mute)}
+.toc a{display:block;color:var(--mute);text-decoration:none;font-size:14px;padding:5px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--rose);font-weight:500}
+.toc .rate{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--mute)}
+.toc .rate b{display:block;font:300 26px "Inter Tight",sans-serif;color:var(--rose)}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tbin{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px max(3vw,16px)}
+.logo{font:600 17px "Inter Tight",sans-serif;color:var(--rose);white-space:nowrap;text-decoration:none}
+.pnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pnav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.pnav a:hover{color:var(--ink);background:var(--panel)}
+.pnav a.on{color:#1a0f1f;background:var(--rose)}
+main>section[hidden]{display:none}
+main>section.first{border-top:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:16px;margin:0 0 24px}
+.back{display:inline-block;margin-bottom:18px;font-size:14px}
+.golink{white-space:nowrap;font-weight:500}
+.brow .cn{display:grid}
+.brow .cn small{color:var(--mute);font-size:12px}
+.brow .cn a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute);justify-self:start}
+.brow.out .dot{background:var(--line)}
+.brow.out .cn a,.brow.out .v{color:var(--mute)}
+.mline{position:absolute;top:-10px;bottom:-10px;width:0;border-left:2px dashed var(--gold)}
+.brow{grid-template-columns:minmax(0,260px) minmax(0,1fr) 100px}
+.bgrp h3{margin-bottom:4px}
+.bgrp .brow:last-child{border-bottom:none}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) auto}.brow .clane{grid-column:1/-1;order:3}#bPlot .cscale{margin-left:0!important;margin-right:0!important}}
+.ctab td{vertical-align:top}
+.thb{font:inherit;font-size:13px;color:var(--mute);background:none;border:none;padding:0;cursor:pointer;text-align:left}
+.thb:hover{color:var(--ink)}
+th.sorted .thb{color:var(--gold);font-weight:600}
+.ctab td.sorted{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.rk{color:var(--mute);width:2em}
+.spbox{margin-bottom:18px;padding:16px 18px;border-left:4px solid var(--sky)}
+.spbox label{display:block;margin-bottom:10px;font-size:15px}
+.sprow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.thsrc{display:block;font-size:11px;color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--line);margin-top:3px;font-weight:400}
+.thsrc:hover{color:var(--sky)}
+.cite{white-space:nowrap;font-size:11px;color:var(--sky);text-decoration:none;vertical-align:1px}
+.srcs ol{margin:0;padding-left:20px;font-size:14px;color:var(--mute);display:grid;gap:8px}
+.srcs ol b{color:var(--ink);font-weight:500}
+.srcs li:target{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:6px}
+.cshelp{padding:14px 18px;margin-bottom:16px;font-size:14px;border-left:4px solid var(--gold)}
+.cshelp span{color:var(--mute)}
+.dl{font-size:13px}
+.mb{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden;min-width:80px}
+.mb i{display:block;height:100%;border-radius:3px}
+.cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:16px}
+.ovs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.ov{display:grid;gap:8px;align-content:start;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:22px;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.ov:hover{border-color:var(--c)}
+.ov:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ov .k{font-size:13px;color:var(--mute)}
+.ov h3{margin:0;font-size:22px}
+@media(min-width:1000px){.ovs{grid-template-columns:repeat(6,minmax(0,1fr))}.ov{grid-column:span 2}.ov:nth-child(n+4){grid-column:span 3}}
+.ov dl{display:grid;grid-template-columns:minmax(8em,1fr) minmax(0,auto);gap:6px 12px;margin:4px 0 0;font-size:14px}
+.ov dt{color:var(--mute)}
+.ov dd{margin:0;text-align:right;font-weight:500}
+.ov .go{color:var(--c);font-weight:600;font-size:14px;margin-top:4px}
+.srows{display:grid;gap:6px;margin-top:6px}
+.srow{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;align-items:center;gap:12px;font-size:14px;border-radius:8px;padding:3px 6px;cursor:pointer}
+.srow:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.srow .r{color:var(--mute);white-space:nowrap}
+.srow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.srow.on .r,.srow.on .v{color:var(--ink);font-weight:600}
+.stk{display:flex;height:34px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--line) 50%,transparent)}
+.sg{height:100%;transition:width .25s ease;outline:none;min-width:0}
+.sg:focus-visible{box-shadow:inset 0 0 0 2px #fff}
+.sn{background:var(--dusk);display:flex;align-items:center;padding-left:10px;overflow:hidden}
+.sn span{font-size:13px;font-weight:600;color:#1a0f1f;white-space:nowrap}
+.st{background:color-mix(in srgb,var(--gold) 70%,var(--bg))}
+.so{background:color-mix(in srgb,var(--sky) 70%,var(--bg))}
+.srow.on .sn{background:var(--rose)}
+.srow.on .st{background:var(--gold)}
+.srow.on .so{background:var(--sky)}
+.sg:hover{filter:brightness(1.15)}
+.keyr{margin-left:auto;font-size:12px}
+.tipt{width:100%;margin-top:6px;font-size:13px}
+.tipt td{padding:2px 0;border:none;color:var(--ink)}
+.tipt td+td{text-align:right;font-variant-numeric:tabular-nums}
+.tipt tr.tot td{border-top:1px solid var(--line);padding-top:5px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.sg{transition:none}}
+@media(max-width:600px){.srow{grid-template-columns:48px minmax(0,1fr) 70px;gap:8px;font-size:12px}.stk{height:28px}.keyr{margin-left:0}}
+.mrate{margin-top:16px;border-left:4px solid var(--gold)}
+.mrh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.mrh h3{margin:0}
+.role{font-size:13px;color:var(--mute)}
+.mrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mr{display:grid;gap:4px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.mr.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--bg))}
+.mr .k{font-size:13px;color:var(--mute)}
+.mr .h{font:300 30px/1.05 "Inter Tight",sans-serif;white-space:nowrap}
+.mr.on .h{color:var(--gold)}
+.mr .y{font-size:12px;color:var(--mute)}
+.mr .d{font-size:13px;font-weight:500}
+.mr .use{justify-self:start;margin-top:6px;font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mr .use:hover{border-color:var(--gold)}
+@media(max-width:900px){.mrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.srcl{display:block;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.5}
+.srcl a{color:var(--sky)}
+.srcl a,.thsrc,.cite,.tl a,.ov .go,.fact a{white-space:nowrap}
+.srcl a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+
+.help .srcl{display:inline;font-size:inherit;margin:0}
+.ov .go{text-decoration:none}
+.mini{display:grid;grid-template-columns:auto auto;gap:6px 10px;margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+.mini dt{color:var(--mute)}
+.mini dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini dd.hi{color:var(--rose);font-weight:600}
+.toc .rate a.minilink{display:inline;border:none;padding:0;color:var(--sky);font-size:13px}
+main{min-width:0}
+section{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line);scroll-margin-top:72px}
+section:first-child{border-top:none}
+h1{font:300 clamp(32px,5vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:300 clamp(28px,4vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h3{font:500 18px/1.3 "Inter Tight",sans-serif;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:72ch}
+.uses{display:inline-block;font-size:13px;color:var(--rose);border:1px solid color-mix(in srgb,var(--rose) 45%,var(--line));border-radius:999px;padding:3px 10px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stack{display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.ctl{margin-bottom:18px}
+.ctl:last-child{margin-bottom:0}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:500;margin-bottom:4px}
+.ctl output{font:500 22px "Inter Tight",sans-serif;color:var(--rose);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--rose) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--rose) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--rose);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--rose)}
+input[type=range]:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:42px}
+.pills button:hover{border-color:var(--rose)}
+.pills button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+.pills button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.help{color:var(--mute);font-size:14px;margin:8px 0 16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:18px 0 8px}
+.fig-n{font:300 clamp(26px,3.4vw,36px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fig-n.big{font-size:clamp(38px,5.5vw,58px);color:var(--rose)}
+.fig-l{color:var(--mute);font-size:14px}
+.take{color:var(--mute);font-size:14px;margin:0 0 22px}
+.take b{color:var(--ink);font-weight:600}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;align-items:center;gap:10px;font-size:14px;cursor:pointer;border-radius:6px;padding:2px 4px}
+.row:hover{background:var(--panel)}
+.row .r{color:var(--mute);white-space:nowrap}
+.track{position:relative;height:22px}
+.gross,.net{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width .25s ease}
+.gross{background:var(--line)}
+.net{background:var(--dusk)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.row.on .net{background:var(--rose)}
+.row.on .gross{background:color-mix(in srgb,var(--rose) 30%,var(--bg))}
+.row.on .r,.row.on .v{color:var(--ink);font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.net-c{color:var(--rose);font-weight:600}
+tr.on td{background:color-mix(in srgb,var(--rose) 10%,transparent)}
+.brk td{border-bottom:none;padding:4px 0}
+.brk td+td{padding-left:12px}
+.brk tr.tot td{border-top:1px solid var(--line);padding-top:8px;font-weight:600}
+.costs{display:grid;gap:14px}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.cost .lab{font-weight:500}
+.cost .why{grid-column:1/-1;color:var(--mute);font-size:13px}
+.num{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.num input{font:16px Inter,sans-serif;width:5.2em;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.num input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.num span{color:var(--mute);font-size:14px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.ans:first-child{padding-top:0}
+.ans:last-child{border-bottom:none;padding-bottom:0}
+.ans .who{font-weight:500}
+.ans .eq{font:300 clamp(28px,4vw,40px)/1.05 "Inter Tight",sans-serif;color:var(--sky);white-space:nowrap}
+.ans .eq.w{color:var(--rose)}
+.ans .d{grid-column:1/-1;color:var(--mute);font-size:14px}
+.ans .d b{color:var(--ink)}
+.vbar{display:grid;gap:10px}
+.vrow{display:grid;gap:4px;font-size:14px}
+.vrow .top{display:flex;justify-content:space-between;gap:10px}
+.vrow .top span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vtrack{height:14px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.vtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:14px}
+.ben td:first-child{font-weight:500;color:var(--ink);min-width:7em}
+.ben td{color:var(--mute);font-size:14px}
+.ben td b{color:var(--ink);font-weight:500}
+.split{display:flex;height:52px;border-radius:8px;overflow:hidden;margin:12px 0}
+.split div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1a0f1f;white-space:nowrap;overflow:hidden;transition:flex-basis .25s ease}
+.legend{width:100%}
+.legend td{padding:6px 0;border-bottom:1px solid var(--line)}
+.legend td.n{padding-left:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.legend tr.tot td{font-weight:600;border-bottom:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.fact .q{font-weight:500}
+.fact .big{font:300 clamp(34px,4vw,44px)/1 "Inter Tight",sans-serif;color:var(--gold);white-space:nowrap}
+.fact p{margin:0;font-size:14px;color:var(--mute)}
+.fact p b{color:var(--ink);font-weight:500}
+.fact small{font-size:12px;color:var(--mute)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+.types h3{margin-bottom:6px}
+.types ul,.plain{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.types li,.plain li{margin:4px 0}
+.types li b,.plain li b{color:var(--ink);font-weight:500}
+.avg{margin-bottom:24px}
+.grp{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c,var(--dusk));border-radius:14px;padding:24px;margin-bottom:24px}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:4px}
+.ghead h3{margin:0;font-size:22px}
+.ghead .gavg{font:500 17px "Inter Tight",sans-serif;color:var(--c,var(--ink));white-space:nowrap}
+.gsub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.grp .job .t{background:var(--panel)}
+.plot{position:relative;padding-top:20px;padding-bottom:22px}
+.avgline{position:absolute;top:40px;bottom:22px;width:0;border-left:2px dashed var(--gold);pointer-events:none;z-index:0}
+.avglab{position:absolute;bottom:0;font-size:12px;color:var(--gold);font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.scale{position:relative;height:20px;margin:0 0 4px;font-size:12px;color:var(--mute)}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}
+.scale span:last-child{transform:translateX(-100%)}
+.job{display:grid;gap:3px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.job .t{position:relative;z-index:1;justify-self:start;max-width:100%;background:var(--bg);padding-right:8px;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .t a{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px dotted var(--mute)}
+.lane{position:relative;height:12px}
+.lane .rg{position:absolute;top:2px;height:8px;border-radius:4px;background:var(--dusk)}
+.lane .rg.em{background:var(--sky)}
+.you{position:absolute;top:40px;bottom:0;width:2px;background:var(--rose);pointer-events:none;z-index:0}
+.youlab{position:absolute;top:0;font-size:12px;color:var(--rose);font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--line);white-space:nowrap}
+.tag.em{background:color-mix(in srgb,var(--sky) 30%,var(--bg))}
+.filters{margin-bottom:12px}
+.postings td{font-size:13px}
+.postings td a{white-space:nowrap}
+.note{color:var(--mute);font-size:13px;margin-top:18px;max-width:80ch}
+.src{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.src li{margin:6px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gross,.net,.split div{transition:none}}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.tbin{gap:12px}.logo{display:none}nav.toc{display:none!important}.page{grid-template-columns:minmax(0,1fr);gap:0}
+ nav.toc{position:sticky;top:0;z-index:5;padding:10px 0;max-height:none;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(3vw,16px));padding-inline:max(3vw,16px)}
+ .toc .brand,.toc .rate{display:none}
+ .toc a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;scroll-snap-align:start;white-space:nowrap}
+ .toc a.on{border-color:var(--rose)}
+ section{scroll-margin-top:64px}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.grid>.stack{order:2}.grid>.out{order:1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}
+ .stackt thead{display:none}.stackt tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stackt td{display:flex;justify-content:space-between;gap:12px;border:none;padding:2px 0;text-align:right}.stackt td::before{content:attr(data-l);color:var(--mute);text-align:left}.stackt td.n{white-space:normal}}
+main a,.side a{white-space:nowrap}
+.srcs a,#sources li a,.note a{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+td a,.ctab td a.cite{display:inline!important;overflow:visible!important;width:auto!important;max-width:none!important;flex-shrink:0}
+.ttip{position:absolute;z-index:5;width:230px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
+.mrt{font:400 clamp(22px,2.6vw,28px)/1.15 "Inter Tight",sans-serif;margin:2px 0 0;letter-spacing:-.01em}
+#ask .askPri{margin:0 0 14px;padding-left:1.3em;line-height:1.6}
+#ask .askPri li{margin-bottom:6px}
+.askBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.abtn{font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.abtn:hover{border-color:var(--rose)}
+.askBar span{margin-right:auto;color:var(--mute)}
+.askG{border-top:3px solid var(--c);margin-top:16px}
+.askG h3{margin-top:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.askG ul{list-style:none;margin:0;padding:0}
+.askG li{border-bottom:1px solid var(--line)}
+.askG li:last-child{border-bottom:none}
+.askG label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer}
+.askG input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--rose)}
+.askG label b{font-weight:500}
+.askG input:checked+span b{color:var(--mute);text-decoration:line-through}
+.askG small{display:block;color:var(--mute);font-size:13px;margin-top:3px;line-height:1.5}
+.askN{width:100%;margin-top:10px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;box-sizing:border-box}
+.aiBox{margin:12px 0 4px;padding:14px;border:1px dashed var(--line);border-radius:10px}
+.aiBox .sprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.likely{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:4px}
+.likely ul{margin:6px 0 0;padding-left:1.2em;line-height:1.55;font-size:14px}
+.likely li{margin-bottom:4px}
+.lk{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.askGen{margin-top:24px}
+.askGen summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.gi{width:18px;height:18px;flex:none;fill:none;stroke:var(--c,currentColor);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;vertical-align:-3px}
+.hi{width:.9em;height:.9em;fill:none;stroke:var(--rose);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:.35em;vertical-align:-.08em}
+.gt{display:inline-flex;align-items:center}
+.pri{display:inline-block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin:0 0 6px;line-height:1.5}
+.pri.p1{color:var(--rose)}.pri.p2{color:var(--gold)}.pri.p3{color:var(--mute);opacity:.85}
+.askG label>span{display:block}
+.askG label b{display:block}
+.abtn.prim{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.steps.panel{padding:26px 28px;gap:22px}
+.steps li{gap:16px}
+.steps li::before{flex:none}
+.steps span{display:block;margin-top:4px;line-height:1.55}
+ul.src{display:grid;gap:10px;line-height:1.55;padding-left:1.2em}
+.likely ul{list-style:disc}
+.askTop .askPri li{padding-left:4px}
+.likely li{border:none!important}
+.recP{border-top:3px solid var(--rose);margin-bottom:18px}
+.recH{font:400 clamp(22px,2.8vw,30px)/1.25 "Inter Tight",sans-serif;margin:8px 0 18px;letter-spacing:-.01em}
+.recH em{font-style:normal;color:var(--rose);white-space:nowrap}
+.recT tr.on td{background:color-mix(in srgb,var(--rose) 10%,transparent)}
+.recG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:22px}
+.recG h3{display:flex;align-items:center;margin:0 0 8px;font-size:16px}
+.recG ul{margin:0;padding-left:1.2em;line-height:1.6;display:grid;gap:6px}
+.recOT{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);line-height:1.6}
+.recOT .gi{margin-top:3px}
+</style>
+
+<header class="topbar"><div class="tbin">
+  <a class="logo" href="#home">Offer check</a>
+  <nav class="pnav" id="pnav" aria-label="Pages">
+    <a href="#home" data-p="home">Your offer</a>
+    <a href="#la-market" data-p="la-market">Market pay</a>
+    <a href="#startups" data-p="startups">Startups</a>
+    <a href="#contracts" data-p="contracts">Contracts and recruiters</a>
+    <a href="#jobs" data-p="jobs">All LA postings</a>
+    <a href="#notes" data-p="notes">Method and sources</a>
+  </nav>
+</div></header>
+<div class="page">
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="brand" id="tocTitle">On this page</p>
+  <div id="tocLinks"></div>
+  <div class="rate">Your rate<b id="tocRate">$50/hr</b><span id="tocHrs">40 hrs a week</span>
+    <dl class="mini" id="tocMini"></dl>
+    <a href="#calc" class="minilink">Change →</a></div>
+</nav>
+<main>
+
+
+
+<section id="calc">
+  <h1>Pay calculator</h1>
+  <p class="sub">Answer three questions, then fine-tune the numbers. California, filing single, standard deduction. Everything else on the page uses these settings.</p>
+  <div class="qs">
+    <div class="panel q"><span class="qn">1</span><h3>What kind of company?</h3>
+      <div class="pills" id="stage">
+        <button type="button" data-s="pre">Pre-seed (about 3 people)</button>
+        <button type="button" data-s="seed">Seed</button>
+        <button type="button" data-s="a">Series A and later</button>
+        <button type="button" data-s="est">Established company</button>
+        <button type="button" data-s="custom" disabled style="opacity:.6">Custom</button>
+      </div>
+      <p class="help" id="stageHelp" style="margin-bottom:0"></p>
+    </div>
+    <div class="panel q"><span class="qn">2</span><h3>How are you paid?</h3>
+      <div class="pills" id="modes">
+        <button type="button" data-m="w2" aria-pressed="true">Employee (W-2)</button>
+        <button type="button" data-m="ag">Contract via agency (W-2)</button>
+        <button type="button" data-m="c">Independent (1099)</button>
+      </div>
+      <p class="help" id="modehelp" style="margin-bottom:0"></p>
+    </div>
+  </div>
+  <div class="panel mrate" id="mrate">
+    <div class="mrh"><div><span class="role">Market rate for this role</span><h3 class="mrt">Full-stack developer · Los Angeles</h3></div><span class="role">By company stage, hourly W-2 pay</span></div>
+    <div class="mrs" id="mrs"></div>
+    <p class="help" id="mrNote" style="margin:12px 0 0"></p>
+  </div>
+  <div class="two" style="margin-top:24px">
+    <div class="panel">
+      <h3>Your rate and hours</h3>
+      <div class="ctl">
+        <label for="rate">Hourly rate <output id="rateO">$50</output></label>
+        <input id="rate" type="range" min="20" max="120" step="1" value="50">
+      </div>
+      <div class="ctl">
+        <label for="hours">Hours per week <output id="hoursO">40</output></label>
+        <input id="hours" type="range" min="5" max="60" step="1" value="40">
+        <div class="pills" id="hp">
+          <button type="button" data-h="20">20 hrs</button>
+          <button type="button" data-h="30">30 hrs</button>
+          <button type="button" data-h="40">40 hrs</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 id="costH">Costs for this setup</h3>
+      <div class="costs">
+        <div class="cost" data-modes="w2"><span class="lab">Does the company pay for your health insurance?</span><div class="pills" id="cover" style="grid-column:1/-1"><button type="button" data-c="1">Yes, it's covered</button><button type="button" data-c="0">No, I pay for it</button></div><span class="why">Series A and later and established companies usually cover it. A 3-person pre-seed usually doesn't have a plan yet.</span></div>
+        <div class="cost" data-modes="w2 ag c" id="hCostRow"><span class="lab">Health insurance cost</span><span class="num"><span>$</span><input id="hCost" type="number" min="0" step="10" value="400" inputmode="numeric"><span>/mo</span></span><span class="why" id="hCostW">What a plan costs you when you buy it yourself.</span></div>
+        <div class="cost" data-modes="w2 ag c"><span class="lab" id="ptoL">Paid time off</span><span class="num"><input id="pto" type="number" min="0" max="10" step="1" value="1" inputmode="numeric"><span>weeks</span></span><span class="why" id="ptoW">Holidays plus vacation, paid.</span></div>
+        <div class="cost" data-modes="w2"><span class="lab">401(k) match</span><span class="num"><input id="k401" type="number" min="0" max="10" step="1" value="0" inputmode="numeric"><span>%</span></span><span class="why">Money the company adds to your retirement savings. Most pre-seed and seed startups don't offer it.</span></div>
+        <div class="cost" data-modes="ag c"><span class="lab">Gaps between contracts</span><span class="num"><input id="gap" type="number" min="0" max="20" step="1" value="0" inputmode="numeric"><span>weeks/yr</span></span><span class="why">Weeks with no contract and no pay. Zero if the contract runs all year.</span></div>
+        <div class="cost" data-modes="c"><span class="lab">Freelance running costs</span><span class="num"><span>$</span><input id="biz" type="number" min="0" step="25" value="100" inputmode="numeric"><span>/mo</span></span><span class="why">As an independent contractor you pay for your own laptop, software, accountant and business license. Employees don't.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+      <h3 style="margin:0">Your take-home</h3>
+      <div class="pills" id="tabs">
+        <button type="button" data-w="4.333333">1 month</button>
+        <button type="button" data-w="13">3 months</button>
+        <button type="button" data-w="26">6 months</button>
+        <button type="button" data-w="52" aria-pressed="true">1 year</button>
+      </div>
+    </div>
+    <div class="figs">
+      <div><div class="fig-n big" id="net">$0</div><div class="fig-l" id="netL">take-home over 1 year</div></div>
+      <div><div class="fig-n" id="gross">$0</div><div class="fig-l">pay before anything comes out</div></div>
+      <div><div class="fig-n" id="tx">$0</div><div class="fig-l">taxes</div></div>
+      <div><div class="fig-n" id="oc">$0</div><div class="fig-l">health and other costs</div></div>
+    </div>
+    <p class="take" id="take"></p>
+    <form class="save" id="saveF">
+      <label for="offName">Save this as an offer to compare</label>
+      <div class="saverow"><input id="offName" type="text" maxlength="40" placeholder="e.g. Startup offer"><button type="submit" class="btn">Save offer</button><a href="#offers">Compare saved offers ↓</a></div>
+      <p class="help" id="saveMsg" style="margin:6px 0 0"></p>
+    </form>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <h3 id="ch">Take-home at each rate</h3>
+    <div class="key"><span><i style="background:var(--rose)"></i>Take-home</span><span><i style="background:var(--gold)"></i>Taxes</span><span><i style="background:var(--sky)"></i>Health and other costs</span><span class="keyr">Right: total pay before anything comes out · hover or tap a segment for details</span></div>
+    <div class="srows" id="rows"></div>
+  </div>
+  <div class="two" style="margin-top:24px">
+    <div class="panel">
+      <h3 id="bh">Where the money goes</h3>
+      <table class="brk" id="brk"></table>
+    </div>
+    <div class="panel">
+      <h3>By time period</h3>
+      <div class="scroll"><table id="plan"></table></div>
+    </div>
+  </div>
+  <p class="note">Taxes: 2026 federal brackets, Social Security and Medicare, California income tax (2025 brackets) and California SDI (about 1.3%) on W-2 pay. Independent contractors pay the full 15.3% self-employment tax, deduct half, and get the 20% federal pass-through (QBI) deduction. Contract setups are paid only for weeks worked, so time off and gaps are unpaid. A 401(k) match is shown separately because it goes into savings, not your paycheck. Not tax advice.</p>
+</section>
+
+<section id="offers">
+  <h2>Compare offers</h2>
+  <p class="sub">Your offer next to the two things worth asking for, and two LA benchmarks. Save more from the calculator above and they appear as extra columns. “Total value” is take-home pay plus any 401(k) match. When the company pays for health insurance, that saving already shows up in take-home.</p>
+  <div class="pills" style="margin-bottom:16px">
+    <button type="button" class="ghost" id="toggleDef">Hide example offers</button>
+    <button type="button" class="ghost" id="clearOff">Clear saved offers</button>
+  </div>
+  <div class="panel scroll offwrap"><table class="offers" id="offT"></table></div>
+  <div class="offcards" id="offC"></div>
+  <p class="note">Examples update with your calculator settings. Market examples use the LA figures from the Market pay page with each stage's typical benefits. Saved offers stay in this browser only.</p>
+</section>
+
+<section id="tldr">
+  <h2>What it all means for your offer</h2>
+  <p class="sub">The headlines from every page, worked out at your rate. Change the calculator and these update. Market data is for the Los Angeles area.</p>
+  <div class="tldr" id="tl"></div>
+</section>
+
+<section id="checklist">
+  <h2>What else to check before you sign</h2>
+  <p class="sub">Things offer guides and calculators (Secfi, Carta, Holloway, Human Interest) tell people to look at, that the numbers above don't capture yet. The first two matter most for you.</p>
+  <div class="cks" id="cks"></div>
+  <p class="note">Not legal or tax advice. For the equity and side-business points, a short call with an employment lawyer before signing is cheap insurance.</p>
+</section>
+
+<section id="overview">
+  <h2>Dig deeper</h2>
+  <p class="sub">Each page in one card. Open one for the full detail.</p>
+  <div class="ovs" id="ovs"></div>
+</section>
+
+<section id="market">
+  <h2>What LA job postings pay</h2>
+  <span class="uses">My own sample · Los Angeles area · postings live Nov–Dec 2026</span>
+  <p class="sub" id="mkSub"></p>
+  <div class="panel scroll avg"><table id="avgT" class="stackt"></table></div>
+  <div class="two">
+    <div class="grp" style="--c:var(--rose)"><div class="ghead"><h3>Early-stage startups</h3><span class="gavg" id="aSE"></span></div><p class="gsub">Seed stage or 1–50 people, from Wellfound, Y Combinator and job boards. Closest to your offer. Some Wellfound listings are 1–3 months old. <a href="#startups" class="golink">Open the page on these 14 companies →</a></p><div class="plot" id="pSE"></div></div>
+    <div class="grp" style="--c:#ff6b8b"><div class="ghead"><h3>Late-stage startups</h3><span class="gavg" id="aSL"></span></div><p class="gsub">Series B and later, each with $67M to over $1B raised. They pay close to big-company rates.</p><div class="plot" id="pSL"></div></div>
+  </div>
+  <div class="two">
+    <div class="grp" style="--c:#c9a7ff"><div class="ghead"><h3>Established companies</h3><span class="gavg" id="aE"></span></div><p class="gsub">Public companies and large private firms.</p><div class="plot" id="pE"></div></div>
+    <div>
+      <div class="grp" style="--c:var(--sky)"><div class="ghead"><h3>Contract jobs through agencies</h3><span class="gavg" id="aC"></span></div><p class="gsub">Hourly pay. The agency employs you and keeps a markup on every hour. Most contract postings don't list pay.</p><div class="plot" id="pC"></div></div>
+      <div class="grp" style="--c:var(--gold)"><div class="ghead"><h3>Permanent jobs filled by recruiters</h3><span class="gavg" id="aR"></span></div><p class="gsub">Annual salary converted to hourly. All five are senior roles.</p><div class="plot" id="pR"></div></div>
+    </div>
+  </div>
+  <div class="key"><span><i style="background:var(--sky)"></i>Entry or mid level</span><span><i style="background:var(--dusk)"></i>Senior and above</span><span><i style="background:var(--rose);width:3px"></i>Your rate</span><span><i style="background:var(--gold);width:3px"></i>Group median</span></div>
+  <div class="panel" style="margin-top:20px"><h3>Recruiter-filled permanent jobs vs. agency contract jobs</h3><div class="scroll"><table class="stackt"><thead><tr><th></th><th>Permanent job filled by a recruiter</th><th>Contract job through an agency</th></tr></thead><tbody><tr><td data-l=""><b>How pay is posted</b></td><td data-l="Permanent">Annual salary</td><td data-l="Contract">Hourly rate</td></tr><tr><td data-l=""><b>Who employs you</b></td><td data-l="Permanent">The company, from day one</td><td data-l="Contract">The agency, while the contract lasts</td></tr><tr><td data-l=""><b>How the recruiter gets paid</b></td><td data-l="Permanent">A one-time fee from the company, usually a share of your first-year salary. It doesn't come out of your paycheck.</td><td data-l="Contract">A markup on every hour you work, often 30–50%, for as long as you're there</td></tr><tr><td data-l=""><b>Benefits</b></td><td data-l="Permanent">The company's full benefits</td><td data-l="Contract">Thin or none; time off usually unpaid</td></tr><tr><td data-l=""><b>Effect on your pay</b></td><td data-l="Permanent">Small. The fee is paid once.</td><td data-l="Contract">Ongoing. The markup is money that could have been your rate.</td></tr></tbody></table></div></div>
+  <p class="note">Each bar is a posted pay range. Salaries are converted to hourly at 2,080 hours, which is how a W-2 salary compares with an hourly rate. Contract rates aren't directly comparable: they come with no benefits or paid time off. Click any company name to open its posting.</p>
+</section>
+
+<section id="bench">
+  <h2>What salary sites say</h2>
+  <span class="uses">Published averages · Los Angeles · full-time full-stack developers · all employers</span>
+  <p class="sub">These are full-time salaries across all LA employers and experience levels, not just startups. They differ mainly because of <b>how</b> each site collects pay, so they're grouped that way below. The red line is your rate.</p>
+  <div class="stats" id="bStats"></div>
+  <div class="panel" style="margin-bottom:24px"><h3>LA vs. the national average</h3><p class="help" style="margin-top:0">The same five sites, LA figure next to their U.S.-wide figure.</p><div class="scroll"><table class="stackt" id="natT"></table></div></div>
+  <h3 style="margin:8px 0 12px">By how the number is collected</h3>
+  <div class="stack" id="bGroups"></div>
+  <h3 style="margin:32px 0 6px">By experience level</h3>
+  <p class="help">Most useful for comparing yourself. Salary.com's levels are national figures; the others are LA.</p>
+  <div class="stack" id="bLevels"></div>
+  <div class="panel" style="margin-top:24px"><h3>Left out, and why</h3><ul class="plain" id="bDrop"></ul></div>
+  <p class="note">Yearly figures converted to hourly at 2,080 hours. Glassdoor and ZipRecruiter blocked access, so they aren't included.</p>
+</section>
+
+<section id="early">
+    <h2>Early-stage startups, up close</h2>
+  <span class="uses">Los Angeles area · seed stage or 1–50 people</span>
+  <p class="sub">The companies closest to yours. What each one does, how big it is, and what it pays, from cheapest to highest-paying. Hover over any of these names elsewhere on the page for a quick summary.</p>
+  <div class="ecos" id="earlyCards"></div>
+  <p class="note">Descriptions come from each company's job posting or company page. Funding is only listed where the company or press states it.</p>
+</section>
+
+<section id="recruiters">
+  <h2>Recruiters and contract-to-hire</h2>
+  <p class="sub">With a recruiter, the client pays the agency a “bill rate” and you get the “pay rate.” The gap covers employer taxes plus the agency's overhead and profit. That gap comes out of money the company would otherwise be able to pay you.</p>
+  <span class="uses" id="usesR">Using your $50/hr at 40 hrs a week</span>
+  <div class="two">
+    <div class="panel">
+      <h3 id="sh">Your $50/hr through a recruiter</h3>
+      <div class="pills" id="mk">
+        <button type="button" data-k="30">30% markup</button>
+        <button type="button" data-k="40" aria-pressed="true">40% markup</button>
+        <button type="button" data-k="50">50% markup</button>
+      </div>
+      <div class="split" id="split"></div>
+      <table class="legend" id="legend"></table>
+    </div>
+    <div class="panel">
+      <h3 id="ih">Recruiter vs. in-house, same budget</h3>
+      <div id="inhouse"></div>
+    </div>
+  </div>
+
+  <h3 style="margin:32px 0 12px">Key numbers, explained</h3>
+  <div class="facts" id="facts"></div>
+
+  <h3 style="margin:32px 0 6px">Four ways to get hired for the same job</h3>
+  <p class="help">Contract-to-hire is usually W-2 the whole way: you're the agency's W-2 employee during the contract, then the company's W-2 employee after conversion.</p>
+  <div class="types">
+    <div class="panel"><h3>In-house, W-2 with probation</h3><ul><li>The company employs you from day one</li><li>Probation is a trial period, not a contract</li><li><b>No middleman</b>, so the whole budget is yours</li><li>Benefits start day one or after 30–90 days</li><li>Common at startups, like your offer</li></ul></div>
+    <div class="panel"><h3>Recruiter, W-2 contract-to-hire</h3><ul><li>The agency employs you until conversion</li><li><b>Agency keeps 30–50%</b> on top of your pay</li><li>Benefits thin or none; time off unpaid</li><li>Conversion fees push clients to wait about 6 months</li><li>At conversion you negotiate a new salary</li></ul></div>
+    <div class="panel"><h3>Recruiter, W-2 contract only</h3><ul><li>Fixed term, often 6–12 months, extendable</li><li>Same markup and thin benefits</li><li>No promised path to a permanent role</li><li>Common for projects and headcount-frozen teams</li></ul></div>
+    <div class="panel"><h3>Independent (1099)</h3><ul><li>You invoice the client directly</li><li>You pay both halves of Social Security and Medicare</li><li>No unemployment, SDI or workers' comp</li><li>Rare for solo developers in California because of the AB5 law</li></ul></div>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <h3>Who hires contract-to-hire through recruiters</h3>
+    <ul class="plain">
+      <li><b>Large companies with headcount limits.</b> Contractors come out of a project or vendor budget, so a team can add someone without an approved full-time seat.</li>
+      <li><b>Banks, insurers, healthcare and government contractors.</b> They run large vendor programs with approved staffing firms.</li>
+      <li><b>LA studios, media and entertainment.</b> Lots of project-based work. Several Robert Half postings below are in Burbank, Glendale and Santa Monica.</li>
+      <li><b>Mid-size companies without in-house recruiters.</b> They pay the agency to find and screen people.</li>
+      <li><b>Teams that want to try before they hire.</b> Ending a contract is easier than firing an employee.</li>
+    </ul>
+    <p class="help" style="margin-bottom:0">Early startups more often hire directly with probation, because a 30–50% markup is expensive for them. This is a general pattern from staffing-industry guides, not a measured statistic.</p>
+  </div>
+  <div class="panel" style="margin-top:24px;border-left:5px solid var(--gold)">
+    <h3>Do you get a raise after probation?</h3>
+    <ul class="plain">
+      <li><b>Not automatically at most private companies.</b> Built-in raises after a trial period mostly show up where there's a formal pay scale, such as government and union jobs. Sample contract clauses give <b>3–5%</b>.</li>
+      <li><b>At a startup, it only happens if it's written down.</b> Ask now for a line in the offer: “When probation ends on [date], my rate is reviewed to $X.” Negotiating after you've started is harder.</li>
+      <li><b>You have a market case.</b> <span id="probCase"></span></li>
+      <li><b>Probation doesn't change how you're paid.</b> You're a W-2 employee from day one, with overtime rules, sick days and unemployment insurance. California employment is at-will either way.</li>
+      <li><b>Contract-to-hire is different.</b> There, the conversion to employee is the “raise”: you negotiate a new salary, usually around 6 months in, when the agency's conversion fee drops.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>Contract vs. employee, all costs in</h2>
+  <p class="sub">Taxes come out close. What differs is who pays for health insurance and time off. The costs and company presets live in the calculator at the top.</p>
+  <span class="uses" id="usesC">Using your $50/hr at 40 hrs a week</span>
+  <div class="panel">
+    <h3 id="ah">To match $50/hr as an employee, you'd need</h3>
+    <div id="answer"></div>
+    <p class="help" style="margin-bottom:0">Uses the company type and costs you set in the calculator. <a href="#calc">Change them</a></p>
+  </div>
+  <div class="panel scroll" style="margin-top:24px">
+    <h3 id="stH">All four presets side by side</h3>
+    <table class="stackt" id="stT"></table>
+    <p class="help" style="margin-bottom:0">“Typical LA cash” is a rough band, not a promise. Pre-seed uses Wellfound's below-average LA startup tier, seed uses its average tier, and Series A+ and established use the middle half of the LA postings on this page. Benefit assumptions follow the startup survey and KFF data in the next section.</p>
+  </div>
+</section>
+
+<section id="benefits">
+  <h2>Startup vs. established: what perks to expect</h2>
+  <p class="sub">Early startups usually pay less in cash and make it up with equity. Some perks are surprisingly good at startups (health premiums), others are usually missing (401(k) match).</p>
+  <div class="panel scroll">
+    <table class="ben stackt">
+      <thead><tr><th>Perk</th><th>Pre-seed and seed</th><th>Series A and later</th><th>Established companies</th><th>What California requires</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Perk">Health insurance</td><td data-l="Pre-seed and seed"><b>82%</b> of surveyed startups pay 100% of your premium; family coverage often 0%</td><td data-l="Series A and later">Same 100% for you; about half of family premiums</td><td data-l="Established">Employer pays about <b>84%</b> on average; you pay about $120/mo</td><td data-l="California law">Required only at 50+ full-time workers (federal ACA rule)</td></tr>
+        <tr><td data-l="Perk">401(k) match</td><td data-l="Pre-seed and seed"><b>68%</b> of pre-seed and <b>54%</b> of seed startups offer no match</td><td data-l="Series A and later"><b>72%</b> offer a match at Series A, median 3.5%; about 5% at Series B+</td><td data-l="Established">3–6% match is common</td><td data-l="California law">Must offer a plan or sign up for CalSavers; no match required</td></tr>
+        <tr><td data-l="Perk">Paid time off</td><td data-l="Pre-seed and seed">Often “unlimited” or informal</td><td data-l="Series A and later">Usually a written policy or unlimited</td><td data-l="Established">Typically 2–4 weeks plus about 10 holidays</td><td data-l="California law">At least 5 paid sick days; vacation not required</td></tr>
+        <tr><td data-l="Perk">Equity</td><td data-l="Pre-seed and seed">Largest share, highest risk. Usually 4-year vesting with a 1-year cliff</td><td data-l="Series A and later">Smaller share, less risk</td><td data-l="Established">Public companies grant stock (RSUs) you can sell</td><td data-l="California law">None</td></tr>
+        <tr><td data-l="Perk">SDI, unemployment</td><td data-l="Pre-seed and seed" colspan="3">Every W-2 employer, startup or not, pays into unemployment and workers' comp, and you pay SDI. Independent 1099 contractors get none of these.</td><td data-l="California law">Required for all W-2 employees</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Startup figures come from the <a href="https://withbridges.com/guides/benefits" target="_blank" rel="noopener">Bridges operator survey&nbsp;↗</a> of 143 SaaS companies with 10–200 people (2024–25), so treat them as a guide, not a census. Established-company health figures are from the <a href="https://www.kff.org/health-costs/press-release/2025-employer-health-benefits-survey/" target="_blank" rel="noopener">KFF 2025 health survey&nbsp;↗</a>. California sick-day and overtime rules: <a href="https://dir.ca.gov/oprl/ComputerSoftware.htm" target="_blank" rel="noopener">California DIR&nbsp;↗</a>.</p>
+</section>
+
+
+<section id="trend">
+  <h2>Pay over time</h2>
+  <p class="sub">How LA developer pay has moved since 2019. Old job postings come down once filled, so this uses the government's yearly wage survey of LA employers, which covers every company size. Startup history comes from Carta, which has no LA or stage split.</p>
+  <span class="uses" id="usesT">Using your $50/hr</span>
+  <div class="figs" id="tStats"></div>
+  <div class="panel">
+    <h3 style="margin-top:0">Median hourly pay in LA, by year</h3>
+    <div class="pills" id="tMode" style="margin:4px 0 12px"><button type="button" data-v="nom" aria-pressed="true">Dollars of each year</button><button type="button" data-v="real">Adjusted for LA inflation (today's dollars)</button></div>
+    <div class="legend" id="tLeg"></div>
+    <div id="tChart" style="position:relative;touch-action:pan-y"></div>
+    <p class="help" id="tHelp"></p>
+    <div class="scroll" style="margin-top:14px"><table class="stackt" id="tTab"></table></div>
+    <p class="help" style="margin-top:14px"><b>How to read this.</b> Each figure is the middle (median) worker in the Los Angeles–Long Beach–Anaheim area, from the government's May wage survey of all LA employers, big and small. Hollow dots (2019–20) used a broader job category that also counted software testers and digital designers. 2024 is missing because that year's LA table wasn't reachable from here, so the line is dashed across it. <b>Inflation</b> uses LA's own price index (the May reading each year, matching the survey month), not the national one. LA prices rose about 31% from May 2019 to October 2026.</p>
+    <span class="srcl">Source: <a href="https://www.bls.gov/oes/2019/may/oes_31080.htm" target="_blank" rel="noopener">BLS LA wages 2019&nbsp;↗</a> · <a href="https://www.bls.gov/oes/2023/may/oes_31080.htm" target="_blank" rel="noopener">2023&nbsp;↗</a> · <a href="https://www.onetonline.org/link/localwages/15-1252.00?zip=90001" target="_blank" rel="noopener">2025 (O*NET)&nbsp;↗</a> · <a href="https://www.bls.gov/regions/west/cpi-summary/ro9xg01a.htm" target="_blank" rel="noopener">LA prices, Oct 2026&nbsp;↗</a> · each row of the table links its own sources</span>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Startups and company stage</h3>
+    <ul id="tStart" style="padding-left:1.2em;line-height:1.6;margin:0 0 12px"></ul>
+    <p class="help" style="margin-bottom:0"><b>Why there's no stage-by-year chart:</b> no free source publishes salary history by funding stage. Carta's twice-yearly reports split pay by level, job and city, and use stage only for equity. Wellfound's stage figures (pre-seed $55/hr estimate, seed $66/hr on the calculator) show only today. Tools that track stage over time, like Carta's paid benchmarks and Pave, are sold to employers.</p>
+    <span class="srcl">Source: <a href="https://carta.com/data/q2-compensation-ai-engineers/" target="_blank" rel="noopener">Carta mid-2025&nbsp;↗</a> · <a href="https://carta.com/data/startup-compensation-h2-2025-full-report/" target="_blank" rel="noopener">Carta H2 2025&nbsp;↗</a> · <a href="https://carta.com/data/startup-compensation-h1-2026-full-report/" target="_blank" rel="noopener">Carta H1 2026&nbsp;↗</a></span>
+  </div>
+</section>
+
+
+<section id="furthest">
+  <h2>LA vs. other cities</h2>
+  <p class="sub">Typical startup full-stack salary in each city, and what that pay is really worth after state taxes and living costs. “Worth in LA dollars” means take-home pay adjusted to LA prices, so every number compares directly with LA.</p>
+  <span class="uses" id="usesF">Using your $50/hr at 40 hrs a week</span>
+  <div class="panel spbox">
+    <label for="spIn"><b>Same-pay comparison:</b> what is this rate really worth in each city?</label>
+    <div class="sprow"><span class="num"><span>$</span><input id="spIn" type="number" min="15" max="300" step="1" inputmode="numeric"><span>/hr</span></span>
+    <div class="pills" id="spP"><button type="button" data-v="me">My calculator rate</button><button type="button" data-v="60">$60 LA median</button><button type="button" data-v="66">$66 LA startup avg</button><button type="button" data-v="84">$84 established</button></div></div>
+  </div>
+  <p class="help" style="margin:0 0 8px"><b style="color:var(--ink)">Sort the table by:</b> click a button (or a column heading). Click the same one again to flip between highest and lowest first.</p>
+  <div class="pills" id="csort" style="margin-bottom:10px">
+    <button type="button" data-k="local" aria-pressed="true">Typical salary<span></span></button>
+    <button type="button" data-k="lv">Local job, real value<span></span></button>
+    <button type="button" data-k="rv">Same pay, each city<span></span></button>
+    <button type="button" data-k="rpp">Living costs<span></span></button>
+    <button type="button" data-k="jobs">Hiring demand<span></span></button>
+  </div>
+  <div class="panel cshelp" id="csHelp"></div>
+  <div class="panel scroll"><table class="stackt ctab" id="ctab"></table></div>
+  <div class="key" style="margin:14px 0 0"><span><i style="background:var(--rose)"></i>Los Angeles</span><span><i style="background:var(--sky)"></i>No state income tax</span><span><i style="background:var(--dusk)"></i>Has state income tax</span></div>
+  <div class="two" style="margin-top:24px">
+    <div class="panel"><h3>How to read it</h3><ul class="plain">
+      <li><b>Typical salary</b> is what a local startup pays a full-stack engineer (Wellfound average).</li>
+      <li><b>Local job, real value</b>: take that typical salary, subtract federal, state and city taxes, then adjust for prices.</li>
+      <li><b>Same pay, each city</b>: one hourly rate (set in the box above the table) held the same everywhere. Only taxes and prices change, so this isolates the cost-of-living and tax effect.</li>
+    </ul></div>
+    <div class="panel"><h3>Before you move to a no-tax state</h3><ul class="plain">
+      <li><b>California only taxes work you physically do in California.</b> Days you work in LA are still taxed there.</li>
+      <li><b>Your employer has to allow it.</b> Many startups only hire in a few states.</li>
+      <li><b>Remote pay can be cut by location.</b> The same-pay column assumes it isn't.</li>
+      <li><b>Your own rent matters more than the price index.</b></li>
+    </ul></div>
+  </div>
+  <div class="panel srcs" style="margin-top:24px">
+    <h3>Sources for this table</h3>
+    <ol>
+      <li id="src-wf"><b>Typical salary:</b> Wellfound startup salary data for full-stack engineers, average tier, viewed December 2, 2026. One page per city: <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles" target="_blank" rel="noopener">Los Angeles</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/san-francisco" target="_blank" rel="noopener">San Francisco</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/new-york" target="_blank" rel="noopener">New York City</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/seattle" target="_blank" rel="noopener">Seattle</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/austin" target="_blank" rel="noopener">Austin</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/boston" target="_blank" rel="noopener">Boston</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/chicago" target="_blank" rel="noopener">Chicago</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/las-vegas" target="_blank" rel="noopener">Las Vegas</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/dallas" target="_blank" rel="noopener">Dallas</a> · <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/miami" target="_blank" rel="noopener">Miami</a>.</li>
+      <li id="src-tax"><b>State income tax:</b> <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/" target="_blank" rel="noopener">Tax Foundation, 2026 state rates</a> (California, New York, Massachusetts and Illinois rates and deductions; Washington, Texas, Nevada and Florida have no wage income tax). New York City tax uses the city's resident rates (3.078%–3.876%). Federal tax uses the IRS 2026 brackets and $16,100 standard deduction; Social Security 6.2% up to $184,500, Medicare 1.45%, California SDI about 1.3%.</li>
+      <li id="src-bea"><b>Living costs:</b> U.S. Bureau of Economic Analysis, Regional Price Parities 2024, all items, by metro area (U.S. = 100), from <a href="https://www.nurserecruiter.com/wiki/regional-price-parities/2024" target="_blank" rel="noopener">NurseRecruiter's RPP 2024 table</a>.</li>
+      <li id="src-calc"><b>Real value and same-pay columns:</b> my calculation. Salary minus federal, state and city tax, multiplied by LA's price index ÷ that city's, so every figure is in LA dollars.</li>
+      <li id="src-pl"><b>Hiring demand:</b> <a href="https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/" target="_blank" rel="noopener">PredictLeads hiring hubs, September 2026</a>: tech job openings and companies hiring over the 90 days to early September 2026. All tech roles, not only full-stack.</li>
+    </ol>
+    <p class="help" style="margin:8px 0 0">Not tax advice.</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2>Remote, hybrid or on-site</h2>
+  <p class="sub">Remote jobs pay a bit less on average across the U.S., mostly because remote roles are spread across cheaper areas. At the same company and level, the gap is small.</p>
+  <h3>Nationally, median base pay for tech roles</h3>
+  <div class="setup" id="natl" style="margin-bottom:28px"></div>
+  <h3>In our Los Angeles postings (salaried roles)</h3>
+  <div class="setup" id="lasetup"></div>
+  <p class="note">National figures from daily.dev's 2026 developer salary guide, which doesn't name its underlying source; treat them as indicative. The LA split is from the postings on this page where the work setup was listed, so it's a small sample and mixes levels.</p>
+</section>
+
+<section id="postings">
+  <h2>All Los Angeles postings, with links</h2>
+  <p class="sub">Every posting behind the averages, so you can check each number. Postings can be taken down at any time.</p>
+  <div class="pills filters" id="flt">
+    <button type="button" data-g="all" aria-pressed="true">All</button>
+    <button type="button" data-g="se">Early-stage startups</button>
+    <button type="button" data-g="sl">Late-stage startups</button>
+    <button type="button" data-g="e">Established</button>
+    <button type="button" data-g="r">Permanent, via recruiter</button>
+    <button type="button" data-g="c">Contract, via agency</button>
+  </div>
+  <div class="panel scroll"><table class="postings stackt" id="postT"></table></div>
+  <p class="note">Gathered December 2, 2026 from listings live in November and early December. “Est.” marks pay estimated by ZipRecruiter rather than posted by the employer. Company type and level are judged from each listing.</p>
+</section>
+
+<section id="guide">
+  <h2>Tips: how the math works</h2>
+  <p class="sub">Background on how the numbers above are worked out.</p>
+  <div class="two">
+    <ol class="steps panel">
+      <li><div><b>Start with the rate</b><span>Hourly × hours × 52 weeks. Salary ÷ 2,080 gives the hourly equivalent.</span></div></li>
+      <li><div><b>Take out taxes</b><span>Use the calculator above. W-2 and 1099 land within a few hundred dollars of each other.</span></div></li>
+      <li><div><b>Add what the employer pays for you</b><span>Health premiums, 401(k) match, paid holidays and vacation. A contractor pays for these or goes without.</span></div></li>
+      <li><div><b>Count the weeks you're paid</b><span>Employees are paid 52 weeks. Contractors are paid only for weeks they bill, so time off and gaps between gigs cost money.</span></div></li>
+      <li><div><b>Know who's in the middle</b><span>Through a recruiter, the client pays more than you see. Equity is a maybe; compare offers as if it's worth zero, then treat it as upside.</span></div></li>
+    </ol>
+    <div class="panel">
+      <h3 id="gh">Your $50/hr, three ways</h3>
+      <div class="vbar" id="vbar"></div>
+      <p class="help" style="margin-bottom:0">Value over a year after taxes, health insurance, unpaid weeks and business costs, plus any 401(k) match. Uses the settings in the next section.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="src">
+    <li>Job postings: <a href="https://www.builtinla.com/jobs/dev-engineering/search/full-stack-engineer">Built In LA</a>, <a href="https://haystackapp.io/jobs/full-stack-developer-jobs-in-los-angeles">Haystack</a>, <a href="https://www.dice.com/jobs/q-Frontend%20Development-l-Los+Angeles,+CA-jobs">Dice</a>, <a href="https://www.ziprecruiter.com/Jobs/Contract-Front-End-Developer/-in-Los-Angeles,CA">ZipRecruiter</a>, <a href="https://www.roberthalf.com/us/en/jobs/beverly-hills-ca/full-stack-net-developer">Robert Half</a></li>
+    <li>LA startup salary tiers and average: <a href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles">Wellfound hiring data</a></li>
+    <li>Employer health premiums: <a href="https://www.kff.org/health-costs/press-release/2025-employer-health-benefits-survey/">KFF 2025 health survey</a></li>
+    <li>Individual plan prices in California: <a href="https://ownyourcoverage.com/states/california/">Own Your Coverage</a></li>
+    <li>Startup benefits by stage: <a href="https://withbridges.com/guides/benefits">Bridges benefits guide</a></li>
+    <li>Staffing markups: <a href="https://www.theresource.com/2025/10/27/average-staffing-agency-markup-in-2025/">The Resource Company</a></li>
+    <li>Contract-to-hire conversion rates and fees: <a href="https://www.kore1.com/contract-to-hire-conversion-rate/">KORE1</a> (citing ASA/LinkedIn and Staffing Industry Analysts)</li>
+    <li>Why companies use contract-to-hire: <a href="https://www.cio.com/article/238318/contract-to-hire-it-staffing.html">CIO</a></li>
+    <li>LA developer pay by year: <a href="https://www.bls.gov/oes/2023/may/oes_31080.htm">BLS wage survey</a>, <a href="https://www.onetonline.org/link/localwages/15-1252.00?zip=90001">O*NET 2025</a></li>
+    <li>LA inflation: <a href="https://www.bls.gov/regions/west/cpi-summary/ro9xg01a.htm">BLS LA price index</a></li>
+    <li>Startup pay trend: <a href="https://carta.com/data/startup-compensation-h1-2026-full-report/">Carta compensation reports</a></li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rate=$('rate'),hours=$('hours');
+let weeks=52,mode='w2',markup=40,flt='all';
+const usd=n=>(n<0?'−$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');
+const hr=n=>'$'+n.toFixed(2)+'/hr';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=el=>{el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%')};
+const brackets=(inc,b)=>{let t=0,prev=0;for(const[cap,r]of b){if(inc<=prev)break;t+=(Math.min(inc,cap)-prev)*r;prev=cap}return t};
+const FED=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];
+const CA=[[11079,.01],[26264,.02],[41452,.04],[57542,.06],[72724,.08],[371479,.093],[445771,.103],[742953,.113],[Infinity,.123]];
+const caTax=t=>Math.max(0,brackets(Math.max(0,t),CA)-153);
+function taxW2(y){
+  const fed=brackets(Math.max(0,y-16100),FED),ss=Math.min(y,184500)*.062,med=y*.0145+Math.max(0,y-200000)*.009,ca=caTax(y-5706),sdi=y*.013;
+  return{rows:[['Federal income tax',fed],['Social Security (your half)',ss],['Medicare (your half)',med],['California income tax',ca],['California SDI',sdi]],total:fed+ss+med+ca+sdi};
+}
+function tax1099(y){
+  const b=Math.max(0,y)*.9235,ss=Math.min(b,184500)*.124,med=b*.029,addl=Math.max(0,b-200000)*.009;
+  const half=(ss+med)/2,agi=y-half,pre=Math.max(0,agi-16100),qbi=Math.min(.2*Math.max(0,y-half),.2*pre);
+  const fed=brackets(pre-qbi,FED)+addl,ca=caTax(agi-5706);
+  return{rows:[['Federal income tax',fed],['Self-employment tax (both halves)',ss+med],['California income tax',ca]],total:fed+ss+med+ca};
+}
+const tax=(y,m)=>m==='c'?tax1099(y):taxW2(y);
+const label=w=>w<5?'1 month':w===13?'3 months':w===26?'6 months':'1 year';
+const HELP={w2:'A regular employee. Taxes are withheld, the employer pays its half of Social Security and Medicare, and time off is paid.',ag:'A staffing agency is your W-2 employer. Taxes work like a regular job, but you buy your own health plan and time off is unpaid.',c:'You invoice the client and pay your own taxes, health plan and business costs. Time off and gaps are unpaid.'};
+let cover=0;
+const num=id=>id==='hEmp'?(cover?0:Math.max(0,+$('hCost').value||0)):id==='hOwn'?Math.max(0,+$('hCost').value||0):Math.max(0,+$(id).value||0);
+const OT_MIN=58.85;
+const wk=(r,h,m)=>m!=='c'&&r<OT_MIN&&h>40?r*40+r*1.5*(h-40):r*h;
+function paths(r,h,o){
+  o=o||{hEmp:num('hEmp'),hOwn:num('hOwn'),pto:num('pto'),k401:num('k401'),gap:num('gap'),biz:num('biz')};
+  const hE=o.hEmp*12,hO=o.hOwn*12,pto=Math.min(o.pto,10),k=o.k401/100,gap=Math.min(o.gap,20),biz=o.biz*12;
+  const billW=Math.max(0,52-pto-gap);
+  const emp=r=>{const y=wk(r,h,'w2')*52;return y-taxW2(y).total-hE+y*k};
+  const ag=c=>{const y=wk(c,h,'ag')*billW;return y-taxW2(y).total-hO};
+  const ind=c=>{const y=c*h*billW,p=y-biz;return p-tax1099(p).total-hO};
+  const solve=(f,t)=>{let lo=0,hi=600;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)>=t?hi=m:lo=m}return hi};
+  const target=emp(r);
+  return{emp:target,ag:ag(r),ind:ind(r),eqAg:solve(ag,target),eqInd:solve(ind,target),pto,gap};
+}
+function budget(r,h,m,o){
+  o=o||{hEmp:num('hEmp'),hOwn:num('hOwn'),pto:num('pto'),k401:num('k401'),gap:num('gap'),biz:num('biz')};
+  const hE=o.hEmp*12,hO=o.hOwn*12,pto=Math.min(o.pto,10),k=o.k401/100,gap=Math.min(o.gap,20),biz=o.biz*12;
+  if(m==='w2'){const g=wk(r,h,m)*52,t=taxW2(g);return{gross:g,tax:t,health:hE,biz:0,other:hE,net:g-t.total-hE,match:g*k,unpaidW:0,lost:0}}
+  const w=Math.max(0,52-pto-gap),g=wk(r,h,m)*w,lost=wk(r,h,m)*(52-w);
+  if(m==='ag'){const t=taxW2(g);return{gross:g,tax:t,health:hO,biz:0,other:hO,net:g-t.total-hO,match:0,unpaidW:52-w,lost}}
+  const t=tax1099(g-biz);return{gross:g,tax:t,health:hO,biz,other:hO+biz,net:g-biz-t.total-hO,match:0,unpaidW:52-w,lost};
+}
+function draw(){
+  const r=+rate.value,h=+hours.value;
+  [rate,hours].forEach(fill);
+  $('rateO').textContent='$'+r;$('hoursO').textContent=h;
+  $('tocRate').textContent='$'+r+'/hr';$('tocHrs').textContent=h+' hrs a week \u00b7 '+(STAGES[stage]?STAGES[stage].n.replace(' (about 3 people)',''):'Custom')+' \u00b7 '+({w2:'W-2',ag:'Agency',c:'1099'})[mode];
+  {const M=budget(r,h,mode);$('tocMini').innerHTML='<dt>Take-home / mo</dt><dd class="hi">'+usd(M.net/12)+'</dd><dt>Taxes / mo</dt><dd>'+usd(M.tax.total/12)+'</dd><dt>Other costs / mo</dt><dd>'+usd(M.other/12)+'</dd><dt>Take-home / yr</dt><dd>'+usd(M.net)+'</dd><dt>Before tax / yr</dt><dd>'+usd(M.gross)+'</dd>';}
+  const uses='Using your $'+r+'/hr at '+h+' hrs a week from the calculator';
+  $('usesC').textContent=uses;$('usesR').textContent=uses;
+  document.querySelectorAll('#hp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===h));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===weeks));
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  $('modehelp').textContent=HELP[mode];
+  document.querySelectorAll('.cost[data-modes]').forEach(el=>{el.hidden=!el.dataset.modes.split(' ').includes(mode)});
+  $('ptoL').textContent=mode==='w2'?'Paid time off':'Time off you\u2019ll take (unpaid)';
+  $('ptoW').textContent=mode==='w2'?'Holidays plus vacation, paid by the employer.':'Holidays and vacation. Contracts don\u2019t pay for these weeks.';
+  $('costH').textContent=mode==='w2'?'What the company gives you':'What you cover yourself';
+  document.querySelectorAll('#cover button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cover));
+  $('hCostRow').hidden=mode==='w2'&&cover===1;
+  $('hCostW').textContent=mode==='w2'?'You pay this yourself, since the company doesn\u2019t cover it.':'Contractors buy their own plan.';
+  const f=weeks/52,B=budget(r,h,mode),k=f;
+  $('net').textContent=usd(B.net*k);$('netL').textContent='take-home over '+label(weeks);
+  $('gross').textContent=usd(B.gross*k);$('tx').textContent=usd(B.tax.total*k);$('oc').textContent=usd(B.other*k);
+  $('take').innerHTML=(mode!=='c'&&r<OT_MIN&&h>40?'Includes overtime: '+(h-40)+' hrs a week at $'+(r*1.5).toFixed(2)+'/hr. ':'')+'About <b>'+usd(B.net/12)+'</b> a month, or <b>'+usd(B.net/26)+'</b> every two weeks. You keep about <b>'+Math.round(B.net/Math.max(B.gross,1)*100)+'%</b> of what you’re paid.'+(B.unpaidW?' Paid for '+(52-B.unpaidW)+' weeks a year; '+B.unpaidW+' unpaid week'+(B.unpaidW>1?'s':'')+' cost about <b>'+usd(B.lost)+'</b>.':'')+(B.match?' Plus <b>'+usd(B.match)+'</b> a year of 401(k) match.':'');
+  const P=[['1 month',1/12],['3 months',.25],['6 months',.5],['1 year',1]];
+  $('plan').innerHTML='<thead><tr><th></th><th class="n">Pay</th><th class="n">Taxes</th><th class="n">Costs</th><th class="n">Take-home</th></tr></thead><tbody>'+P.map(([l,q])=>'<tr'+(l===label(weeks)?' class="on"':'')+'><td>'+l+'</td><td class="n">'+usd(B.gross*q)+'</td><td class="n">'+usd(B.tax.total*q)+'</td><td class="n">'+usd(B.other*q)+'</td><td class="n net-c">'+usd(B.net*q)+'</td></tr>').join('')+'</tbody>';
+  $('bh').textContent='Where the money goes, '+label(weeks);
+  const C=[['Health insurance',B.health],['Business costs',B.biz]].filter(x=>x[1]>0);
+  $('brk').innerHTML='<tr><td><b>Your pay</b></td><td class="n"><b>'+usd(B.gross*k)+'</b></td></tr>'+B.tax.rows.map(([l,v])=>'<tr><td>− '+l+'</td><td class="n">'+usd(v*k)+'</td></tr>').join('')+C.map(([l,v])=>'<tr><td>− '+l+'</td><td class="n">'+usd(v*k)+'</td></tr>').join('')+'<tr class="tot"><td>Take-home</td><td class="n" style="color:var(--rose)">'+usd(B.net*k)+'</td></tr>'+(B.match?'<tr><td style="color:var(--mute)">+ 401(k) match (savings)</td><td class="n" style="color:var(--mute)">'+usd(B.match*k)+'</td></tr>':'');
+  $('ch').textContent='Take-home over '+label(weeks)+' at '+h+' hours a week';
+  const list=[];for(let x=30;x<=80;x+=5)list.push(x);if(!list.includes(r)){list.push(r);list.sort((a,b)=>a-b)}
+  const max=Math.max(...list)*h*52*f;
+  $('rows').innerHTML=list.map(x=>{const b=budget(x,h,mode),ny=b.net*f,tx=b.tax.total*f,oc=b.other*f,gp=b.gross*f,w=v=>(Math.max(0,v)/max*100).toFixed(2)+'%';return '<div class="srow'+(x===r?' on':'')+'" data-r="'+x+'"><span class="r">$'+x+'/hr</span><div class="stk"><div class="sg sn" data-seg="net" data-x="'+x+'" style="width:'+w(ny)+'" tabindex="0"><span>'+usd(ny)+'</span></div><div class="sg st" data-seg="tax" data-x="'+x+'" style="width:'+w(tx)+'" tabindex="0"></div><div class="sg so" data-seg="oc" data-x="'+x+'" style="width:'+w(oc)+'" tabindex="0"></div></div><span class="v">'+usd(gp)+'</span></div>'}).join('');
+  drawCompare(r,h);drawSplit(r,h);drawMarket(r);drawSetup();drawFurthest(r,h);drawTLDR(r,h);drawOffers();drawEarly(r);drawBench(r);drawNat(r);drawTrend(r);addSecIcons();drawOverview(r,h);drawChecklist(r,h);drawMRate(r);
+  $('probCase').innerHTML='Wellfound\u2019s LA full-stack startup average is $66/hr. Asking for <b>$'+Math.round(r*1.1)+'\u2013$'+Math.round(r*1.2)+'/hr</b> after probation (10\u201320%) is reasonable if you perform'+(r>=66?'; you\u2019re already at or above that average, so tie it to results':'')+'.';
+}
+let fmode='remote';
+const NYS=[[8500,.039],[11700,.044],[13900,.0515],[80650,.054],[215400,.059],[1077550,.0685],[5e6,.0965],[25e6,.103],[Infinity,.109]];
+const NYC=[[12000,.03078],[25000,.03762],[50000,.03819],[Infinity,.03876]];
+const PLACES=[
+ {n:'Los Angeles',s:'CA',rpp:113.566,local:137708,la:1,jobs:5350,cos:1443,jch:-25.5,jrk:6,wf:'los-angeles'},
+ {n:'San Francisco',s:'CA',rpp:115.613,local:166125,jobs:21533,cos:4167,jch:-14.7,jrk:1,wf:'san-francisco'},
+ {n:'New York City',s:'NY',rpp:112.563,local:171000,jobs:18622,cos:4316,jch:-7.2,jrk:2,wf:'new-york'},
+ {n:'Seattle',s:'WA',rpp:111.133,local:151333,jobs:5198,cos:999,jch:-25.7,jrk:5,wf:'seattle'},
+ {n:'Austin',s:'TX',rpp:98.066,local:153042,jobs:4936,cos:1214,jch:-23.8,jrk:4,wf:'austin'},
+ {n:'Boston',s:'MA',rpp:108.266,local:146458,jobs:5236,cos:1294,jch:-32.0,jrk:10,wf:'boston'},
+ {n:'Chicago',s:'IL',rpp:103.595,local:138125,jobs:4038,cos:1141,jch:-30.2,jrk:12,wf:'chicago'},
+ {n:'Las Vegas',s:'NV',rpp:100.215,local:97500,jobs:0,cos:0,jch:null,jrk:null,wf:'las-vegas'},
+ {n:'Dallas',s:'TX',rpp:103.090,local:136208,jobs:6449,cos:1598,jch:-26.5,jrk:8,wf:'dallas'},
+ {n:'Miami',s:'FL',rpp:114.155,local:120417,jobs:1985,cos:1056,jch:-3.2,jrk:7,wf:'miami'}
+];
+function stateTax(s,y){
+  if(s==='CA')return caTax(y-5706)+y*.013;
+  if(s==='NY')return brackets(Math.max(0,y-8000),NYS)+brackets(Math.max(0,y-8000),NYC);
+  if(s==='MA')return Math.max(0,y-4400)*.05;
+  if(s==='IL')return Math.max(0,y-2925)*.0495;
+  return 0;
+}
+function fedFica(y){return brackets(Math.max(0,y-16100),FED)+Math.min(y,184500)*.062+y*.0145+Math.max(0,y-200000)*.009}
+let csort='local',cdir=-1;
+let samePay=null;
+function drawFurthest(rCalc,h){
+  const r=samePay||rCalc;
+  if(document.activeElement!==$('spIn'))$('spIn').value=r;
+  document.querySelectorAll('#spP button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===r&&samePay!==null||(b.dataset.v==='me'&&samePay===null)));
+  const yours=r*h*52,laR=PLACES[0].rpp,val=(y,p)=>(y-fedFica(y)-stateTax(p.s,y))*laR/p.rpp;
+  $('usesF').textContent='Same-pay column: $'+r+'/hr at '+h+' hrs a week ('+usd(yours)+'/yr)';
+  const rows=PLACES.map(p=>({...p,lv:val(p.local,p),rv:val(yours,p),tax:stateTax(p.s,100000)}));
+  const LA=rows[0];
+  rows.sort((a,b)=>csort==='n'?cdir*a.n.localeCompare(b.n):csort==='rpp'?cdir*(a.rpp-b.rpp):cdir*(a[csort]-b[csort]));
+  const HD={local:['Typical salary','What a startup in that city usually pays a full-stack engineer, before any taxes. This is the \u201csticker price\u201d of a local job.'],lv:['Local job, real value','That typical local salary after federal, state and city taxes, then adjusted for how expensive the city is. It answers: if I moved there and took a normal local job, how much spending power would I have, in LA dollars?'],rv:['Same pay, each city','$'+r+'/hr held the same in every city; only taxes and living costs change. It answers: what is $'+r+'/hr really worth if I live there, for example on a remote job? Change the rate in the box above.'],rpp:['Living costs','How expensive the city is compared with the U.S. average (rent, goods and services). Lowest first shows the cheapest places.'],jobs:['Hiring demand','Tech job openings posted in each metro over the last 90 days (June\u2013September 2026), plus how many companies are hiring and the change from the previous 90 days. More openings means more chances to find and switch jobs.'],n:['City','Alphabetical.']};
+  $('csHelp').innerHTML='<b>'+HD[csort][0]+'</b> \u00b7 '+(cdir<0?'highest first':'lowest first')+'<br><span>'+HD[csort][1]+'</span>';
+  document.querySelectorAll('#csort button').forEach(b=>{const on=b.dataset.k===csort;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?(cdir<0?' ↓ highest first':' ↑ lowest first'):''});
+  const mxJ=Math.max(...rows.map(x=>x.jobs)),mxL=Math.max(...rows.map(x=>x.lv)),mxR=Math.max(...rows.map(x=>x.rv)),mxS=Math.max(...rows.map(x=>x.local));
+  const delta=(v,b,la)=>{if(la)return '<span class="dl">LA baseline</span>';const d=v-b,p=Math.round((v/b-1)*100);return '<span class="dl '+(d>=0?'pos':'negv')+'">'+(d>=0?'+':'−')+'$'+Math.round(Math.abs(d)/1000)+'k · '+(p>=0?'+':'−')+Math.abs(p)+'%</span>'};
+  const bar=(v,m,c)=>'<div class="mb"><i style="width:'+(v/m*100).toFixed(1)+'%;background:'+c+'"></i></div>';
+  const SRC={local:['Wellfound','#src-wf'],tax:['Tax Foundation','#src-tax'],rpp:['BEA','#src-bea'],lv:['Wellfound + taxes + BEA','#src-calc'],rv:['Set rate + taxes + BEA','#src-calc'],jobs:['PredictLeads','#src-pl']};
+  const st=k=>SRC[k]?'<a class="thsrc" href="'+SRC[k][1]+'">Source: '+SRC[k][0]+'</a>':'';
+  const th=(k,l,cls)=>'<th class="'+(cls||'')+(csort===k?' sorted':'')+'"><button type="button" class="thb" data-k="'+k+'">'+l+(csort===k?(cdir<0?' ↓':' ↑'):' ↕')+'</button>'+st(k)+'</th>';
+  $('ctab').innerHTML='<thead><tr><th class="n">#</th>'+th('n','City')+th('local','Typical salary')+'<th class="n">State income tax'+st('tax')+'</th>'+th('rpp','Living costs','n')+th('lv','Local job, real value')+th('rv','Same $'+r+'/hr, each city')+th('jobs','Hiring demand')+'</tr></thead><tbody>'+rows.map((x,i)=>{const c=x.la?'var(--rose)':x.tax===0?'var(--sky)':'var(--dusk)',tax=x.s==='NY'?'NY + NYC':x.tax===0?'None':x.s==='CA'?'CA, up to 9.3%':x.s==='MA'?'5%':'4.95%',pr=Math.abs(x.rpp-100)<.5?'US average':(x.rpp>=100?'+':'−')+Math.abs(x.rpp-100).toFixed(0)+'% vs. US';const sc=k=>csort===k?' class="sorted"':'';return '<tr'+(x.la?' class="on"':'')+'><td class="n rk" data-l="Rank">'+(i+1)+'</td><td data-l="City"'+sc('n')+'><b>'+x.n+'</b></td><td data-l="Typical salary"'+sc('local')+'><b>'+usd(x.local)+'</b> <a class="cite" href="https://wellfound.com/hiring-data/r/full-stack-developer-1/l/'+x.wf+'" target="_blank" rel="noopener" title="Wellfound data for '+x.n+'">[source]</a> <span style="color:var(--mute)">($'+Math.round(x.local/2080)+'/hr)</span><br>'+delta(x.local,LA.local,x.la)+bar(x.local,mxS,c)+'</td><td class="n" data-l="State income tax">'+tax+'</td><td class="n" data-l="Living costs"'+(csort==='rpp'?' style="background:color-mix(in srgb,var(--gold) 8%,transparent)"':'')+'>'+pr+'</td><td data-l="Local job, real value"'+sc('lv')+'><b>'+usd(x.lv)+'</b><br>'+delta(x.lv,LA.lv,x.la)+bar(x.lv,mxL,c)+'</td><td data-l="Same pay, each city"'+sc('rv')+'><b>'+usd(x.rv)+'</b><br>'+delta(x.rv,LA.rv,x.la)+bar(x.rv,mxR,c)+'</td><td data-l="Hiring demand"'+sc('jobs')+'>'+(x.jobs?'<b>'+x.jobs.toLocaleString('en-US')+'</b> tech openings<br><span style="color:var(--mute)">'+x.cos.toLocaleString('en-US')+' companies hiring \u00b7 '+(x.jch>=0?'+':'\u2212')+Math.abs(x.jch)+'%</span>'+bar(x.jobs,mxJ,c):'<span style="color:var(--mute)">Under 1,350 openings; not in the top 20 hubs</span>')+'</td></tr>'}).join('')+'</tbody>';
+}
+function setSort(k){if(csort===k)cdir=-cdir;else{csort=k;cdir=k==='n'||k==='rpp'?1:-1}drawFurthest(+rate.value,+hours.value)}
+const CITIES=[['Los Angeles',97458,137708,187458,1],['San Francisco',131458,166125,229500],['New York',139917,171000,221208],['Seattle',110208,151333,209792],['Austin',122875,153042,225375],['Boston',121583,146458,198958],['Chicago',110833,138125,201708],['Dallas',106292,136208,206417],['Miami',94250,120417,199542],['Las Vegas',58750,97500,132333]];
+const CMIN=30,CMAX=120,cpos=v=>((Math.min(Math.max(v,CMIN),CMAX)-CMIN)/(CMAX-CMIN)*100).toFixed(2)+'%';
+function drawCities(r){
+  const la=CITIES[0][2];
+  $('cscale').innerHTML=[30,45,60,75,90,105,120].map(t=>'<span style="left:'+cpos(t)+'">$'+t+'</span>').join('');
+  $('cbody').innerHTML=CITIES.map(([n,lo,av,hi,isLA])=>{const L=lo/2080,A=av/2080,H=hi/2080,d=Math.round((av/la-1)*100);return '<div class="city'+(isLA?' la':'')+'"><span class="cn">'+n+'</span><div class="clane"><div class="rg" style="left:'+cpos(L)+';width:calc('+cpos(H)+' - '+cpos(L)+')"></div><div class="tick" style="left:'+cpos(L)+'"></div><div class="tick" style="left:'+cpos(H)+'"></div><div class="dot" style="left:'+cpos(A)+'"></div><div class="you" style="left:'+cpos(r)+';top:-10px;bottom:-10px"></div></div><span class="v">$'+Math.round(A)+'/hr<small>'+(isLA?'$'+Math.round(av/1000)+'k/yr':d===0?'same as LA':(d>0?'+':'−')+Math.abs(d)+'% vs. LA')+'</small></span></div>'}).join('');
+}
+const NATL=[['On-site',178500,0],['Hybrid',170000,-4.8],['Remote',164000,-8.1]];
+const WS={'True Anomaly':'o','Salve':'r','Cosm':'h','Northwood Space':'o','Magenta Mobility':'o','Nox Metals':'o','Freeform':'h','Skiffra':'o','Boeing':'o','GameChanger':'r','GitLab':'r','NinjaOne':'r','System1':'o','Fanatics Collectibles':'h','AXS':'h','VYNYL':'h','Aioi USA & MOTER Tech':'o','Talent Tree Agency':'o','Oscar Technology':'h','Atlassian':'r','CrowdStrike':'r','Affirm':'r','Snap':'h'};
+function drawSetup(){
+  $('natl').innerHTML=NATL.map(([l,v,p])=>'<div class="tl" style="--c:'+(l==='Remote'?'var(--sky)':l==='Hybrid'?'var(--gold)':'var(--rose)')+'"><span class="k">'+l+'</span><span class="h">'+usd(v)+'</span><p>'+(p?'<b>'+p+'%</b> vs. on-site':'Baseline')+' · about $'+Math.round(v/2080)+'/hr</p></div>').join('');
+  const sal=JOBS.filter(d=>d.u==='yr'&&WS[d.c]);
+  $('lasetup').innerHTML=[['o','On-site'],['h','Hybrid'],['r','Remote']].map(([k,l])=>{const a=sal.filter(d=>WS[d.c]===k),m=avg(a.map(mid));return '<div class="tl" style="--c:'+(k==='r'?'var(--sky)':k==='h'?'var(--gold)':'var(--rose)')+'"><span class="k">'+l+' · '+a.length+' postings</span><span class="h">$'+Math.round(m)+'/hr</span><p>About '+usd(m*2080)+'/yr average midpoint</p></div>'}).join('');
+}
+function drawTLDR(r,h){
+  const y=r*h*52,net=budget(r,h,'w2').net,p=paths(r,h),bill=r*1.4,ih=(bill-300/2080)/1.0865;
+  const sEm=median(JOBS.filter(d=>d.g==='se').map(mid)),sLm=median(JOBS.filter(d=>d.g==='sl'&&d.l==='em').map(mid)),wf=137708/2080;
+  const pos=r<wf*.85?'below':r<wf*1.1?'close to':'above';
+  const T=[
+   ['var(--rose)','Your offer','<b>$'+r+'/hr</b> as a W-2 employee','At '+h+' hours a week that’s <b>'+usd(y)+'</b> a year before tax and about <b>'+usd(net/12)+' a month</b> take-home in California, after taxes and the costs set in the calculator.'+(stage==='pre'?' That assumes no company health plan; ask whether they offer one.':'')+'','#calc','Open the calculator'],
+   ['var(--gold)','Vs. the LA market','<b>'+pos[0].toUpperCase()+pos.slice(1)+'</b> the LA startup average','Wellfound\u2019s LA full-stack startup average is <b>$66/hr</b>. Early-stage LA startups vary a lot, from about $26/hr to over $100/hr. Big, well-funded startups pay more, about <b>$'+Math.round(sLm)+'/hr</b> at entry and mid level.','#market','What LA is paying'],
+   ['#c9a7ff','Startups hire W-2','<b>Most startup jobs are W-2</b>, like yours','California’s AB5 law makes paying a developer as a 1099 contractor legally risky, so startups mostly hire employees. When they want contractors, they usually go through an agency.','#benefits','Startup perks'],
+   ['var(--sky)','Contract has to pay more','Match $'+r+' W-2 with <b>~$'+(Math.round(p.eqAg)===Math.round(p.eqInd)?Math.round(p.eqAg):Math.min(Math.round(p.eqAg),Math.round(p.eqInd))+'–'+Math.max(Math.round(p.eqAg),Math.round(p.eqInd)))+'/hr</b> on contract','Taxes come out about even. The extra pays for your own health plan, unpaid time off and business costs. Edit those costs to fit your situation.','#compare','All costs in'],
+   ['var(--sky)','Recruiters take a cut','Agency contract: client pays <b>~$'+Math.round(bill)+'</b> for your $'+r,'At a typical 40% markup. Hired directly with that budget, a company could pay about <b>$'+Math.round(ih)+'/hr</b>. Only 14% of contract jobs turned permanent in 2025.','#recruiters','Recruiters explained'],
+   ['var(--gold)','Other cities','LA startups pay <b>less than SF and New York</b>','SF and NY startup averages run about 21–24% above LA in raw pay. After taxes and living costs, the picture changes: see where pay goes furthest.','#furthest','Compare cities'],
+   ['var(--sky)','Same pay, cheaper place','Your pay is worth <b>'+(()=>{const y=r*h*52,la=y-fedFica(y)-stateTax('CA',y),lv=(y-fedFica(y))*113.566/100.215;return '+'+Math.round((lv/la-1)*100)+'%'})()+'</b> in Las Vegas','Working remotely from Nevada on your LA pay: no state income tax and lower prices. Only works if your employer allows out-of-state remote work.','#furthest','Where pay goes furthest'],
+   ['var(--rose)','After probation','A raise is <b>not automatic</b>','Get it in the offer: a rate review to about $'+Math.round(r*1.1)+'\u2013$'+Math.round(r*1.2)+'/hr when probation ends. Formal pay scales give 3\u20135%; at a startup it\u2019s whatever you negotiate.','#recruiters','Probation and raises']
+  ];
+  const TS=[null,['wfLA','bench'],['warp'],['kff','occ'],['res','kore'],['citysrc','bea'],['tax','bea'],['lawins','chron']];
+  $('tl').innerHTML=T.map(([c,k,hd,p,a,al],i)=>'<div class="tl" style="--c:'+c+'"><span class="k">'+k+'</span><span class="h">'+hd+'</span><p>'+p+'</p>'+(TS[i]?cs(TS[i]):'')+'<a href="'+a+'">Our analysis: '+al+' →</a></div>').join('');
+}
+const STAGES={
+ pre:{n:'Pre-seed (about 3 people)',hEmp:400,hOwn:400,pto:1,k401:0,gap:0,biz:100,cash:[35,62],mk:55,mkY:114400,mkS:'best estimate, not a measured number. Wellfound\'s lowest LA startup tier is $47/hr, and 5 entry-level and mid-level full-stack postings at LA startups with 10 people or fewer have a median of $60/hr. $55 sits between them',why:'No company health plan yet, so you pay for your own. No 401(k) match. Time off is informal; California still requires 5 paid sick days, so 1 week is assumed. Equity is the main draw.'},
+ seed:{n:'Seed',hEmp:0,hOwn:400,pto:2,k401:0,gap:0,biz:100,cash:[60,87],mk:66,mkY:137708,mkS:'Wellfound LA full-stack startup average, based on about 4 years of experience',why:'Most venture-backed startups with a few employees cover your health insurance. About half of seed companies offer no 401(k) match, so 0% is assumed. Around 2 weeks of time off.'},
+ a:{n:'Series A and later',hEmp:0,hOwn:400,pto:3,k401:3,gap:0,biz:100,cash:[72,94],mk:76,mkY:158000,mkS:'Entry/mid median, funded LA startups (my postings)',why:'Health premium fully paid. About 72% offer a 401(k) match (median 3.5%), so 3% is assumed. Around 3 weeks of time off.'},
+ est:{n:'Established company',hEmp:0,hOwn:400,pto:4,k401:4,gap:0,biz:100,cash:[73,89],mk:80,mkY:166000,mkS:'Entry/mid median, established LA companies (my postings)',why:'Health insurance covered. A 4% 401(k) match and about 4 weeks of holidays and vacation.'}
+};
+let stage='pre';
+function applyStage(s){const S=STAGES[s];if(!S)return;stage=s;cover=S.hEmp===0?1:0;['pto','k401','gap','biz'].forEach(k=>{$(k).value=S[k]});}
+function drawStage(r,h){
+  document.querySelectorAll('#stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===stage));
+  $('stageHelp').textContent=stage==='custom'?'You’ve edited the numbers below, so these are your own assumptions.':STAGES[stage].why;
+  $('stH').textContent='All four presets side by side, at your $'+r+'/hr';
+  $('stT').innerHTML='<thead><tr><th>Company stage</th><th class="n">Health insurance</th><th class="n">Paid time off</th><th class="n">401(k) match</th><th class="n">Typical LA cash</th><th class="n">Your $'+r+'/hr is worth</th><th class="n">Agency contract to match</th></tr></thead><tbody>'+Object.entries(STAGES).map(([k,S])=>{const p=paths(r,h,S);return '<tr'+(k===stage?' class="on"':'')+'><td data-l="Company stage"><b>'+S.n+'</b></td><td class="n" data-l="Health insurance">'+(S.hEmp===0?'Covered':'You pay $'+S.hEmp+'/mo')+'</td><td class="n" data-l="Paid time off">'+S.pto+' wk</td><td class="n" data-l="401(k) match">'+S.k401+'%</td><td class="n" data-l="Typical LA cash">$'+S.cash[0]+'–$'+S.cash[1]+'/hr</td><td class="n" data-l="Your rate is worth">'+usd(p.emp)+'/yr</td><td class="n" data-l="Agency contract to match">'+hr(p.eqAg)+'</td></tr>'}).join('')+'</tbody>';
+}
+function drawCompare(r,h){
+  drawStage(r,h);
+  const p=paths(r,h),pct=x=>Math.round((x/r-1)*100),off=p.pto+p.gap;
+  const more=x=>pct(x)>=0?pct(x)+'% more':Math.abs(pct(x))+'% less';
+  $('ah').textContent='To match $'+r+'/hr as an employee, you’d need';
+  $('answer').innerHTML=
+   '<div class="ans"><span class="who">Contract via agency (W-2)</span><span class="eq">'+hr(p.eqAg)+'</span><span class="d"><b>'+more(p.eqAg)+'</b> than $'+r+'. Same taxes as a job, but you buy your own health plan'+(off?' and go unpaid for '+off+' week'+(off>1?'s':'')+' a year':'')+'.</span></div>'+
+   '<div class="ans"><span class="who">Independent (1099)</span><span class="eq">'+hr(p.eqInd)+'</span><span class="d"><b>'+more(p.eqInd)+'</b> than $'+r+'. Taxes are about even; the extra pays for health, time off and business costs.</span></div>';
+  $('gh').textContent='Your $'+r+'/hr, three ways';
+  const V=[['Employee (W-2)',p.emp,'var(--rose)'],['Contract via agency (W-2)',p.ag,'var(--sky)'],['Independent (1099)',p.ind,'var(--sky)']];
+  const mx=Math.max(...V.map(v=>v[1]),1);
+  $('vbar').innerHTML=V.map(([l,v,c])=>'<div class="vrow"><div class="top"><span>'+l+'</span><span>'+usd(v)+'/yr</span></div><div class="vtrack"><i style="width:'+Math.max(0,v/mx*100).toFixed(1)+'%;background:'+c+'"></i></div></div>').join('');
+}
+function drawSplit(r,h){
+  document.querySelectorAll('#mk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===markup));
+  const H=h*52,bill=r*(1+markup/100),emp=r*.0765+r*.01+300/2080,agency=bill-r-emp,ih=(bill-300/2080)/1.0865;
+  $('sh').textContent='Your $'+r+'/hr through a recruiter';
+  const S=[['You get',r,'var(--rose)'],['Employer taxes and insurance (agency pays)',emp,'var(--gold)'],['Recruiter’s overhead and profit',agency,'var(--sky)']];
+  $('split').innerHTML=S.map(([l,v,c])=>'<div style="flex-basis:'+(v/bill*100).toFixed(2)+'%;background:'+c+'">'+(v/bill>.12?'$'+v.toFixed(0):'')+'</div>').join('');
+  $('legend').innerHTML='<tr><td></td><td class="n" style="color:var(--mute);font-size:13px">Per hour</td><td class="n" style="color:var(--mute);font-size:13px">Per year</td></tr>'+S.map(([l,v,c])=>'<tr><td><i style="background:'+c+'"></i>'+l+'</td><td class="n">'+hr(v)+'</td><td class="n">'+usd(v*H)+'</td></tr>').join('')+'<tr class="tot"><td>The company pays the recruiter</td><td class="n">'+hr(bill)+'</td><td class="n">'+usd(bill*H)+'</td></tr>';
+  $('ih').textContent='Recruiter vs. in-house, same '+hr(bill)+' budget';
+  $('inhouse').innerHTML='<div class="ans"><span class="who">Through a recruiter, you get</span><span class="eq w">'+hr(r)+'</span><span class="d">The recruiter keeps about <b>'+hr(agency)+'</b>, or '+usd(agency*H)+' a year at '+h+' hours a week.</span></div><div class="ans"><span class="who">Hired in-house, it could pay you</span><span class="eq">'+hr(ih)+'</span><span class="d">The same budget after the company covers its own payroll taxes: <b>'+Math.round((ih/r-1)*100)+'% more</b>, or about '+usd((ih-r)*H)+' a year. That difference is how much the recruiter route holds your pay down.</span></div>';
+  const lo=r*1.3,hi=r*1.5;
+  $('facts').innerHTML=[
+   ['How much more the client pays a staffing agency than the agency pays you (IT roles)','30–50%','At your $'+r+'/hr, the client pays the agency <b>$'+lo.toFixed(0)+'–$'+hi.toFixed(0)+'/hr</b>.','The Resource Company, 2026 report'],
+   ['Share of contract-job moves that ended in a permanent role in 2025','14%','Down from 56% in 2016. Most contract roles <b>don’t</b> turn into a full-time job.','ASA and LinkedIn, State of Staffing, Feb 2026'],
+   ['Share of agency contractors that large employers convert to employees each year','~10%','Median for North American companies with 1,000+ staff.','Staffing Industry Analysts, via KORE1'],
+   ['Conversion rate when a role is set up as contract-to-hire from the start','60–75%','Much higher than the market overall, but this is <b>one staffing firm’s own figure</b>.','KORE1 placement data'],
+   ['Fee a company pays the agency to hire you as an employee early','15–20%','Of your first-year salary, before about 6 months (1,040 hours); often <b>$0 after that</b>. On a '+usd(r*2080)+' salary that’s '+usd(r*2080*.15)+'–'+usd(r*2080*.2)+', which is why many contract-to-hire roles last 6 months.','KORE1 fee schedule']
+  ].map(([q,b,p,s],i)=>'<div class="fact"><span class="q">'+q+'</span><span class="big">'+b+'</span><p>'+p+'</p><small>'+s+'</small>'+cs([i===0?'res':'kore'])+'</div>').join('');
+}
+const BI='https://www.builtinla.com/job/',HS='https://haystackapp.io/jobs/',DC='https://www.dice.com/job-detail/',ZR='https://www.ziprecruiter.com/c/',RH='https://www.roberthalf.com/us/en/job/';
+const JOBS=[
+['True Anomaly','Software Engineer II–III, Full Stack','sl','em',115,165,'yr','Built In',BI+'software-engineer-ii-iii-full-stack/11802080'],
+['Salve','Senior Full-Stack Engineer','se','sr',110,130,'yr','Built In',BI+'senior-full-stack-engineer/9546746'],
+['Cosm','Software Engineer, Full Stack','sl','sr',135,145,'yr','Built In',BI+'software-engineer-full-stack/11655859'],
+['Northwood Space','Full Stack Developer, Internal Tooling','sl','em',140,178,'yr','Built In',BI+'full-stack-developer-internal-tooling/11772940'],
+['Magenta Mobility','Senior Software Engineer, Full-Stack','sl','sr',160,220,'yr','Built In',BI+'senior-software-engineer-full-stack/9929059'],
+['Radiant','Senior Software Engineer, Frontend','sl','sr',158,219.45,'yr','Dice',DC+'822058db-1afc-45e3-a677-d6f867babccd'],
+['Relativity Space','Software Engineer II, Front-End Platforms','sl','em',130,196,'yr','Dice',DC+'91e47e94-6928-41b4-a2e8-9efeb62e2233'],
+['Relativity Space','Staff Software Engineer, Front-End Platforms','sl','sr',181,271,'yr','Dice',DC+'163e8d16-2feb-488a-a6df-9c08ff012b15'],
+['Nox Metals','Full Stack Engineer','se','em',154,170,'yr','Haystack',HS+'1bb7c486-eeaa-4abf-8cd7-bf0227dddc28'],
+['Freeform','Senior Full Stack Engineer (MES)','sl','sr',150,250,'yr','Haystack',HS+'fe062663-3f67-41e6-986f-3864f7ad4262'],
+['swivl','Full Stack Engineer','se','em',136,180,'yr','Wellfound','https://wellfound.com/jobs/3625956-full-stack-engineer'],
+['swivl','Sr. Full Stack Engineer','se','sr',155,205,'yr','Wellfound','https://wellfound.com/jobs/3225402-sr-full-stack-engineer'],
+['Wanpanel','AI Full Stack Engineer','se','em',55,70,'yr','Wellfound','https://wellfound.com/jobs/4634479-ai-full-stack-engineer'],
+['Super','Agentic Engineer (Voice AI)','se','em',60,80,'yr','Wellfound','https://wellfound.com/jobs/3346686-agentic-engineer-voice-ai'],
+['Leveridge','Senior Full Stack Engineer (AI)','se','sr',100,130,'yr','Wellfound','https://wellfound.com/jobs/4750100-senior-full-stack-engineer-ai'],
+['The Prompt Academy','Software Engineer','se','em',110,140,'yr','Wellfound','https://wellfound.com/jobs/4372312-software-engineer'],
+['Memorang','Product Engineer (Full-Stack)','se','em',150,225,'yr','Wellfound','https://wellfound.com/jobs/4287212-product-engineer-full-stack'],
+['Docflow Labs','Product Engineer','se','em',150,300,'yr','Wellfound','https://wellfound.com/jobs/4811973-product-engineer'],
+['Beckon','Founding Engineer','se','sr',170,250,'yr','Wellfound','https://wellfound.com/jobs/4814767-founding-engineer'],
+['Mochi','Founding Product Engineer','se','em',120,180,'yr','Y Combinator','https://www.ycombinator.com/companies/mochi/jobs/BeGodLa-founding-product-engineer'],
+['Yondu','Forward Deployed Engineer','se','em',80,150,'yr','Y Combinator','https://www.ycombinator.com/companies/yondu/jobs/EYpToWD-forward-deployed-engineer'],
+['Skiffra','Founding Frontend Engineer','se','sr',180,220,'yr','ZipRecruiter',ZR+'Skiffra-LLC/Job/Founding-Frontend-Engineer-(AI-Native)/-in-Los-Angeles,CA?jid=365e301b71cde638'],
+['Snap','Software Engineer, Full Stack, Level 4','e','em',133,235,'yr','Built In',BI+'software-engineer-full-stack-level-4/11555227'],
+['Snap','Software Engineer, Full Stack, Level 5','e','sr',178,313,'yr','Built In',BI+'software-engineer-full-stack-level-5/11487170'],
+['Affirm','Software Engineer I, Fullstack (Search)','e','em',115,180,'yr','Built In',BI+'software-engineer-i-fullstack-search/11710780'],
+['Affirm','Software Engineer II, Full Stack (Card)','e','em',146,225,'yr','Built In',BI+'software-engineer-ii-mobile-card-acquisition/11713249'],
+['Affirm','Software Engineer II, Fullstack (Ads)','e','em',146,225,'yr','Built In',BI+'software-engineer-ii-fullstack-ads-platform/11602056'],
+['Affirm','Senior Software Engineer, Fullstack','e','sr',173,255,'yr','Built In',BI+'senior-software-engineer-fullstack-app-experience/11602053'],
+['Atlassian','Principal Fullstack Software Engineer','e','sr',173,274,'yr','Built In',BI+'principle-engineer/11475749'],
+['GitLab','Staff Fullstack Engineer, Data Products','e','sr',153,259,'yr','Built In',BI+'staff-fullstack-engineer-data-products-golang-node/11480852'],
+['CrowdStrike','Sr. Full Stack Engineer, Infrastructure','e','sr',140,215,'yr','Built In',BI+'sr-software-engineer-infrastructure-remote/11612095'],
+['CrowdStrike','Engineer II, Full Stack','e','em',100,145,'yr','Built In',BI+'engineer-ii-full-stack-remote/11361448'],
+['Boeing','Satellite Data Systems Full-Stack Engineer','e','sr',127,214,'yr','Built In',BI+'satellite-data-systems-full-stack-software-engineer-experienced-or-senior/11566618'],
+['GameChanger','Senior Full Stack Engineer, Basketball','e','sr',140,155,'yr','Built In',BI+'senior-full-stack-engineer-basketball/11490775'],
+['NinjaOne','Senior Fullstack Engineer, Emerging Products','e','sr',150,200,'yr','Built In',BI+'senior-fullstack-engineer-emerging-products/11409538'],
+['System1','Senior Fullstack Software Engineer, Startpage','e','sr',133,183,'yr','Haystack',HS+'cf402ab7-0c67-42db-a7ff-8fad7c963d6a'],
+['Fanatics Collectibles','Senior Full Stack Engineer','e','sr',160,200,'yr','Haystack',HS+'55dbd274-49ab-4326-92d2-8f79862d5ad2'],
+['AXS','Lead Software Engineer, Fullstack','e','sr',165,185,'yr','Haystack',HS+'af99e303-b59b-4489-8a3f-e8254c6426fc'],
+['VYNYL','Senior Full Stack Python Engineer','e','sr',140,175,'yr','Haystack',HS+'adfe321c-b621-4147-9428-4cc16c76c266'],
+['Tecolote Research','Full-Stack Software Developer (Python/Angular)','e','em',100,120,'yr','Dice',DC+'42bb461b-bb96-4686-946f-7caa4a2c7d7b'],
+['Aioi USA & MOTER Tech','Senior Full Stack Engineer','e','sr',130,160,'yr','ZipRecruiter',ZR+'Aioi-USA-&-MOTER-Tech/Job/Senior-Full-Stack-Engineer/-in-Torrance,CA?jid=325b781f30e4f5e8'],
+['Talent Tree Agency','Senior Software Engineer, Full Stack','r','sr',180,220,'yr','Built In',BI+'senior-software-engineer-full-stack/9847983'],
+['Oscar Technology','Full Stack Software Engineer','r','sr',250,250,'yr','Haystack',HS+'a78451d6-c2ff-4dfa-ab8b-de3c58a4beac'],
+['Robert Half','Senior Software Engineer (LA)','r','sr',200,275,'yr','Robert Half',RH+'los-angeles-ca/senior-software-engineer/00320-0013538893-usen'],
+['Robert Half','Senior Software Engineers (LA)','r','sr',200,250,'yr','Robert Half',RH+'los-angeles-ca/senior-software-engineers/00320-0013543368-usen'],
+['Robert Half','Sr. Software Engineer (LA)','r','sr',180,240,'yr','Robert Half',RH+'los-angeles-ca/sr-software-engineer/00320-0013516451-usen'],
+['Robert Half','Web Developer (Torrance)','c','em',50,60,'hr','Dice',DC+'db7bcb83-8c26-489d-bb71-9d3d49f77b58'],
+['Robert Half','Senior Software Engineer (Burbank), may convert to full-time','c','sr',80,90,'hr','Robert Half',RH+'burbank-ca/senior-software-engineer/04838-0013538972-usen'],
+['Robert Half','Database Developer (Burbank)','c','em',47.5,55,'hr','Robert Half',RH+'burbank-ca/database-developer/00290-0013509019-usen'],
+['Robert Half','Senior Data Engineer (Glendale)','c','sr',74,79,'hr','Robert Half',RH+'glendale-ca/senior-data-engineer/04838-0013545889-usen'],
+['Robert Half','Senior Data Engineer (Santa Monica)','c','sr',80,88,'hr','Robert Half',RH+'santa-monica-ca/senior-data-engineer/04838-0013540293-usen'],
+['Epitec','Front End Web Developer (WordPress), W-2','c','em',43,45,'hr','ZipRecruiter',ZR+'Epitec/Job/Front-End-Web-Devloper/-in-Alhambra,CA?jid=a4fc743ee17b81ee'],
+['Jobsbridge','Front End Developer (est.)','c','em',112000/2080,130000/2080,'hr','ZipRecruiter',ZR+'Jobsbridge/Job/Front-End-Developer/-in-Los-Angeles,CA?jid=f47495173edd1e7d'],
+['Cystems Logic','Senior React Developer (est.)','c','sr',58.75,77.5,'hr','ZipRecruiter',ZR+'Cystems-Logic/Job/Senior-React-Developer-(.NET-C-&-Azure)/-in-Los-Angeles,CA?jid=200b7b6d25181c1e'],
+['iSpace','Senior .NET Developer, W-2','c','sr',69,69,'hr','ZipRecruiter',ZR+'iSpace,-Inc/Job/Senior-.NET-Developer/-in-Torrance,CA?jid=96d4849f75f0339c'],
+['Future Engineers','Sr. Software Engineer (Burbank, remote)','c','sr',80,120,'hr','ZipRecruiter',ZR+'Future-Engineers,-LLC/Job/Sr.-Software-Engineer/-in-Burbank,CA?jid=966fc326a4410206'],
+['Brooksource','Sr. Frontend Developer (remote)','c','sr',50,80,'hr','Dice',DC+'553f225b-2b82-486a-9fdb-90979d403eba'],
+['Learn Beyond Consulting','Python Full Stack Developer','c','em',60,60,'hr','Dice',DC+'a9e1e236-746e-472b-829c-66e62096dbc7']
+].map(([c,t,g,l,lo,hi,u,src,url])=>({c,t,g,l,u,src,url,plo:lo,phi:hi,lo:u==='yr'?lo*1000/2080:lo,hi:u==='yr'?hi*1000/2080:hi})).sort((a,b)=>(a.lo+a.hi)-(b.lo+b.hi));
+const FUND={'True Anomaly':'$650M raised (2026)','Northwood Space':'Series C, $2B valuation','Relativity Space':'Late-stage, $1B+ raised','Radiant':'Series D, $300M+','Cosm':'$250M+, $1B valuation','Freeform':'Series B, $67M','Magenta Mobility':'Series B','Nox Metals':'Seed (YC S25)','Salve':'No funding news found','Skiffra':'No funding news; founding team','swivl':'Early stage, 11\u201350 people','Wanpanel':'11\u201350 people','Super':'1\u201310 people','Leveridge':'1\u201310 people','The Prompt Academy':'1\u201310 people','Memorang':'Early stage, 11\u201350 people','Docflow Labs':'1\u201310 people','Beckon':'1\u201310 people','Mochi':'YC S26 (seed)','Yondu':'YC W24 (seed)'};
+const GN={se:'Early-stage startup',sl:'Late-stage startup',e:'Established',r:'Permanent, via recruiter',c:'Contract, via agency'};
+const MIN=20,MAXS=160,pos=v=>((Math.min(Math.max(v,MIN),MAXS)-MIN)/(MAXS-MIN)*100).toFixed(2)+'%';
+const mid=d=>(d.lo+d.hi)/2;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const posted=d=>d.u==='yr'?(d.phi>d.plo?'$'+d.plo+'k–$'+d.phi+'k':'$'+d.plo+'k')+'/yr':(d.phi>d.plo+.01?'$'+(+d.plo.toFixed(2))+'–$'+(+d.phi.toFixed(2)):'$'+d.plo)+'/hr';
+const kY=v=>'$'+Math.round(v*2080/1000)+'k';
+const rng=(lo,hi,f)=>hi>lo+.5?f(lo)+'\u2013'+f(hi):f(lo);
+function plot(id,data,r,av){
+  const ticks=[20,40,60,80,100,120,140,160];
+  $(id).innerHTML='<div class="scale">'+ticks.map(t=>'<span style="left:'+pos(t)+'">$'+t+'</span>').join('')+'</div><div>'+data.map(d=>'<div class="job"><div class="t"><a href="'+esc(d.url)+'" target="_blank" rel="noopener" data-co="'+esc(d.c)+'">'+esc(d.c)+'</a> · <b style="color:var(--ink);font-weight:500">'+rng(d.lo,d.hi,v=>'$'+Math.round(v))+'/hr</b> <span>('+rng(d.lo,d.hi,kY)+'/yr)</span> · '+esc(d.t)+'</div><div class="lane"><div class="rg '+d.l+'" style="left:'+pos(d.lo)+';width:max(6px,calc('+pos(d.hi)+' - '+pos(d.lo)+'))"></div></div></div>').join('')+'</div><div class="you" style="left:'+pos(r)+'"></div><div class="youlab" style="left:'+pos(r)+'">You $'+r+'</div>'+(av?'<div class="avgline" style="left:'+pos(av)+'"></div><div class="avglab" style="left:'+pos(av)+'">Median $'+Math.round(av)+'</div>':'');
+}
+function drawMarket(r){
+  const G=k=>JOBS.filter(d=>d.g===k);
+  $('mkSub').textContent=JOBS.length+' LA-area developer postings with pay listed, split by who’s hiring so big-company pay doesn’t skew startup numbers. Each posting counts at the midpoint of its posted range, shown as an hourly rate. The median, the middle posting, is the headline number because a few high-paying senior roles pull the average up.';
+  const q=(a,f)=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*f,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
+  const rows=['se','sl','e','r','c'].map(k=>{const a=G(k),m=a.map(mid),em=a.filter(d=>d.l==='em').map(mid);return{k,n:a.length,avg:avg(m),med:median(m),q1:q(m,.25),q3:q(m,.75),em:em.length?median(em):null,emn:em.length}});
+  $('avgT').innerHTML='<thead><tr><th>Who\u2019s hiring</th><th class="n">Postings</th><th class="n">Median</th><th class="n">Entry or mid median</th><th class="n">Middle half</th><th class="n">Average</th><th class="n">Median vs. your $'+r+'</th></tr></thead><tbody>'+rows.map(x=>'<tr><td data-l="Who\u2019s hiring">'+GN[x.k]+(x.k==='c'?' (hourly, no benefits)':'')+'</td><td class="n" data-l="Postings">'+x.n+'</td><td class="n" data-l="Median"><b>$'+Math.round(x.med)+'/hr</b><br><span style="color:var(--mute)">'+kY(x.med)+'/yr</span></td><td class="n" data-l="Entry or mid median">'+(x.em?'$'+Math.round(x.em)+'/hr ('+x.emn+')<br><span style="color:var(--mute)">'+kY(x.em)+'/yr</span>':'none posted')+'</td><td class="n" data-l="Middle half">$'+Math.round(x.q1)+'\u2013$'+Math.round(x.q3)+'<br><span style="color:var(--mute)">'+kY(x.q1)+'\u2013'+kY(x.q3)+'/yr</span></td><td class="n" data-l="Average">$'+Math.round(x.avg)+'/hr</td><td class="n" data-l="Median vs. your rate">'+(x.med>=r?'+':'\u2212')+Math.abs(Math.round((x.med/r-1)*100))+'%</td></tr>').join('')+'<tr><td data-l="Benchmark">Wellfound, LA full-stack startup average</td><td class="n" data-l="Postings">\u2014</td><td class="n" data-l="Median">\u2014</td><td class="n" data-l="Note" colspan="3">$137,708/yr. Below-average tier averages $97,458 ($47/hr)</td><td class="n" data-l="Average"><b>$66/hr</b></td></tr></tbody>';
+  ['se','sl','e','r','c'].forEach(k=>{const x=rows.find(y=>y.k===k);$('a'+k.toUpperCase()).textContent='Median $'+Math.round(x.med)+'/hr ('+kY(x.med)+'/yr) \u00b7 '+x.n+' postings';plot('p'+k.toUpperCase(),G(k),r,x.med)});
+  drawPostings();
+}
+function drawPostings(){
+  document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===flt));
+  const d=JOBS.filter(x=>flt==='all'||x.g===flt);
+  $('postT').innerHTML='<thead><tr><th>Company</th><th>Role</th><th>Type</th><th>Level</th><th class="n">Posted pay</th><th class="n">Hourly</th><th class="n">Yearly (full-time)</th><th>Source</th></tr></thead><tbody>'+d.map(x=>'<tr><td data-l="Company"><b'+(DESC[x.c]?' data-co="'+esc(x.c)+'" tabindex="0" style="border-bottom:1px dotted var(--mute);cursor:help"':'')+'>'+esc(x.c)+'</b></td><td data-l="Role">'+esc(x.t)+'</td><td data-l="Type">'+GN[x.g]+(FUND[x.c]?'<br><span style="color:var(--mute)">'+esc(FUND[x.c])+'</span>':'')+'</td><td data-l="Level"><span class="tag '+x.l+'">'+(x.l==='em'?'Entry/mid':'Senior+')+'</span></td><td class="n" data-l="Posted pay">'+posted(x)+'</td><td class="n" data-l="Hourly">$'+Math.round(x.lo)+(x.hi>x.lo+.5?'–$'+Math.round(x.hi):'')+'</td><td class="n" data-l="Yearly">'+rng(x.lo,x.hi,kY)+'</td><td data-l="Source"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.src)+'&nbsp;↗</a></td></tr>').join('')+'</tbody>';
+}
+[rate,hours].forEach(el=>el.addEventListener('input',draw));
+['hCost','pto','k401','gap','biz'].forEach(id=>$(id).addEventListener('input',()=>{if(id!=='hCost')stage='custom';draw()}));
+$('cover').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cover=+b.dataset.c;stage='custom';draw()}});
+$('mrs').addEventListener('click',e=>{const b=e.target.closest('.use');if(b){rate.value=b.dataset.v;draw()}});
+$('stage').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&STAGES[b.dataset.s]){applyStage(b.dataset.s);draw()}});
+applyStage('pre');
+$('hp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hours.value=b.dataset.h;draw()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){weeks=+b.dataset.w;draw()}});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;draw()}});
+$('mk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){markup=+b.dataset.k;drawSplit(+rate.value,+hours.value)}});
+$('spIn').addEventListener('input',()=>{const v=+$('spIn').value;samePay=v>=15?v:null;drawFurthest(+rate.value,+hours.value)});
+$('spP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;samePay=b.dataset.v==='me'?null:+b.dataset.v;drawFurthest(+rate.value,+hours.value)});
+$('csort').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSort(b.dataset.k)});
+$('ctab').addEventListener('click',e=>{const b=e.target.closest('.thb');if(b)setSort(b.dataset.k)});
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.g;drawPostings()}});
+$('rows').addEventListener('click',e=>{if(e.target.closest('.sg')&&window.matchMedia('(hover:none)').matches)return;const row=e.target.closest('.srow');if(row){rate.value=row.dataset.r;draw()}});
+let OFF=[];try{OFF=JSON.parse(localStorage.getItem('payOffers')||'[]')||[]}catch(e){OFF=[]}
+const saveOff=()=>{try{localStorage.setItem('payOffers',JSON.stringify(OFF))}catch(e){}};
+const snap=name=>({name,r:+rate.value,h:+hours.value,mode,stage,hEmp:num('hEmp'),hOwn:num('hOwn'),pto:num('pto'),k401:num('k401'),gap:num('gap'),biz:num('biz')});
+const MODEN={w2:'Employee (W-2)',ag:'Agency contract (W-2)',c:'Independent (1099)'};
+function value(o){const B=budget(o.r,o.h,o.mode,o),hp=o.mode==='w2'?Math.max(0,o.hOwn-o.hEmp)*12:0;return{B,hp,total:B.net+B.match}}
+let showDef=true;
+function drawOffers(){
+  const cur=snap('Your offer (current settings)'),h=cur.h,mk=(name,r,st,extra)=>Object.assign({name,r,h,mode:'w2',stage:st,def:1},STAGES[st],{hOwn:cur.hOwn},extra||{});
+  const sm=median(BG.flatMap(g=>g.rows).map(x=>x.y/2080));
+  const D=showDef?[
+    Object.assign({},cur,{name:'Ask 1: they cover health',hEmp:0,def:1,note:'Same rate'}),
+    Object.assign({},cur,{name:'Ask 2: raise after probation',r:Math.round(cur.r*1.15),def:1,note:'+15%, you still pay health'}),
+    mk('LA startup average',66,'seed',{note:'Wellfound, posted startup pay',src:['wfLA']}),
+    mk('LA market median',Math.round(sm),'seed',{note:'6 salary sites, all LA employers',src:['bench']})
+  ]:[];
+  const list=[cur,...D,...OFF.map((o,i)=>Object.assign({},o,{idx:i}))],V=list.map(value),base=V[0].total;
+  const hl=o=>o.mode==='w2'?(o.hEmp===0?'Covered':'You pay $'+o.hEmp+'/mo'):'You pay $'+o.hOwn+'/mo';
+  const R=[
+   ['Hourly rate',o=>'$'+o.r+'/hr','sec'],
+   ['Hours per week',o=>o.h+''],
+   ['Company type',o=>STAGES[o.stage]?STAGES[o.stage].n.replace(' (about 3 people)',''):'Custom'],
+   ['Paid as',o=>MODEN[o.mode]],
+   ['Health insurance',hl],
+   ['Paid time off',o=>o.mode==='w2'?o.pto+' wk':'None (unpaid)'],
+   ['401(k) match',o=>o.mode==='w2'?o.k401+'%':'None'],
+   ['Pay before tax / yr',(o,v)=>usd(v.B.gross),'sec'],
+   ['Taxes / yr',(o,v)=>'−'+usd(v.B.tax.total)],
+   ['Health and other costs / yr',(o,v)=>v.B.other?'−'+usd(v.B.other):'$0'],
+   ['Take-home / month',(o,v)=>'<b>'+usd(v.B.net/12)+'</b>','hi'],
+   ['Take-home / year',(o,v)=>usd(v.B.net)],
+   ['+ 401(k) match / yr',(o,v)=>usd(v.B.match),'sec'],
+   ['Health the employer pays / yr',(o,v)=>v.hp?usd(v.hp)+'<br><span style="color:var(--mute);font-size:12px">already in take-home</span>':'$0'],
+   ['Total value / year',(o,v)=>'<b>'+usd(v.total)+'</b>','hi'],
+   ['vs. your offer',(o,v,i)=>i===0?'—':'<span class="'+(v.total>=base?'pos':'negv')+'">'+(v.total>=base?'+':'−')+'$'+Math.round(Math.abs(v.total-base)).toLocaleString('en-US')+'<br>'+(v.total>=base?'+':'−')+Math.abs(Math.round((v.total/base-1)*100))+'%</span>','hi']
+  ];
+  $('offT').innerHTML='<thead><tr><th class="rl"></th>'+list.map((o,i)=>'<th class="oc'+(i===0?' me':'')+'"><b>'+esc(o.name)+'</b>'+(o.note?'<br><span>'+esc(o.note)+'</span>':'')+(o.src?'<br>'+cs(o.src):'')+(o.idx!==undefined?'<div class="act"><button type="button" data-load="'+o.idx+'">Load</button><button type="button" data-del="'+o.idx+'">Remove</button></div>':o.def?'<div class="act"><span class="tagd">Example</span></div>':'')+'</th>').join('')+'</tr></thead><tbody>'+R.map(([l,f,c])=>'<tr class="'+(c||'')+'"><th class="rl">'+l+'</th>'+list.map((o,i)=>'<td class="n'+(i===0?' me':'')+'">'+f(o,V[i],i)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  $('offC').innerHTML=list.map((o,i)=>{const v=V[i],d=v.total-base;return '<div class="ofc'+(i===0?' me':'')+'"><div class="ofh"><b>'+esc(o.name)+'</b>'+(o.note?'<span>'+esc(o.note)+'</span>':'')+'</div><dl><dt>Rate</dt><dd>$'+o.r+'/hr \u00b7 '+o.h+' hrs</dd><dt>Health</dt><dd>'+hl(o)+'</dd><dt>Take-home / month</dt><dd class="big">'+usd(v.B.net/12)+'</dd><dt>Total value / year</dt><dd>'+usd(v.total)+'</dd><dt>vs. your offer</dt><dd>'+(i===0?'\u2014':'<span class="'+(d>=0?'pos':'negv')+'">'+(d>=0?'+':'\u2212')+'$'+Math.round(Math.abs(d)).toLocaleString('en-US')+' ('+(d>=0?'+':'\u2212')+Math.abs(Math.round((v.total/base-1)*100))+'%)</span>')+'</dd></dl>'+(o.idx!==undefined?'<div class="act"><button type="button" data-load="'+o.idx+'">Load</button><button type="button" data-del="'+o.idx+'">Remove</button></div>':'')+'</div>'}).join('');
+  $('toggleDef').textContent=showDef?'Hide example offers':'Show example offers';
+}
+$('saveF').addEventListener('submit',e=>{e.preventDefault();const n=$('offName').value.trim()||('Offer '+(OFF.length+1));OFF.push(snap(n));saveOff();$('offName').value='';$('saveMsg').textContent='Saved \u201c'+n+'\u201d. It\u2019s in Compare offers below.';drawOffers()});
+const offClick=e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');if(l){const o=OFF[+l.dataset.load];rate.value=o.r;hours.value=o.h;mode=o.mode;stage=o.stage;cover=o.hEmp===0&&o.mode==='w2'?1:0;$('hCost').value=o.hOwn;['pto','k401','gap','biz'].forEach(k=>$(k).value=o[k]);draw();location.hash='#calc'}if(d){OFF.splice(+d.dataset.del,1);saveOff();drawOffers()}};
+$('offT').addEventListener('click',offClick);$('offC').addEventListener('click',offClick);
+$('toggleDef').addEventListener('click',()=>{showDef=!showDef;drawOffers()});
+$('clearOff').addEventListener('click',()=>{OFF=[];saveOff();drawOffers()});
+
+const DESC={
+'swivl':{w:'AI customer-service platform for apartment and real-estate operators: digital assistants, self-service and call-center deflection.',st:'Early stage · 11–50 people',loc:'Remote',eq:'0–1% equity',xp:'5+ years'},
+'Wanpanel':{w:'Builds AI tools and healthcare software.',st:'11–50 people · funding not stated',loc:'On-site in Alhambra',eq:'No equity listed',xp:'3+ years',note:'The listing body says $20–$30/hr, lower than its $55k–$70k header.'},
+'Super':{w:'AI customer-service agent for property managers.',st:'Seed · 1–10 people',loc:'LA-based, remote OK',eq:'0.15–0.25% equity',xp:'About 2 years'},
+'Leveridge':{w:'Real-estate planning software for financial advisers: turns a client’s tax return into one view of their properties and models hold, sell or exchange options.',st:'Raising pre-seed · 1–10 people · 13 paying firms',loc:'Remote (US)',eq:'0.5–1% equity',xp:'4+ years'},
+'The Prompt Academy':{w:'Online education platform that teaches workers AI skills.',st:'1–10 people · funding not stated',loc:'LA-based, remote',eq:'No equity',xp:'1–3 years'},
+'Memorang':{w:'AI platform that education companies use to build exam-prep and learning products.',st:'Early stage · founded 2021 · 11–50 people',loc:'Los Angeles',eq:'0–0.5% equity',xp:'Not stated'},
+'Docflow Labs':{w:'AI agents that handle insurance pre-approvals, referrals and order entry for medical-equipment suppliers.',st:'Founded 2025 · 6 people · revenue-funded, no investors',loc:'North Hollywood',eq:'Not stated',xp:'Not stated'},
+'Beckon':{w:'AI platform for VIP loyalty programs and curated experiences in travel and hospitality.',st:'Venture-backed · 1–10 people',loc:'Remote (US)',eq:'Not stated',xp:'Strong full-stack plus AI tooling'},
+'Mochi':{w:'AI anime app where fans create their own stories.',st:'Y Combinator S26 · founded 2025 · 5 people · $4.5M raised',loc:'In person, Los Angeles',eq:'0.25–0.75% equity',xp:'Any level, new grads OK'},
+'Yondu':{w:'General-purpose and humanoid robots that pick orders in warehouses.',st:'Y Combinator W24 · about 10 people · seed',loc:'On-site in Gardena, with travel',eq:'0.01–0.2% equity',xp:'Any level, new grads OK'},
+'Nox Metals':{w:'Supplies aluminum plate and bar to aerospace and defense manufacturers, run like a software company.',st:'Y Combinator S25 · seed · about 64 people',loc:'In person, Los Angeles',eq:'0–0.03% equity',xp:'Any level, new grads OK'},
+'Salve':{w:'Integration platform for retail and e-commerce clients.',st:'Size and funding not found',loc:'Remote (US)',eq:'Not stated',xp:'5+ years'},
+'Skiffra':{w:'AI systems that organize operations in physical industries, starting with mining.',st:'Founded 2025 · 3 people · funding not stated',loc:'Los Angeles',eq:'Not stated',xp:'Not stated'}
+};
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+function showTip(el){const c=el.dataset.co,D=DESC[c];if(!D)return;tip.innerHTML='<b>'+esc(c)+'</b><span>'+esc(D.w)+'</span><small>'+esc(D.st)+' · '+esc(D.loc)+' · '+esc(D.eq)+'</small>';tip.hidden=false;const r=el.getBoundingClientRect(),tw=Math.min(320,window.innerWidth-24);tip.style.width=tw+'px';let x=Math.min(Math.max(12,r.left),window.innerWidth-tw-12),y=r.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px';const th=tip.offsetHeight;if(y+th>window.innerHeight-8)tip.style.top=Math.max(8,r.top-th-8)+'px'}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-co]'),sg=e.target.closest('.sg');if(el)showTip(el);else if(sg)segTip(sg);else tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-co]'),sg=e.target.closest('.sg');if(el)showTip(el);else if(sg)segTip(sg);else tip.hidden=true});
+document.addEventListener('click',e=>{const sg=e.target.closest('.sg');if(sg)segTip(sg)});
+function segTip(el){const x=+el.dataset.x,h=+hours.value,f=weeks/52,B=budget(x,h,mode),k=el.dataset.seg;let rows=[],t='';
+  if(k==='tax'){t='Taxes at $'+x+'/hr';rows=B.tax.rows.map(([l,v])=>[l,v*f]);rows.push(['Total taxes',B.tax.total*f])}
+  else if(k==='oc'){t='Health and other costs at $'+x+'/hr';rows=[['Health insurance',B.health*f]];if(B.biz)rows.push(['Freelance running costs',B.biz*f]);rows.push(['Total',B.other*f])}
+  else{t='Take-home at $'+x+'/hr';rows=[['Pay before anything',B.gross*f],['\u2212 Taxes',B.tax.total*f],['\u2212 Health and other costs',B.other*f],['Take-home',B.net*f],['Per month',B.net/12]]}
+  tip.innerHTML='<b>'+t+' \u00b7 '+label(weeks)+'</b><table class="tipt">'+rows.map(([l,v],i)=>'<tr'+(i===rows.length-1?' class="tot"':'')+'><td>'+l+'</td><td>'+usd(v)+'</td></tr>').join('')+'</table>';
+  tip.hidden=false;const r=el.getBoundingClientRect(),tw=Math.min(300,window.innerWidth-24);tip.style.width=tw+'px';tip.style.left=Math.min(Math.max(12,r.left+r.width/2-tw/2),window.innerWidth-tw-12)+'px';tip.style.top=(r.bottom+8)+'px';const th=tip.offsetHeight;if(r.bottom+8+th>window.innerHeight-8)tip.style.top=Math.max(8,r.top-th-8)+'px'}
+window.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+function drawEarly(r){
+  const E=JOBS.filter(d=>d.g==='se').sort((a,b)=>mid(a)-mid(b));
+  $('earlyCards').innerHTML=E.map(d=>{const D=DESC[d.c]||{},m=mid(d);return '<article class="eco"><div class="eh"><h3>'+esc(d.c)+'</h3><span class="tag '+d.l+'">'+(d.l==='em'?'Entry/mid':'Senior+')+'</span></div><p class="ew">'+esc(D.w||'')+'</p><dl><dt>Stage</dt><dd>'+esc(D.st||'')+'</dd><dt>Where</dt><dd>'+esc(D.loc||'')+'</dd><dt>Role</dt><dd>'+esc(d.t)+'</dd><dt>Pay</dt><dd><b>'+rng(d.lo,d.hi,v=>'$'+Math.round(v))+'/hr</b> ('+rng(d.lo,d.hi,kY)+'/yr)</dd><dt>Equity</dt><dd>'+esc(D.eq||'')+'</dd><dt>Experience</dt><dd>'+esc(D.xp||'')+'</dd></dl>'+(D.note?'<p class="enote">'+esc(D.note)+'</p>':'')+'<div class="ef"><span class="'+(m>=r?'pos':'negv')+'">'+(m>=r?'Pays ':'Pays ')+Math.abs(Math.round((m/r-1)*100))+'% '+(m>=r?'more':'less')+' than your $'+r+' (midpoint)</span><a href="'+esc(d.url)+'" target="_blank" rel="noopener">View posting&nbsp;↗</a></div></article>'}).join('');
+}
+
+const BG=[
+ {k:'Job postings',why:'What employers advertise. Posted ranges lean high (the top of the range is often a stretch) and skew toward mid and senior openings.',rows:[
+  {s:'Indeed',y:153784,d:'Average of 256 LA full-stack postings, last 3 years (updated Sep 2026)',url:'https://www.indeed.com/career/full-stack-developer/salaries/Los-Angeles--CA'},
+  {s:'Wellfound',y:137708,d:'Average of salaries LA startups post for full-stack roles. The only startup-only figure',url:'https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles'}]},
+ {k:'What people say they earn',why:'Self-reported base pay. Closer to real paychecks, but small samples, and who chooses to report varies by site.',rows:[
+  {s:'Built In',y:153586,d:'Average base from anonymous tech-worker reports; median is $137,500. Built In users lean toward tech companies',url:'https://builtin.com/salaries/us/los-angeles-ca/full-stack-developer'},
+  {s:'Payscale',y:108973,d:'Average base from 30 profiles (Sep 2025). Includes more small and non-tech employers',url:'https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/f7856772/Los-Angeles-CA'},
+  {s:'The Muse',y:99704,d:'Average base; no sample size or date given',url:'https://www.themuse.com/salaries/los-angeles/full-stack-developer'}]},
+ {k:'Employer pay surveys',why:'Companies report what they actually pay each job level. Usually the most conservative numbers.',rows:[
+  {s:'Salary.com',y:113902,d:'Median for full stack web developers in LA (Dec 2026); middle half $102k–$124k',url:'https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca'}]}
+];
+const LEVELS=[
+ ['Entry level / early career',[['Salary.com, Developer I (national)',74057,'https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca'],['Salary.com, Developer II (national)',105757,'https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca'],['Payscale, early career in LA (22 profiles)',106221,'https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/819f438e/Early-Career-Los-Angeles-CA'],['Levels.fyi entry LA, w/ stock (mostly big tech)',129750,'https://www.levels.fyi/t/software-engineer/levels/entry-level/locations/greater-los-angeles-area']]],
+ ['Mid career',[['Payscale, mid career in LA (17 profiles, 2023 data)',103047,'https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/ca94fad6/Mid-Career-Los-Angeles-CA'],['Salary.com, Developer III (national)',128418,'https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca']]],
+ ['Senior',[['Salary.com, Developer IV (national)',145443,'https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca'],['Built In, 7+ years in LA',215000,'https://builtin.com/salaries/us/los-angeles-ca/full-stack-developer']]]
+];
+const DROP=[
+ ['Talent.com','$50,636 ($24/hr)','Doesn’t say where its “10,000 salaries” come from, calls the same number both average and median, and none of its example LA jobs show pay. Not trustworthy.','https://www.talent.com/salary?job=full+stack+developer&location=los+angeles'],
+ ['U.S. Labor Dept. (BLS)','$129,043 ($62/hr)','Averages every computer and math job in LA, from IT support to data scientists. Not specific to full-stack.','https://www.bls.gov/regions/west/news-release/occupationalemploymentandwages_losangeles.htm'],
+ ['Levels.fyi (all levels)','$185,000 ($89/hr)','All software engineers, total pay including stock. Mostly big tech like Snap and Netflix.','https://www.levels.fyi/t/software-engineer/locations/los-angeles-usa'],
+ ['InterviewPal','$257,500 ($124/hr)','Range runs up to $626k, so it’s dominated by big-tech and senior pay.','https://www.interviewpal.com/salaries/us/full-stack-software-engineer/los-angeles-ca']
+];
+const BMIN=20,BMAX=110,bpos=v=>((Math.min(Math.max(v,BMIN),BMAX)-BMIN)/(BMAX-BMIN)*100).toFixed(2)+'%';
+const brow=(name,y,d,url,r)=>'<div class="city brow"><span class="cn"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(name)+'</a><small>'+esc(d)+'</small></span><div class="clane"><div class="dot" style="left:'+bpos(y/2080)+'"></div><div class="you" style="left:'+bpos(r)+';top:-10px;bottom:-10px"></div></div><span class="v">$'+Math.round(y/2080)+'/hr<small>'+usd(y)+'/yr</small></span></div>';
+const CITE={
+ wfLA:['Wellfound LA','https://wellfound.com/hiring-data/r/full-stack-developer-1/l/los-angeles'],
+ wfUS:['Wellfound U.S.','https://wellfound.com/hiring-data/r/full-stack-developer-1'],
+ psEarly:['Payscale LA','https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary/819f438e/Early-Career-Los-Angeles-CA'],
+ sal:['Salary.com LA','https://salary.com/research/salary/listing/full-stack-web-developer-salary/los-angeles-ca'],
+ kff:['KFF 2025','https://www.kff.org/health-costs/press-release/2025-employer-health-benefits-survey/'],
+ occ:['Own Your Coverage','https://ownyourcoverage.com/states/california/'],
+ bridges:['Bridges survey','https://withbridges.com/guides/benefits'],
+ res:['Resource Co.','https://www.theresource.com/2025/10/27/average-staffing-agency-markup-in-2025/'],
+ kore:['KORE1','https://www.kore1.com/contract-to-hire-conversion-rate/'],
+ warp:['Warp','https://www.warp.co/blog/when-should-startups-hire-independent-contractors'],
+ bea:['BEA 2024','https://www.nurserecruiter.com/wiki/regional-price-parities/2024'],
+ tax:['Tax Foundation','https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/'],
+ lawins:['Law Insider','https://www.lawinsider.com/clause/post-probationary-salary-increase'],
+ chron:['Chron','https://work.chron.com/asking-higher-salary-after-probation-1142.html'],
+ dir:['CA DIR','https://dir.ca.gov/oprl/ComputerSoftware.htm'],
+ pl:['PredictLeads','https://predictleads.com/blog/top-20-us-tech-hiring-hubs-2026/']
+};
+const INT={early:['tiny-startup postings','#early'],bench:['6 salary sites','#bench'],jobs:['my LA postings','#jobs'],market:['LA job postings','#market'],furthest:['city comparison','#furthest'],recruiters:['recruiters page','#recruiters'],compare:['contract vs. employee','#compare'],benefits:['perks table','#benefits'],calc:['calculator','#calc'],citysrc:['Wellfound city pages','#src-wf']};
+const cs=keys=>'<span class="srcl">Source: '+keys.map(k=>CITE[k]?'<a href="'+CITE[k][1]+'" target="_blank" rel="noopener">'+CITE[k][0]+'\u00a0\u2197</a>':INT[k]?'<a href="'+INT[k][1]+'">'+INT[k][0]+'</a>':'').join(' \u00b7 ')+'</span>';
+function drawMRate(r){
+  const st=STAGES[stage]?stage:null;
+  $('mrs').innerHTML=Object.entries(STAGES).map(([k,S])=>{const d=Math.round((r/S.mk-1)*100);return '<div class="mr'+(k===st?' on':'')+'"><span class="k">'+S.n.replace(' (about 3 people)','')+(k==='pre'?' <i style="font-style:normal;color:var(--gold)">· estimate</i>':'')+'</span><span class="h">$'+S.mk+'/hr</span><span class="y">'+usd(S.mk*2080)+'/yr · range $'+S.cash[0]+'–$'+S.cash[1]+'</span><span class="d '+(d>=0?'pos':'negv')+'">You’re '+(d===0?'right at it':Math.abs(d)+'% '+(d>0?'above':'below'))+'</span><button type="button" class="use" data-v="'+S.mk+'">Use $'+S.mk+'/hr</button>'+cs(k==='pre'?['wfLA','early']:k==='seed'?['wfLA']:['jobs'])+'</div>'}).join('');
+  $('mrNote').innerHTML=(st?'<b style="color:var(--ink)">'+STAGES[st].n.replace(' (about 3 people)','')+':</b> $'+STAGES[st].mk+'/hr is the '+STAGES[st].mkS+' ('+cs(st==='pre'?['wfLA','early']:st==='seed'?['wfLA']:['jobs'])+'). ':'')+'For reference: LA median across all employers is about $60/hr ('+cs(['bench'])+'), early-career LA pay about $51/hr ('+cs(['psEarly','sal'])+'). <a href="#la-market">Full analysis: Market pay \u2192</a>';
+}
+function drawChecklist(r,h){
+  const ot=r<OT_MIN;
+  const C=[
+   ['var(--rose)','Overtime',ot?'At $'+r+'/hr you’re owed <b>overtime</b>':'At $'+r+'/hr you can be <b>salaried and exempt</b>',ot?'California only lets companies skip overtime for software workers paid at least <b>$58.85/hr</b> ($122,573/yr) in 2026. Below that, you get 1.5× pay after 8 hours a day or 40 a week, and 2× after 12 hours a day. Startups often expect long hours, so ask how they’ll track time. The calculator now adds overtime above 40 hrs.':'Above $58.85/hr, a software role can be exempt from overtime in California. Long weeks won’t pay extra.',[['dir.ca.gov','https://dir.ca.gov/oprl/ComputerSoftware.htm']]],
+   ['var(--gold)','Your consulting business','Protect your <b>side business</b> in writing','Most offers include an invention-assignment and confidentiality agreement. California law (Labor Code 2870) protects work done on your own time and equipment that isn’t related to the company’s business, but “related” can be broad. Ask for a written carve-out naming your web-services business and existing clients. Non-competes are void in California.',[['Labor Code 2870','https://california.public.law/codes/ca_lab_section_2870']]],
+   ['#c9a7ff','Equity details','A percentage alone isn’t enough','Ask for: number of shares and total shares outstanding, the strike price and latest 409A valuation, the vesting schedule and cliff, how long you have to buy shares if you leave (often 90 days), and whether they’re ISOs or NSOs. Expect dilution at each funding round.',[['Holloway guide','https://holloway.com/g/equity-compensation/sections/questions-candidates-can-ask'],['Carta calculator','https://carta.com/learn/equity/startup-equity-calculator/']]],
+   ['var(--sky)','Company health','How long can they pay you?','Ask how much money is in the bank, the monthly burn and the runway. Under about six months is a warning sign. Is a funding round coming, and who are the investors?',[['33 questions','https://humaninterest.com/learn/articles/33-questions-help-evaluate-startup-job-offer/']]],
+   ['var(--rose)','Pay terms','Get the raise and review in the offer','Probation end date, the rate review after it, the next review date, and any signing bonus. Also: title and level, who you report to, and severance if they let you go.',[]],
+   ['var(--sky)','Benefits fine print','When do benefits start?','Health insurance start date or waiting period, paid sick days (at least 5 in California), equipment or a laptop, a home-office or internet stipend, and the remote or in-office policy.',[]]
+  ];
+  $('cks').innerHTML=C.map(([c,k,hd,p,links])=>'<div class="tl" style="--c:'+c+'"><span class="k">'+k+'</span><span class="h">'+hd+'</span><p>'+p+'</p>'+(links.length?'<span style="font-size:13px">'+links.map(([t,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'&nbsp;↗</a>').join(' · ')+'</span>':'')+'</div>').join('');
+}
+function drawOverview(r,h){
+  const p=paths(r,h),bill=r*1.4,ag=bill-r-(r*.0865+300/2080);
+  const core=BG.flatMap(g=>g.rows).map(x=>x.y/2080),sm=median(core);
+  const E=JOBS.filter(d=>d.g==='se'),eLo=Math.min(...E.map(d=>d.lo)),eHi=Math.max(...E.map(d=>d.hi));
+  const yours=r*h*52,laR=PLACES[0].rpp,val=(y,q)=>(y-fedFica(y)-stateTax(q.s,y))*laR/q.rpp;
+  const best=[...PLACES].map(q=>({n:q.n,v:val(q.local,q)})).sort((a,b)=>b.v-a.v)[0];
+  const m1=QSET.reduce((a,g)=>a+g.q.filter(x=>x[0]===1).length,0),nq=QSET.reduce((a,g)=>a+g.q.length,0);
+  const C=[
+   ['la-market','Market pay','var(--gold)','How your rate compares',[['Salary-site median','$'+Math.round(sm)+'/hr ('+kY(sm)+')'],['Early-career LA pay','about $51/hr'],['Your rate vs. median',(r>=sm?'+':'\u2212')+Math.abs(Math.round((r/sm-1)*100))+'%'],['Best city for a local job',best.n]]],
+   ['startups','Startups','var(--rose)','What companies like yours pay and offer',[['Early-stage LA startups',E.length+' with pay listed'],['Their pay range','$'+Math.round(eLo)+'\u2013$'+Math.round(eHi)+'/hr'],['1\u201310 person companies','about $30\u2013$63/hr'],['401(k) match at seed','usually none']]],
+   ['contracts','Contracts and recruiters','var(--sky)','If it\u2019s a contract or through an agency',[['Agency contract to match you','$'+Math.round(p.eqAg)+'/hr'],['Recruiter keeps (40% markup)','about $'+Math.round(ag)+'/hr'],['Contracts that turn permanent','14%'],['Raise after probation','only if written down']]],
+   ['jobs','All LA postings','#c9a7ff','Every posting behind the numbers',[['Postings with pay',JOBS.length+''],['Each one','links to the original'],['Filter by','type of employer']]],
+   ['notes','Method and sources','var(--mute)','How the numbers are worked out',[['Taxes','2026 federal, California 2025'],['Salary to hourly','\u00f7 2,080 hours'],['Sources','all linked']]]
+  ];
+  const OVI={ask:'chat','la-market':'bars',startups:'rocket',contracts:'users',jobs:'list',notes:'book'};
+  const OS={'la-market':['wfLA','bench','bea'],startups:['jobs','bridges'],contracts:['res','kore','lawins'],jobs:['jobs'],notes:['tax']};
+  $('ovs').innerHTML=C.map(([k,t,c,q,rows])=>'<div class="ov" style="--c:'+c+'"><span class="k">'+esc(q)+'</span><h3 class="gt">'+ico(OVI[k],'gi')+esc(t)+'</h3><dl>'+rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+(OS[k]?cs(OS[k]):'')+'<a class="go" href="#'+k+'">Open page \u2192</a></div>').join('');
+}
+const NAT=[
+ ['Wellfound (startup posts)',137708,126958,'https://wellfound.com/hiring-data/r/full-stack-developer-1'],
+ ['Indeed (job posts)',153784,137622,'https://www.indeed.com/career/full-stack-developer/salaries'],
+ ['Built In (self-reported)',153586,162772,'https://builtin.com/salaries/us/full-stack-developer'],
+ ['Salary.com (employer surveys)',113902,103110,'https://www.salary.com/research/salary/listing/full-stack-web-developer-salary'],
+ ['Payscale (self-reported)',108973,92320,'https://www.payscale.com/research/US/Job=Full_Stack_Software_Developer/Salary']
+];
+const B='https://www.bls.gov/oes/',C='https://www.bls.gov/regions/west/news-release/';
+const CPI_NOW=360.965,CPI_NOW_L='October 2026';
+const TR=[
+ {y:2019,sw:57.90,web:35.29,broad:1,cpi:274.479,swE:56260,webE:7140,w:B+'2019/may/oes_31080.htm',c:C+'2019/consumerpriceindex_losangeles_20190612.htm'},
+ {y:2020,sw:57.24,web:38.03,broad:1,cpi:276.842,swE:60310,webE:7760,w:B+'2020/may/oes_31080.htm',c:C+'2020/consumerpriceindex_losangeles_20200610.htm'},
+ {y:2021,sw:61.39,web:38.55,cpi:287.620,swE:49020,webE:4200,w:B+'2021/may/oes_31080.htm',c:C+'2021/consumerpriceindex_losangeles_20210610.htm'},
+ {y:2022,sw:65.36,web:45.67,cpi:310.649,swE:53220,webE:2930,w:B+'2022/may/oes_31080.htm',c:C+'2022/consumerpriceindex_losangeles_20220610.htm'},
+ {y:2023,sw:73.83,web:48.13,cpi:320.514,swE:58450,webE:3230,w:B+'2023/may/oes_31080.htm',c:C+'2023/consumerpriceindex_losangeles_20230613.htm'},
+ {y:2024,sw:null,web:null,cpi:332.956,c:C+'2024/consumerpriceindex_losangeles_20240612.htm'},
+ {y:2025,sw:77.37,web:51.58,cpi:343.010,ws:'https://www.onetonline.org/link/localwages/15-1252.00?zip=90001',ww:'https://www.onetonline.org/link/localwages/15-1254.00?zip=90001',c:C+'2025/consumerpriceindex_losangeles_20250611.htm'}];
+let tMode='nom',tPin=null;
+const tv=(t,k)=>t[k]==null?null:(tMode==='real'?t[k]*CPI_NOW/t.cpi:t[k]);
+let _tr;addEventListener('resize',()=>{clearTimeout(_tr);_tr=setTimeout(()=>{try{drawTrend(curR())}catch(e){}},150)});
+const curR=()=>+($('tocRate').textContent.replace(/[^0-9.]/g,''))||50;
+function drawTrend(r){
+  const D=TR.filter(t=>t.sw!=null),a=D[2],l=D[D.length-1],real=tMode==='real';
+  const pc=(x,y)=>{const v=Math.round((y/x-1)*100);return (v>=0?'+':'−')+Math.abs(v)+'%'};
+  const m=v=>'$'+v.toFixed(0);
+  $('usesT').textContent='Using your $'+r+'/hr'+(real?' · '+CPI_NOW_L+' dollars':'');
+  document.querySelectorAll('#tMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tMode));
+  $('tStats').innerHTML=[[pc(tv(a,'sw'),tv(l,'sw')),'LA software developer median, 2021 → 2025 ('+m(tv(a,'sw'))+' → '+m(tv(l,'sw'))+'/hr'+(real?', in today\'s dollars':'')+')'],[pc(tv(a,'web'),tv(l,'web')),'LA web developer median, 2021 → 2025 ('+m(tv(a,'web'))+' → '+m(tv(l,'web'))+'/hr'+(real?', in today\'s dollars':'')+')'],[pc(tv(l,'web'),r),'your $'+r+'/hr vs. the 2025 LA web developer median'+(real?' (inflation-adjusted)':'')],[pc(tv(l,'sw'),r),'your $'+r+'/hr vs. the 2025 LA software developer median'+(real?' (inflation-adjusted)':'')]].map(([n,t])=>'<div><div class="fig-n">'+n+'</div><div class="fig-l">'+t+'</div></div>').join('');
+  $('tHelp').innerHTML=real?'<b>Adjusted for LA inflation:</b> every year is shown in '+CPI_NOW_L+' dollars using LA\'s price index, so a flat line means pay kept pace with LA prices. Your offer is already in today\'s dollars.':'<b>Dollars of each year:</b> pay as reported at the time. Switch to the inflation view to see whether pay actually kept up with LA prices.';
+  const el=$('tChart'),cw=el.clientWidth||680,W=Math.max(300,Math.min(cw,900)),H=W<520?250:320,L=44,R=16,T=18,Bm=34,x0=2019,x1=2025;
+  const vals=TR.flatMap(t=>[tv(t,'sw'),tv(t,'web')]).filter(v=>v!=null).concat([r]);
+  const y0=Math.floor((Math.min(...vals)-4)/10)*10,y1=Math.ceil((Math.max(...vals)+4)/10)*10;
+  const X=y=>L+(y-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-Bm);
+  let g='';
+  for(let v=y0;v<=y1;v+=10)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--mute)">$'+v+'</text>';
+  for(let y=x0;y<=x1;y++)if(W>=520||y%2)g+='<text x="'+X(y)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="var(--mute)">'+y+'</text>';
+  g+='<line id="tGuide" x1="0" x2="0" y1="'+T+'" y2="'+(H-Bm)+'" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/>';
+  const ser=[['sw','var(--sky)','Software developers'],['web','var(--gold)','Web developers']];
+  ser.forEach(([k,c,n])=>{
+    const P=D.map(t=>[X(t.y),Y(tv(t,k)),t]);
+    g+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+P.slice(0,-1).map(p=>p[0]+','+p[1]).join(' ')+'"/>';
+    const p1=P[P.length-2],p2=P[P.length-1];
+    g+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="'+c+'" stroke-width="2.5" stroke-dasharray="5 5"/>';
+    P.forEach(([x,y,t])=>{g+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(t.broad?'var(--bg)':c)+'" stroke="'+c+'" stroke-width="2.5"/>'});
+    g+='<text x="'+(p2[0]-8)+'" y="'+(p2[1]-10)+'" text-anchor="end" font-size="12" font-weight="600" fill="'+c+'">'+m(tv(l,k))+'</text>';
+  });
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(r)+'" y2="'+Y(r)+'" stroke="var(--rose)" stroke-width="2" stroke-dasharray="2 4"/><text x="'+(L+6)+'" y="'+(Y(r)-6)+'" font-size="12" font-weight="600" fill="var(--rose)">Your offer $'+r+'/hr</text>';
+  g+='<rect id="tHit" x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent" style="cursor:crosshair"/>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="LA developer median pay by year">'+g+'</svg><div id="tTip" class="ttip" hidden></div>';
+  $('tLeg').innerHTML=ser.map(([k,c,n])=>'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:13px"><i style="width:14px;height:3px;background:'+c+';display:inline-block"></i>'+n+'</span>').join('')+'<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px"><i style="width:14px;height:0;border-top:2px dotted var(--rose);display:inline-block"></i>Your offer</span><span style="font-size:13px;color:var(--mute);margin-left:16px">Hover or tap a year for details</span>';
+  const svg=el.querySelector('svg'),tip=$('tTip'),guide=$('tGuide');
+  const show=(cx)=>{const rect=svg.getBoundingClientRect(),sx=(cx-rect.left)*W/rect.width;const yr=Math.round(x0+(sx-L)/(W-L-R)*(x1-x0));const t=TR.find(q=>q.y===yr);if(!t){tip.hidden=true;return}
+    guide.setAttribute('x1',X(yr));guide.setAttribute('x2',X(yr));guide.setAttribute('opacity','1');
+    const row=(k,n,c)=>t[k]==null?'<div style="color:var(--mute)">'+n+': no data</div>':'<div><i style="display:inline-block;width:10px;height:3px;background:'+c+';vertical-align:middle;margin-right:6px"></i>'+n+': <b>$'+tv(t,k).toFixed(2)+'/hr</b> <span style="color:var(--mute)">($'+Math.round(tv(t,k)*2.08)+'k/yr)</span>'+(real?'<br><span style="color:var(--mute);margin-left:16px">$'+t[k].toFixed(2)+' in '+t.y+' dollars</span>':'')+'</div>';
+    tip.innerHTML='<b>May '+t.y+'</b>'+(t.broad?' <span style="color:var(--mute)">· broader category</span>':'')+row('sw','Software devs','var(--sky)')+row('web','Web devs','var(--gold)')+(t.sw!=null?'<div>Your $'+r+' vs. web median: <b>'+pc(tv(t,'web'),r)+'</b></div>':'')+'<div style="color:var(--mute)">LA price index: '+t.cpi.toFixed(1)+'</div>';
+    tip.hidden=false;const px=X(yr)/W*rect.width;tip.style.left=(rect.width<520?Math.min(Math.max(0,px-115),rect.width-230):(px>rect.width/2?px-244:px+14))+'px';tip.style.top=(rect.width<520?rect.height+4:8)+'px';};
+  const hide=()=>{if(tPin==null){tip.hidden=true;guide.setAttribute('opacity','0')}};
+  svg.addEventListener('mousemove',e=>show(e.clientX));svg.addEventListener('mouseleave',hide);
+  svg.addEventListener('click',e=>{show(e.clientX)});
+  // data table
+  const cell=(t,k,u)=>t[k]==null?'<span style="color:var(--mute)">—</span>':'<b>$'+tv(t,k).toFixed(2)+'</b>'+(real?'<br><span style="color:var(--mute);font-size:12px">$'+t[k].toFixed(2)+' then</span>':'')+(u?' <a class="cite" href="'+u+'" target="_blank" rel="noopener">[source]</a>':'');
+  $('tTab').innerHTML='<thead><tr><th>May</th><th class="n">Software devs</th><th class="n">Web devs</th><th class="n">LA jobs</th><th class="n">LA prices</th><th class="n">You vs. web</th></tr></thead><tbody>'+TR.map(t=>'<tr><td data-l="Year"><b>'+t.y+'</b>'+(t.broad?' <span style="color:var(--mute)">broader category</span>':'')+(t.sw==null?' <span style="color:var(--mute)">not reachable</span>':'')+'</td><td class="n" data-l="Software devs">'+cell(t,'sw',t.w||t.ws)+'</td><td class="n" data-l="Web devs">'+cell(t,'web',t.ww||t.w)+'</td><td class="n" data-l="LA workers">'+(t.swE?t.swE.toLocaleString()+' / '+t.webE.toLocaleString():'<span style="color:var(--mute)">—</span>')+'</td><td class="n" data-l="LA prices">'+t.cpi.toFixed(1)+' <a class="cite" href="'+t.c+'" target="_blank" rel="noopener">[source]</a></td><td class="n" data-l="Your offer vs. web">'+(t.web==null?'—':pc(tv(t,'web'),r))+'</td></tr>').join('')+'<tr><td data-l="Today"><b>'+CPI_NOW_L+'</b></td><td class="n" data-l="Software devs">—</td><td class="n" data-l="Web devs">—</td><td class="n" data-l="LA workers">—</td><td class="n" data-l="LA prices">'+CPI_NOW.toFixed(1)+' <a class="cite" href="https://www.bls.gov/regions/west/cpi-summary/ro9xg01a.htm" target="_blank" rel="noopener">[source]</a></td><td class="n" data-l="Your offer">—</td></tr></tbody>';
+  const sw=$('tStart');if(sw)sw.innerHTML=['<b>Startup pay rose slowly.</b> Average new-hire salary at Carta startups was up 5.8% from April 2022 to June 2025, about 2% a year. That is below LA inflation over the same stretch (roughly 10%), so startup pay lost ground in real terms.','<b>It dipped in 2023</b> for several months, then has risen steadily since early 2024.','<b>Median pay for individual contributors</b> at startups rose 6.4% over the two years to early 2026. AI/ML engineers did better, up 9.1%.','<b>What it means for you:</b> startup salaries have moved far slower than the LA government figures above, so today\'s Wellfound stage figures are probably still a fair guide for 2026.'].map(x=>'<li>'+x+'</li>').join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#tMode button');if(b){tMode=b.dataset.v;drawTrend(curR())}});
+function drawNat(r){
+  const la=median(NAT.map(x=>x[1])),us=median(NAT.map(x=>x[2]));
+  const row=(n,a,b,u,bold)=>{const d=Math.round((a/b-1)*100);return '<tr'+(bold?' class="on"':'')+'><td data-l="Source">'+(u?'<a href="'+u+'" target="_blank" rel="noopener">'+n+'&nbsp;↗</a>':'<b>'+n+'</b>')+'</td><td class="n" data-l="LA">'+usd(a)+'<br><span style="color:var(--mute)">$'+Math.round(a/2080)+'/hr</span></td><td class="n" data-l="National">'+usd(b)+'<br><span style="color:var(--mute)">$'+Math.round(b/2080)+'/hr</span></td><td class="n" data-l="LA vs. national"><span class="'+(d>=0?'pos':'negv')+'">'+(d>=0?'+':'−')+Math.abs(d)+'%</span></td></tr>'};
+  $('natT').innerHTML='<thead><tr><th>Source</th><th class="n">Los Angeles</th><th class="n">National</th><th class="n">LA vs. national</th></tr></thead><tbody>'+NAT.map(x=>row(x[0],x[1],x[2],x[3])).join('')+row('Median of the five',la,us,null,1)+'</tbody>';
+}
+function drawBench(r){
+  const all=BG.flatMap(g=>g.rows),m=median(all.map(x=>x.y/2080)),lo=Math.min(...all.map(x=>x.y)),hi=Math.max(...all.map(x=>x.y));
+  $('bStats').innerHTML=[['$'+Math.round(m)+'/hr',kY(m)+'/yr · median of the 6 full-stack sources'],['$'+Math.round(lo/2080)+'–$'+Math.round(hi/2080)+'/hr','$'+Math.round(lo/1000)+'k–$'+Math.round(hi/1000)+'k/yr · range across them'],['$'+Math.round(106000/2080)+'/hr','$106k/yr · early-career pay (Payscale LA, Salary.com level II)'],['$'+r+'/hr',kY(r)+'/yr · your offer']].map(([n,l])=>'<div><div class="fig-n">'+n+'</div><div class="fig-l">'+l+'</div></div>').join('');
+  $('bGroups').innerHTML=BG.map(g=>'<div class="panel bgrp"><h3>'+esc(g.k)+'</h3><p class="help" style="margin-top:0">'+esc(g.why)+'</p>'+g.rows.map(x=>brow(x.s,x.y,x.d,x.url,r)).join('')+'</div>').join('');
+  $('bLevels').innerHTML=LEVELS.map(([l,rows])=>'<div class="panel bgrp"><h3>'+esc(l)+'</h3>'+rows.map(([n,y,u])=>brow(n,y,'',u,r)).join('')+'</div>').join('');
+  $('bDrop').innerHTML=DROP.map(([n,v,w,u])=>'<li><b><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>, '+esc(v)+'.</b> '+esc(w)+'</li>').join('');
+}
+
+
+const QSET=[];
+const TOP5=[];
+const T=t=>{const r=curR(),h=curH();return String(t).replace(/\{r\}/g,r).replace(/\{r10\}/g,Math.round(r*1.1)).replace(/\{r20\}/g,Math.round(r*1.2)).replace(/\{h\}/g,h).replace(/\{ot\}/g,r<58.85?'Overtime applies (you\'re under $58.85/hr).':'At $58.85/hr or more, overtime may not apply.')};
+const PRI={1:['Must ask','var(--rose)'],2:['Good to ask','var(--gold)'],3:['If time','var(--mute)']};
+const ASK=[
+ {k:'pay',c:'var(--rose)',t:'Pay and probation',q:[
+  ['How long is probation, and what exact date does it end?','Get a date, not "a few months".'],
+  ['What will you judge me on during probation?','Clear goals make the raise conversation objective.'],
+  ['What will my rate be after probation? Can we put it in the offer letter?','Aim for $55–60/hr. The market pages put pre-seed full-stack at about $55 and seed at $66.'],
+  ['When is the review after that, and how are raises decided?',''],
+  ['How will hours be tracked? Below $58.85/hr, California requires overtime after 40 hrs a week or 8 a day.','You are W-2 hourly, so long weeks should pay 1.5×.'],
+  ['What is the pay schedule and payroll provider? Confirm this is W-2, not 1099.','A real payroll provider (Gusto, Rippling, Deel) is a good sign.']]},
+ {k:'eq',c:'#c9a7ff',t:'Equity',q:[
+  ['How many shares or options, and how many shares exist in total?','Shares ÷ total shares = your real percentage.'],
+  ['What is the vesting schedule and cliff?','Standard is 4 years with a 1-year cliff.'],
+  ['When does vesting start: my first day, or after probation?','If it starts after probation, your cliff is effectively longer.'],
+  ['What is the strike price and the latest 409A valuation?','At pre-seed there may not be a 409A yet. Ask when there will be.'],
+  ['Are these ISOs or NSOs, and can I exercise early (83(b) election)?','Early exercise at a tiny company can save a lot of tax later. Ask a tax adviser.'],
+  ['How long do I have to exercise if I leave?','Often 90 days. Longer windows are worth asking for.'],
+  ['Does anything vest faster if the company is acquired?','Called acceleration.'],
+  ['When will the board approve the grant?','Get it approved soon after you start, in writing.']]},
+ {k:'ai',c:'var(--sky)',t:'AI tools',q:[
+  ['Will the company provide AI tools, such as a Claude Team seat, Cursor or Copilot?','A company account is cleanest: the company controls its own code and data.'],
+  ['If I use my personal plan, will you reimburse it or pay a monthly AI stipend?','Paying for your own work tools is a quiet pay cut. See the cost box below.'],
+  ['Are you OK with company code going into my personal AI account? Please put it in writing.','Your confidentiality agreement may cover it. When you leave, chat history with their code stays in your account.'],
+  ['Which code or customer data must never go into AI tools?','Customer data, secrets and API keys are the usual no-go list.'],
+  ['Who pays for AI used inside the product (API costs)?','Keep that separate from your own dev-tool costs.'],
+  ['How do you see AI-assisted work? What pace do you expect?','Sets expectations before "you have AI, why isn’t it done?"']],ai:1},
+ {k:'co',c:'var(--gold)',t:'Company health and the role',q:[
+  ['How much have you raised, from whom, and how many months of runway is that?','Under about 6 months is a warning sign.'],
+  ['What is the monthly burn, and when is the next raise planned?',''],
+  ['Who do I report to, and who else is on the team?',''],
+  ['What would I build in the first 90 days, and on what stack?',''],
+  ['Remote, hybrid or in office? What hours do you expect?','']]},
+ {k:'ben',c:'var(--rose)',t:'Benefits',q:[
+  ['Is there health insurance? If not, can you pay a monthly stipend toward mine?','About $400/mo for your own California plan, close to $4,800 a year.'],
+  ['When do benefits start? Is there a waiting period?',''],
+  ['How much paid time off? California requires at least 5 paid sick days.',''],
+  ['Will you provide a laptop or equipment, and an internet or home-office stipend?',''],
+  ['Is there a 401(k), or will you use CalSavers?','California requires one or the other once you have employees.']]},
+ {k:'side',c:'var(--gold)',t:'Your consulting business and IP',q:[
+  ['Can we add a written carve-out for my web-services business and existing clients?','California Labor Code 2870 protects your own-time work, but a named carve-out removes doubt.'],
+  ['Am I free to keep consulting outside work hours if it doesn’t compete?',''],
+  ['Can I see the invention-assignment and confidentiality agreement before I sign?','Read how broad "related to the business" is.']]},
+ {k:'exit',c:'var(--mute)',t:'If it doesn’t work out',q:[
+  ['Is this at-will? Any severance or notice period?',''],
+  ['If you let me go during probation, what happens to any equity?','Usually nothing vests before the cliff.']]}
+];
+let askS={};try{askS=JSON.parse(localStorage.getItem('askState')||'{}')}catch(e){}
+const askSave=()=>{try{localStorage.setItem('askState',JSON.stringify(askS))}catch(e){}};
+let aiCost=null;try{aiCost=+localStorage.getItem('aiCost')||null}catch(e){}
+const REC={why:[],deal:[],walk:[],gaps:[]};
+function recNums(h){const opts=[[r0=>r0,'Their offer'],[()=>55,'Your floor'],[()=>60,'Your ask'],[()=>66,'After 3 months']];return opts.map(([f,l])=>{const x=f(curR());const B=budget(x,h,'w2');return {x,l,gross:B.gross,mo:B.net/12}})}
+function drawRec(r,h){
+  const mc=aiCost==null?100:aiCost,ai=mc*12/(h*52),eff=r-2.31-ai;
+  const tx=t=>T(t).replace(/\{ai\}/g,'$'+ai.toFixed(2)).replace(/\{eff\}/g,eff.toFixed(0));
+  const N=recNums(h),cross=(55*40-60*40+55*1.5*0)/1; const xo=(2200-55*1.5*40)/(60-82.5);
+  $('recBox').innerHTML='<div class="panel recP"><span class="lk">'+ico('target','gi')+'My recommendation</span><h2 class="recH">Ask for <em>$60/hr</em>. Don’t go below <em>$55</em>. Get <em>$66</em> after 3 months in writing.</h2>'+
+  '<div class="scroll"><table class="stackt recT"><thead><tr><th></th><th class="n">Rate</th><th class="n">Per year</th><th class="n">Take-home / mo</th><th class="n">vs. $50 offer</th></tr></thead><tbody>'+N.map(n=>'<tr'+(n.l==='Your ask'?' class="on"':'')+'><td data-l="Option"><b>'+n.l+'</b></td><td class="n" data-l="Rate">$'+n.x+'/hr</td><td class="n" data-l="Per year">'+usd(n.gross)+'</td><td class="n" data-l="Take-home / mo">'+usd(n.mo)+'</td><td class="n" data-l="vs. offer">'+(n.mo-N[0].mo>=1?'+'+usd(n.mo-N[0].mo)+'/mo':'—')+'</td></tr>').join('')+'</tbody></table></div>'+
+  '<p class="help">At '+h+' hrs a week, W-2 in California, using your calculator’s health and other settings.</p>'+
+  '<div class="recG"><div><h3>'+ico('list','gi')+'Why</h3><ul>'+REC.why.map(x=>'<li>'+tx(x)+'</li>').join('')+'</ul></div><div><h3>'+ico('check','gi')+'How to structure it</h3><ul>'+REC.deal.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+  '<div class="recOT">'+ico('clock','gi')+'<div><b>The overtime trade-off.</b> Below $58.85/hr you get 1.5× after 40 hrs. So $55 with overtime beats $60 without it once you work more than about <b>'+Math.round(xo)+' hrs a week</b>. If long weeks are likely, $55 plus overtime is fine. If not, push for $60.</div></div>'+
+  '<div class="recG"><div><h3>'+ico('door','gi')+'Walk away if</h3><ul>'+REC.walk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><h3>'+ico('search','gi')+'Easy to miss</h3><ul>'+REC.gaps.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+  cs(['wfLA','early','occ'])+'<p class="help" style="margin:10px 0 0">My read of the research on this page, not financial or legal advice.</p></div>';
+}
+function askGroup(g,pre,r,h,open){
+  const mc=aiCost==null?100:aiCost,yr=mc*12,ph=yr/(h*52);
+  return '<div class="panel askG" style="--c:'+g.c+'"><h3><span class="gt">'+(g.ic?ico(g.ic):'')+g.t+'</span> <span class="role">'+g.q.filter((_,i)=>askS[pre+g.k+i]).length+'/'+g.q.length+' done</span></h3>'+(g.likely?'<div class="likely"><span class="lk">'+(pre?'Probably true':ico('info','gi')+'Assumed · confirm if unsure')+'</span><ul>'+g.likely.map(x=>'<li>'+T(x)+'</li>').join('')+'</ul></div><span class="lk" style="display:block;margin-top:16px">Questions, most important first</span>':'')+'<ul class="aq">'+g.q.map((x,i)=>{const P=typeof x[0]==='number',pr=P?x[0]:0,q=P?x[1]:x[0],w=P?x[2]:x[1];return '<li><label><input type="checkbox" data-k="'+pre+g.k+i+'"'+(askS[pre+g.k+i]?' checked':'')+'><span>'+(pr?'<em class="pri p'+pr+'">'+PRI[pr][0]+'</em>':'')+'<b>'+T(q)+'</b>'+(w?'<small>'+T(w)+'</small>':'')+'</span></label></li>'}).join('')+'</ul>'+(g.ai&&open?'<div class="aiBox"><label for="aiIn"><b>What your own AI plan costs you</b></label><div class="sprow"><span class="num"><span>$</span><input id="aiIn" type="number" min="0" max="2000" step="5" inputmode="numeric" value="'+mc+'"><span>/mo</span></span><span>= <b>$'+yr.toLocaleString()+'/yr</b>, about <b>$'+ph.toFixed(2)+'/hr</b> off your $'+r+' at '+h+' hrs a week if you pay it yourself.</span></div><p class="help" style="margin-bottom:0">Enter your plan’s monthly price. If they reimburse it or give you a seat, that money stays yours.</p></div>':'')+'<textarea class="askN" data-n="'+pre+g.k+'" placeholder="Notes: what did they say?" rows="2">'+esc(askS['n_'+pre+g.k]||'')+'</textarea></div>';
+}
+function drawAsk(r,h){
+  const n=QSET.reduce((a,g)=>a+g.q.length,0),d=QSET.reduce((a,g)=>a+g.q.filter((_,i)=>askS[g.k+i]).length,0);
+  const m1=QSET.reduce((a,g)=>a+g.q.filter(x=>x[0]===1).length,0);if($('askRate'))$('askRate').textContent='$'+r+'/hr';$('askProg').innerHTML='<b>'+d+'</b> of '+n+' answered · '+m1+' must-ask';
+  drawRec(r,h);$('askGroups').innerHTML=QSET.map(g=>askGroup(g,'',r,h,1)).join('');
+  $('askGeneral').innerHTML=ASK.map(g=>askGroup(g,'g_',r,h,0)).join('');
+}
+document.addEventListener('change',e=>{const c=e.target.closest('#ask input[type=checkbox]');if(c){askS[c.dataset.k]=c.checked;askSave();drawAsk(curR(),curH())}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('askN')){askS['n_'+t.dataset.n]=t.value;askSave()}if(t.id==='aiIn'){aiCost=+t.value||0;try{localStorage.setItem('aiCost',aiCost)}catch(_){}const pos=t.selectionStart;drawAsk(curR(),curH());const n=$('aiIn');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
+document.addEventListener('click',e=>{
+  if(e.target.id==='askReset'){Object.keys(askS).forEach(k=>{if(!k.startsWith('n_'))delete askS[k]});askSave();drawAsk(curR(),curH())}
+  if(e.target.id==='askCopy'){const txt='QUESTIONS\n\n'+QSET.map(g=>g.t.toUpperCase()+'\n'+g.q.map((x,i)=>(askS[g.k+i]?'[x] ':'[ ] ')+'('+PRI[x[0]][0]+') '+T(x[1])).join('\n')+(askS['n_'+g.k]?'\n  Notes: '+askS['n_'+g.k]:'')).join('\n\n');
+    const done=()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy questions as text',1500)};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{fallbackCopy(txt);done()})}catch(_){fallbackCopy(txt);done()}}
+});
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+const curH=()=>{const m=($('tocHrs').textContent||'').match(/\d+/);return m?+m[0]:40};
+
+const ICO={bank:'M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3z',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',pie:'M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A9 9 0 0 1 20.5 9H15z',heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z',brief:'M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18',door:'M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M14 12h.01',calc:'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',cols:'M4 4h6v16H4zM14 4h6v16h-6z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',bars:'M5 20V11M11 20V5M17 20v-7M3 20h18',search:'M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM21 21l-5-5',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',sliders:'M4 6h16M4 12h16M4 18h16M15 4v4M8 10v4M17 16v4',rocket:'M9 15l-3-3c2-6 7-9 14-9 0 7-3 12-9 14zM5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M15 9h.01',gift:'M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z',users:'M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.8 4 6',scale:'M12 3v18M7 21h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z',book:'M4 4h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h5z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',chat:'M21 12a8 8 0 0 1-11.8 7L3 21l2-5.8A8 8 0 1 1 21 12z',dl:'M12 3v12M7 10l5 5 5-5M4 21h16',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v5M12 8h.01',note:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM12 12h.01'};
+const ico=(n,cls)=>'<svg class="'+(cls||'gi')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICO[n]+'"/></svg>';
+const SECICO={calc:'calc',offers:'cols',tldr:'list',checklist:'check',overview:'grid',ask:'chat',market:'bars',bench:'search',trend:'trend',furthest:'pin',setup:'sliders',early:'rocket',benefits:'gift',recruiters:'users',compare:'scale',postings:'list',guide:'book',sources:'link'};
+const H3I={'Your rate and hours':'sliders','What the company gives you':'gift','Your take-home':'calc','Where the money goes':'list','By time period':'clock','What I\'d focus on':'check'};
+function addSecIcons(){document.querySelectorAll('main h3').forEach(h=>{if(h.querySelector('svg'))return;const t=h.textContent.trim();const k=Object.keys(H3I).find(x=>t.startsWith(x));if(k)h.insertAdjacentHTML('afterbegin',ico(H3I[k],'gi'))});Object.entries(SECICO).forEach(([id,n])=>{const sec=document.getElementById(id);if(!sec)return;const h=sec.querySelector('h1,h2');if(h&&!h.querySelector('.hi'))h.insertAdjacentHTML('afterbegin',ico(n,'hi'))})}
+function loadJsPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>ok(window.jspdf);sc.onerror=no;document.head.appendChild(sc)})}
+const asc=t=>String(t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/×/g,'x').replace(/÷/g,'/').replace(/→/g,'->').replace(/ /g,' ').replace(/[^\x20-\x7E\xA0-\xFF\n]/g,'');
+function icoPng(n,rgb,px){return new Promise(ok=>{const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+px+'" height="'+px+'" viewBox="0 0 24 24"><path d="'+ICO[n]+'" fill="none" stroke="rgb('+rgb.join(',')+')" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(im,0,0,px,px);ok(c.toDataURL('image/png'))};im.onerror=()=>ok(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+async function askPdf(btn){
+  const old=btn.innerHTML;btn.textContent='Preparing PDF…';
+  try{
+    const {jsPDF}=await loadJsPDF();const d=new jsPDF({unit:'pt',format:'letter'});d.setLineHeightFactor(1.3);
+    const W=612,H=792,M=50,CW=W-2*M,QX=M+58;let y=M;
+    const r=curR(),h=curH(),mc=aiCost==null?100:aiCost;
+    const INK=[28,30,36],SUB=[96,101,112],FAINT=[150,155,164],LINE=[226,228,232],BOX=[245,246,248],ACC=[176,42,84];
+    const I={};const want=new Set(['info','note','target','list','check','clock','door','search']);QSET.forEach(g=>want.add(g.ic));
+    await Promise.all([...want].map(async n=>{I[n]=await icoPng(n,INK,72);I[n+'_s']=await icoPng(n,SUB,72)}));
+    const img=(k,x,yy,s)=>{if(I[k])d.addImage(I[k],'PNG',x,yy,s,s)};
+    const n=QSET.reduce((a,g)=>a+g.q.length,0),cnt=p=>QSET.reduce((a,g)=>a+g.q.filter(x=>x[0]===p).length,0);
+    const dots=(x,yy,p)=>{for(let i=0;i<3;i++){const on=i<4-p;d.setDrawColor(...(on?INK:FAINT));d.setFillColor(...(on?INK:[255,255,255]));d.setLineWidth(.8);d.circle(x+i*7,yy,2.3,on?'FD':'S')}};
+    const font=(st,sz,c)=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...c)};
+    // measure a topic
+    const lay=g=>{font('normal',9.5,SUB);const AL=g.likely.map(t=>d.splitTextToSize(asc(T(t)),CW-40));
+      if(g.ai)AL.push(d.splitTextToSize(asc('Your own plan: $'+mc+'/mo = $'+(mc*12).toLocaleString()+'/yr, about $'+(mc*12/(h*52)).toFixed(2)+'/hr off your rate.'),CW-40));
+      const ah=AL.reduce((a,l)=>a+l.length*12.5,0)+30;
+      const Q=g.q.map(x=>{font('bold',10.5,INK);const QL=d.splitTextToSize(asc(T(x[1])),W-M-QX);font('normal',8.5,SUB);const WL=x[2]?d.splitTextToSize(asc(T(x[2])),W-M-QX):[];return {x,QL,WL,h:QL.length*13.5+(WL.length?WL.length*11+2:0)+12}});
+      return {AL,ah,Q,total:30+ah+16+Q.reduce((a,q)=>a+q.h,0)+50}};
+    // ===== recommendation page
+    {const strip=t=>asc(String(t).replace(/<[^>]+>/g,''));const ai=mc*12/(h*52),eff=r-2.31-ai;
+     const tx=t=>strip(T(t).replace(/\{ai\}/g,'$'+ai.toFixed(2)).replace(/\{eff\}/g,eff.toFixed(0)));
+     font('normal',8.5,SUB);d.text('OFFER CHECK',M,y);d.text(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),W-M,y,{align:'right'});y+=24;
+     font('bold',24,INK);d.text('My recommendation',M,y);y+=18;
+     font('normal',10.5,SUB);d.text(asc('Full-stack developer, Los Angeles  |  W-2 hourly  |  '+h+' hrs a week  |  3-month probation'),M,y);y+=16;
+     d.setDrawColor(...INK);d.setLineWidth(1.2);d.line(M,y,W-M,y);d.setLineWidth(1);y+=18;
+     // verdict box
+     d.setFillColor(...BOX);d.rect(M,y,CW,58,'F');d.setFillColor(...ACC);d.rect(M,y,3,58,'F');
+     const cols=[['ASK','$60/hr'],['FLOOR','$55/hr'],['AFTER 3 MONTHS','$66/hr'],['THEIR OFFER','$'+r+'/hr']];const cw=(CW-20)/4;
+     cols.forEach(([k,v],i)=>{const x=M+18+i*cw;font('bold',7.5,SUB);d.text(k,x,y+20);font('bold',20,i<3?INK:FAINT);d.text(v,x,y+43)});
+     y+=80;
+     // table
+     const N=recNums(h);font('bold',8,SUB);const tc=[M,M+150,M+240,M+350,W-M];
+     d.text('OPTION',tc[0],y);d.text('RATE',tc[1],y);d.text('PER YEAR',tc[2],y);d.text('TAKE-HOME / MO',tc[3],y);d.text('VS. OFFER',tc[4],y,{align:'right'});y+=8;
+     d.setDrawColor(...LINE);d.line(M,y,W-M,y);y+=16;
+     N.forEach(n=>{const on=n.l==='Your ask';font(on?'bold':'normal',10,INK);d.text(n.l,tc[0],y);d.text('$'+n.x+'/hr',tc[1],y);d.text(usd(n.gross),tc[2],y);d.text(usd(n.mo),tc[3],y);d.text(n.mo-N[0].mo>=1?'+'+usd(n.mo-N[0].mo)+'/mo':'-',tc[4],y,{align:'right'});y+=7;d.line(M,y,W-M,y);y+=15});
+     font('italic',8.5,SUB);d.text(asc('At '+h+' hrs a week, W-2 in California, after federal and state taxes and your own health insurance.'),M,y);y+=24;
+     // two columns
+     const colW=(CW-28)/2;
+     const block=(x,yy,title,ic,items,num)=>{img(ic,x,yy-9,11);font('bold',11.5,INK);d.text(title,x+17,yy);yy+=16;items.forEach((t,i)=>{font('normal',9.5,INK);const L=d.splitTextToSize(tx(t),colW-14);if(num){font('bold',9.5,ACC);d.text(String(i+1),x,yy);font('normal',9.5,INK)}else{d.setFillColor(...SUB);d.circle(x+3,yy-3.2,1.4,'F')}d.text(L,x+12,yy);yy+=L.length*12.35+4});return yy};
+     const yA=block(M,y,'Why','list',REC.why),yB=block(M+colW+28,y,'How to structure it','check',REC.deal,1);y=Math.max(yA,yB)+6;
+     // overtime
+     const xo=Math.round((2200-55*1.5*40)/(60-82.5));font('normal',9.5,INK);const OL=d.splitTextToSize(asc('Below $58.85/hr you get 1.5x pay after 40 hrs a week. $55 with overtime beats $60 without it once you work more than about '+xo+' hrs a week. If long weeks are likely, $55 plus overtime is fine. If not, push for $60.'),CW-46);
+     const oh=OL.length*12.35+32;d.setFillColor(...BOX);d.roundedRect(M,y,CW,oh,4,4,'F');img('clock',M+12,y+11,11);font('bold',10,INK);d.text('The overtime trade-off',M+30,y+20);font('normal',9.5,INK);d.text(OL,M+30,y+35);y+=oh+20;
+     const yC=block(M,y,'Walk away if','door',REC.walk),yD=block(M+colW+28,y,'Easy to miss','search',REC.gaps);y=Math.max(yC,yD)+8;
+     font('italic',7.5,FAINT);d.text('Sources: Wellfound LA hiring data, LA startup postings, BLS LA wage survey, Own Your Coverage. My read of the research, not financial or legal advice.',M,y+4);
+     d.addPage();y=M;}
+    // ===== header
+    font('normal',8.5,SUB);d.text('OFFER CHECK',M,y);d.text(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),W-M,y,{align:'right'});y+=24;
+    font('bold',24,INK);d.text('Questions',M,y);y+=18;
+    font('normal',10.5,SUB);d.text(asc('$'+r+'/hr W-2   |   '+h+' hrs a week   |   3-month probation   |   possible equity   |   ~3 people, pre-seed'),M,y);y+=16;
+    d.setDrawColor(...INK);d.setLineWidth(1.2);d.line(M,y,W-M,y);d.setLineWidth(1);y+=22;
+    // legend
+    font('bold',8,SUB);d.text('PRIORITY',M,y);let lx=M+56;
+    [[1,'Must ask'],[2,'Good to ask'],[3,'If time']].forEach(([p,t])=>{dots(lx+3,y-3,p);font('normal',9,INK);d.text(t+'  ('+cnt(p)+')',lx+22,y);lx+=d.getTextWidth(t+'  ('+cnt(p)+')')+44});
+    font('normal',9,SUB);d.text(n+' questions',W-M,y,{align:'right'});y+=22;
+    // top five
+    font('normal',10.5,INK);const tl=TOP5.map(t=>d.splitTextToSize(asc(T(t)),CW-48));const th=tl.reduce((a,l)=>a+l.length*14+4,0)+42;
+    d.setFillColor(...BOX);d.rect(M,y,CW,th,'F');d.setFillColor(...ACC);d.rect(M,y,3,th,'F');
+    img('target',M+16,y+12,13);font('bold',11,INK);d.text('If you only ask five things',M+36,y+22.5);
+    let yy=y+44;tl.forEach((L,i)=>{font('bold',10.5,ACC);d.text(String(i+1),M+20,yy);font('normal',10.5,INK);d.text(L,M+36,yy);yy+=L.length*14+4});
+    y+=th+30;
+    // ===== topics
+    QSET.forEach((g,gi)=>{
+      const L=lay(g);
+      const head=30+L.ah+20+L.Q.slice(0,2).reduce((a,q)=>a+q.h,0);if(y+head>H-M-20){d.addPage();y=M+6}
+      // heading
+      font('bold',9,FAINT);d.text(String(gi+1).padStart(2,'0'),M,y+6);
+      img(g.ic,M+22,y-6,15);font('bold',14,INK);d.text(asc(g.t),M+44,y+6);
+      const m=g.q.filter(q=>q[0]===1).length;font('normal',8.5,SUB);d.text(m?m+' must ask':'',W-M,y+6,{align:'right'});
+      y+=14;d.setDrawColor(...LINE);d.line(M,y,W-M,y);y+=14;
+      // assumptions
+      d.setFillColor(...BOX);d.roundedRect(M,y,CW,L.ah,4,4,'F');
+      img('info_s',M+12,y+9,10);font('bolditalic',8.5,SUB);d.text('Assumed',M+27,y+17);font('italic',8.5,FAINT);d.text('confirm if unsure',M+27+d.getTextWidth('Assumed ')+4,y+17);
+      let ay=y+32;font('normal',9.5,SUB);L.AL.forEach(l=>{d.setFillColor(...FAINT);d.circle(M+17,ay-3.2,1.3,'F');d.text(l,M+26,ay);ay+=l.length*12.5});
+      y+=L.ah+20;
+      // questions
+      L.Q.forEach(({x,QL,WL,h:bh},i)=>{
+        if(y+bh+(i===L.Q.length-1?40:0)>H-M-6){d.addPage();y=M+6}
+        const [p]=x;
+        d.setDrawColor(...INK);d.setLineWidth(p===1?1.4:.9);d.roundedRect(M,y-10,12,12,2,2);d.setLineWidth(1);
+        if(askS[g.k+i]){d.setLineWidth(1.7);d.line(M+2.5,y-4,M+5.5,y-1);d.line(M+5.5,y-1,M+10,y-7.5);d.setLineWidth(1)}
+        dots(M+24,y-4,p);
+        font(p===3?'normal':'bold',10.5,p===3?SUB:INK);d.text(QL,QX,y);let qy=y+QL.length*13.5;
+        if(WL.length){font('normal',8.5,SUB);d.text(WL,QX,qy-1);qy+=WL.length*11+2}
+        y=qy+2;if(i<L.Q.length-1){d.setDrawColor(...LINE);d.setLineWidth(.6);d.line(QX,y,W-M,y);d.setLineWidth(1)}y+=10;
+      });
+      // notes
+      if(y+44>H-M-20){d.addPage();y=M+6}
+      img('note_s',M,y-8,10);font('normal',8.5,SUB);d.text('Notes',M+14,y);
+      const note=askS['n_'+g.k];let ny=y;if(note){font('normal',9.5,INK);const NL=d.splitTextToSize(asc(note),W-M-QX);d.text(NL,QX,y);ny+=NL.length*12}
+      d.setDrawColor(...LINE);d.setLineDashPattern([1,2],0);d.line(QX,ny+6,W-M,ny+6);d.line(QX,ny+24,W-M,ny+24);d.setLineDashPattern([],0);
+      y=ny+44;
+    });
+    const pages=d.getNumberOfPages();for(let i=1;i<=pages;i++){d.setPage(i);font('normal',8,FAINT);d.text('Questions',M,H-26);d.text(i+' / '+pages,W-M,H-26,{align:'right'});if(i===pages)d.text('Not legal or tax advice.',W/2,H-26,{align:'center'})}
+    d.save('Offer-questions.pdf');btn.innerHTML=old;
+  }catch(e){console.error(e);btn.innerHTML=old;alert('Could not build the PDF here. Use "Copy questions as text" instead.')}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#askPdf');if(b)askPdf(b)});
+const PAGES={home:{t:'Your offer',s:['calc','offers','tldr','checklist','overview']},'la-market':{t:'Market pay',s:['market','bench','trend','furthest','setup']},startups:{t:'Startups',s:['early','benefits']},contracts:{t:'Contracts and recruiters',s:['recruiters','compare']},jobs:{t:'All LA postings',s:['postings']},notes:{t:'Method and sources',s:['guide','sources']}};
+const SECNAME={ask:'Questions',tldr:'Key takeaways',checklist:'Before you sign',overview:'Dig deeper',calc:'Pay calculator',offers:'Compare offers',market:'What LA job postings pay',bench:'What salary sites say',recruiters:'Recruiters, contract-to-hire, probation',early:'Early-stage startups',postings:'All LA postings',compare:'Contract vs. employee',benefits:'Startup vs. established perks',cities:'LA vs. other cities',furthest:'LA vs. other cities',setup:'Remote, hybrid, on-site',guide:'Tips',sources:'Sources'};
+let curPage='home';
+function showPage(pk,target){
+  curPage=pk;const P=PAGES[pk];
+  document.querySelectorAll('main>section').forEach(sec=>{const on=P.s.includes(sec.id);sec.hidden=!on;sec.classList.toggle('first',sec.id===P.s[0])});
+  document.querySelectorAll('#pnav a').forEach(a=>a.classList.toggle('on',a.dataset.p===pk));
+  $('tocLinks').innerHTML=P.s.map(id=>'<a href="#'+id+'">'+SECNAME[id]+'</a>').join('');
+  document.title=pk==='home'?'Hourly Pay Calculator':P.t+' · Offer check';
+  if(target){const el=$(target);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+  if(typeof watchToc==='function')watchToc();
+}
+function route(){const h=(location.hash||'#home').slice(1);if(PAGES[h])return showPage(h);const pk=Object.keys(PAGES).find(k=>PAGES[k].s.includes(h));if(pk)return showPage(pk,h);const el=document.getElementById(h),sec=el&&el.closest('main>section');const pk2=sec&&Object.keys(PAGES).find(k=>PAGES[k].s.includes(sec.id));if(pk2)showPage(pk2,h);else showPage('home')}
+window.addEventListener('hashchange',route);
+let tocIO=null;
+function watchToc(){try{if(tocIO)tocIO.disconnect();const links=[...document.querySelectorAll('#tocLinks a')];tocIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('main>section:not([hidden])').forEach(x=>tocIO.observe(x))}catch(e){}}
+draw();route();
+}
+</script>
