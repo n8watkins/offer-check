@@ -1,0 +1,5 @@
+# Cloudflare Pages: static site, no build command, output directory is the repo root.
+# Deploy: npx wrangler pages deploy
+name = "offer-check"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
