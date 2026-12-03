@@ -48,6 +48,12 @@ On the Market pay page it repeats the checks for every city in the picker.
 
 The site is a Cloudflare Pages project named `offer-check`: static, no build command, output directory `/` (the repo root).
 
+Every push to `main` runs the checks on GitHub Actions and, if they pass, deploys the site (`.github/workflows/deploy.yml`).
+Pull requests run the checks only.
+The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` (a token that can edit Cloudflare Pages) and `CLOUDFLARE_ACCOUNT_ID`.
+
+To deploy by hand:
+
 ```sh
 npx wrangler pages deploy
 ```

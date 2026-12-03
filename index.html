@@ -1,5 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
-<title>Hourly Pay Calculator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offer check: is a startup offer any good?</title>
+<meta name="description" content="A free tool for weighing a developer job offer from a Los Angeles startup: California take-home pay calculator, what the market pays by city, industry and tech stack, and what to check before you sign. Every figure links to its source.">
+<link rel="canonical" href="https://offer-check.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Offer check">
+<meta property="og:title" content="Offer check: is a startup offer any good?">
+<meta property="og:description" content="Take-home pay calculator and market pay for developer offers from Los Angeles startups. Every figure links to its source.">
+<meta property="og:url" content="https://offer-check.pages.dev/">
+<meta property="og:image" content="https://offer-check.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Offer check: is a startup offer any good?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0f1f'/%3E%3Cpath d='M9 16.5l5 5 9.5-10.5' fill='none' stroke='%23ff8fa3' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -239,6 +256,8 @@ input[type=range]:focus-visible{outline:2px solid var(--rose);outline-offset:2px
 .pills button:hover{border-color:var(--rose)}
 .pills button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
 .pills button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.fresh{margin:20px 0 -16px;font-size:13px;color:var(--mute)}
+.fresh b{color:var(--ink);font-weight:500}
 .pills button:disabled{opacity:.6;cursor:not-allowed;border-style:dashed}
 .pills button:disabled:hover{border-color:var(--line)}
 .pick{display:grid;gap:14px}
@@ -454,6 +473,7 @@ ul.src{display:grid;gap:10px;line-height:1.55;padding-left:1.2em}
     <a href="#calc" class="minilink">Change →</a></div>
 </nav>
 <main>
+<p class="fresh" id="fresh" hidden></p>
 <div class="panel" id="loadErr" role="alert" hidden style="margin-top:32px;border-left:5px solid var(--rose)"><b>The figures didn't load.</b> <span></span></div>
 
 
@@ -935,7 +955,7 @@ function draw(){
   const r=+rate.value,h=+hours.value;
   [rate,hours].forEach(fill);
   $('rateO').textContent='$'+r;$('hoursO').textContent=h;
-  $('tocRate').textContent='$'+r+'/hr';$('tocHrs').textContent=h+' hrs a week \u00b7 '+(STAGES[stage]?STAGES[stage].n.replace(' (about 3 people)',''):'Custom')+' \u00b7 '+({w2:'W-2',ag:'Agency',c:'1099'})[mode];
+  $('tocRate').textContent='$'+r+'/hr';$('tocHrs').textContent=h+' hrs a week \u00b7 '+(STAGES[stage]?STAGES[stage].n.replace(' (about 3 people)',''):'Custom')+' \u00b7 '+({w2:'W‑2',ag:'Agency',c:'1099'})[mode];
   {const M=budget(r,h,mode);$('tocMini').innerHTML='<dt>Take-home / mo</dt><dd class="hi">'+usd(M.net/12)+'</dd><dt>Taxes / mo</dt><dd>'+usd(M.tax.total/12)+'</dd><dt>Other costs / mo</dt><dd>'+usd(M.other/12)+'</dd><dt>Take-home / yr</dt><dd>'+usd(M.net)+'</dd><dt>Before tax / yr</dt><dd>'+usd(M.gross)+'</dd>';}
   const uses='Using your $'+r+'/hr at '+h+' hrs a week from the calculator';
   $('usesC').textContent=uses;$('usesR').textContent=uses;
@@ -1349,6 +1369,8 @@ $('pkCity').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('pkInd').addEventListener('change',e=>{pkInd=e.target.value;drawPick(+rate.value)});
 $('pkStack').addEventListener('change',e=>{pkStack=e.target.value;drawPick(+rate.value)});
 $('mrTitle').textContent=LAD.roleName+' · '+LAD.cityName;
+{let last='';const walk=o=>{if(o&&typeof o==='object'){if(typeof o.collected==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.collected)&&o.collected>last)last=o.collected;Object.values(o).forEach(walk)}};walk(DATA);
+ if(last){$('fresh').innerHTML='Figures last checked <b>'+esc(longDate(last))+'</b>. Pay data goes stale within months, so each figure links to its source. <a href="#notes">Method and sources</a>';$('fresh').hidden=false}}
 $('stageNow').textContent='pre-seed $'+STAGES.pre.mk+'/hr estimate, seed $'+STAGES.seed.mk+'/hr';
 $('cpiRise').textContent='LA prices rose about '+Math.round((CPI_NOW/TR[0].cpi-1)*100)+'% from May '+TR[0].y+' to '+CPI_NOW_L+'.';
 $('spP').innerHTML='<button type="button" data-v="me">My calculator rate</button>'+[[SMHR,'LA median'],[WFHR,'LA startup avg'],[Math.round(median(JOBS.filter(x=>x.g==='e').map(mid))),'established']].map(([v,l])=>'<button type="button" data-v="'+v+'">$'+v+' '+l+'</button>').join('');
@@ -1360,7 +1382,7 @@ function showPage(pk,target,keep){
   document.querySelectorAll('main>section').forEach(sec=>{const on=P.s.includes(sec.id);sec.hidden=!on;sec.classList.toggle('first',sec.id===P.s[0])});
   document.querySelectorAll('#pnav a').forEach(a=>a.classList.toggle('on',a.dataset.p===pk));
   $('tocLinks').innerHTML=P.s.map(id=>'<a href="#'+id+'">'+SECNAME[id]+'</a>').join('');
-  document.title=pk==='home'?'Hourly Pay Calculator':P.t+' · Offer check';
+  document.title=pk==='home'?'Offer check: is a startup offer any good?':P.t+' · Offer check';
   if(keep){}else if(target){const el=$(target);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
   if(typeof watchToc==='function')watchToc();
 }

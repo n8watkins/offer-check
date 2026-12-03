@@ -50,7 +50,9 @@ async function inspect(page, where) {
 }
 
 for (const width of WIDTHS) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+  // 390px runs as a phone (touch, mobile viewport rules), so a missing viewport tag shows up as a failure.
+  const phone = width < 600;
+  const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, isMobile: phone, hasTouch: phone, deviceScaleFactor: phone ? 3 : 1 });
   for (const name of PAGES) {
     const page = await ctx.newPage();
     const where = width + 'px #' + name;
